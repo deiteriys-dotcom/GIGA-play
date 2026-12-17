@@ -854,8 +854,8 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
  top:15%;bottom:auto;left:50%;transform:translateX(-50%);max-width:60vw;
  font-size:clamp(12px,1.8vh,16px);line-height:1.2
 }
-#hud:is(.loading113,.exchange113).activeTask78 #prompt{top:32%}
-#hud:is(.loading113,.exchange113).activeTask78 #timer{top:calc(32% + clamp(21px,1.7vh + 10px,27px))}
+/* Keep room labels off the moving fingers. */
+#hud:is(.loading113,.exchange113) #marks{visibility:hidden}
 .field78{color:#eed8b4;background:linear-gradient(115deg,#231f17fa,#12120ffe),#13110d;border:1px solid #8e7650;box-shadow:0 12px 58px #000b;padding:clamp(13px,2.4vh,24px) clamp(18px,2.5vw,36px);width:min(470px,94vw);max-height:96vh;overflow:auto;line-height:1.35;box-sizing:border-box}
 .field78 :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:12px}
 .field78 header{color:#9edbce;font:12px monospace;letter-spacing:.08em}
@@ -1212,7 +1212,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/171c2afaa44afebb.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/fc1937142376ddb9.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
