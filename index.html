@@ -323,7 +323,6 @@ body:has(#floorPlan:not([hidden])) #floorPlan{top:48%}
 .limbs06 i{width:47%}
 .tile .wear06{position:absolute;bottom:.15em;right:.2em;padding:0 .2em;font:normal .84em/1.25 O;background:#1a100cd4;color:#ebc48e;pointer-events:none}
 .kit .tile.mag .ic.roundIcon{--size:3.26em!important;transform:translate(.31em,-.24em)}
-#loading22{position:absolute;bottom:0;right:0;height:min(44vh,44vw);width:auto;pointer-events:none;filter:drop-shadow(3px 6px 5px #0f0805b5);image-rendering:pixelated}
 #packing22{position:fixed;left:0;top:0;z-index:50;pointer-events:none;line-height:0;will-change:transform;filter:drop-shadow(0 3px 4px #130a06cc)}
 .round07{display:inline-block;flex:none;width:var(--rs);height:var(--rs);vertical-align:middle;background:var(--rounds22) var(--rx) var(--ry)/500% 200% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 2px #0e0805)}
 .tile>.round07{width:3.38em;height:3.38em}
@@ -850,8 +849,15 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
  #hud.combat111:not(.activeTask78) #prompt:not(:empty){top:68%}
  #hud.combat111:not([hidden]) ~ #captions:not(:empty){max-width:44vw;bottom:11%;font-size:12px}
 }
+
+#hud:is(.loading113,.exchange113):not([hidden]) ~ #captions:not(:empty){
+ top:15%;bottom:auto;left:50%;transform:translateX(-50%);max-width:60vw;
+ font-size:clamp(12px,1.8vh,16px);line-height:1.2
+}
+#hud:is(.loading113,.exchange113).activeTask78 #prompt{top:32%}
+#hud:is(.loading113,.exchange113).activeTask78 #timer{top:calc(32% + clamp(21px,1.7vh + 10px,27px))}
 .field78{color:#eed8b4;background:linear-gradient(115deg,#231f17fa,#12120ffe),#13110d;border:1px solid #8e7650;box-shadow:0 12px 58px #000b;padding:clamp(13px,2.4vh,24px) clamp(18px,2.5vw,36px);width:min(470px,94vw);max-height:96vh;overflow:auto;line-height:1.35;box-sizing:border-box}
-.field78 :is(header,footer,.issued78,.give78){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field78 :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:12px}
 .field78 header{color:#9edbce;font:12px monospace;letter-spacing:.08em}
 .field78 h2{color:#ffcd83;font-size:clamp(23px,4vh,35px);margin:7px 0}
 .field78 p,.field78 footer,.field78 small{font-size:clamp(12px,1.9vh,15px)}
@@ -867,11 +873,9 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .press78{display:flex;gap:6px;touch-action:none}
 .press78 button{flex:1;white-space:nowrap;touch-action:none;user-select:none;min-width:0}
 .press78 button:nth-child(2){flex:2.55}
-.mark78{position:absolute;text-align:center;transform:translate(-50%,-100%);background:#0b211fe3;border-bottom:1px solid #7bb7ae;color:#b0f1dc;padding:2px 8px;white-space:nowrap;font-size:clamp(13px,1.8vh,19px)}
 .intel78{display:flex;gap:1.1em;justify-content:center;font-size:clamp(13px,1.6vh,17px);color:#ffd18b}
 .intel78:empty{display:none}
 .intel78 span:first-child{color:#9be0ca}
-#prompt[data-kind="officer78"]{border-left-color:#8ef1d8}
 @media(max-height:560px){.field78 h2{margin:2px 0}.field78 p{margin:5px 0}.lock78 svg{height:31vh}.field78 .issued78{margin:8px 0}.field78 footer{margin-top:5px}.wear78{margin:5px 0}}
 @media(max-width:480px){.press78 button{padding:6px 2px}.field78 header{letter-spacing:0}.field78 .issued78{padding:8px;gap:4px}}
 #hud.activeTask78 #prompt,body #snack.inspect78:not(:empty){
@@ -888,62 +892,6 @@ body:has(#snack.inspect78:not(:empty)) #cross,body:has(#floorPlan:not([hidden]),
 .kit .tile.belt.mag .spent78{color:#f09476;border-color:#90543d}
 .kit .tile.mag.belt .next07{bottom:1.04em;left:-.29em;font-size:.81em}
 .kit .tile.mag.belt .bonus48{right:0;top:0;bottom:auto}
-
-.field78.roster78{
- --jade:#99d9c8;--rim:#b8996555;--sand:#ffcf8a;--sub:#bcb39e;
- width:min(790px,94vw);padding:0;box-shadow:0 12px 50px #000b,inset 0 0 0 3px #15120f,inset 0 0 0 4px #a88c583d;
- background:repeating-linear-gradient(3deg,transparent 0 2px,#e6cca005 3px 4px),linear-gradient(125deg,#2c261e,#1c1813 65%);border-color:#9c8258
-}
-.roster78 header,.roster78 footer{margin:0;padding:13px 22px;color:#c0ae91;font:13px/1.35 var(--m);letter-spacing:.13em}
-.roster78 header{background:#100f0cab;border-bottom:1px solid var(--rim);color:var(--sand)}
-.roster78 footer{padding-block:7px;letter-spacing:.03em}
-.roster78 footer span:before,.ready78:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;transform:rotate(45deg);margin-right:9px;vertical-align:2px}
-.roster78 footer button{font:15px O}
-.seats78{display:flex;align-items:center;gap:6px;color:var(--jade)}
-.seats78 i{height:12px;width:9px;transform:skewX(-11deg);border:1px solid #78bcaa88}
-.seats78 .in78{background:#83b9aa}
-.seats78 i:last-of-type{margin-right:6px}
-.paper78{display:grid;grid-template-columns:42% 58%;padding:22px;}
-.paper78>div:first-child{padding-right:21px;border-right:1px solid var(--rim)}
-.passport78{display:flex;gap:clamp(11px,1.3vw,18px);align-items:center}
-.photo78{background:repeating-linear-gradient(#799d9a1f 0 1px,transparent 1px 18px),radial-gradient(closest-side at 53% 39%,#697b72,#23302e 160%);border:1px solid #b2b5a080;position:relative;overflow:hidden;width:40%;box-shadow:0 0 0 3px #17140f}
-.photo78 img{width:100%;display:block;image-rendering:pixelated;filter:contrast(1.13) brightness(1.17)}
-.photo78:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 65%,#0a161c88),repeating-linear-gradient(transparent 0 2px,#17120f20 2px 3px);pointer-events:none}
-.roster78 small{display:block;color:var(--sub);font:11px/1.5 var(--m);letter-spacing:.08em}
-.bio78 h2{color:#ffe7bd;font:500 clamp(31px,4.6vh,45px)/1.15 O;margin:4px 0 10px;letter-spacing:.018em}
-.ready78{color:var(--jade);font:15px/1.4 O;letter-spacing:.02em}
-.swapHint78,.roster78 p{font-size:clamp(13px,1.65vh,16px);line-height:1.55;color:#d9c8ac;margin:16px 0}
-.roster78 .issued78{border:1px solid #8cc4b443;border-left:3px solid #8cc4b4;background:linear-gradient(90deg,#36665f40,#13262142);padding:10px 8px;gap:10px;position:relative}
-.issued78 .ic{--size:clamp(55px,6.1vw,76px)!important;flex-shrink:0}
-.model78{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1}
-.model78 strong{font:400 18px/1.2 O;letter-spacing:.02em;color:#ffdfaf;text-align:left}
-.endless78{font:32px/1 Georgia;color:var(--jade);text-align:center}
-.endless78 small{font-size:9px;color:var(--jade)}
-.offers78{padding-left:22px}
-.swapTitle78{display:flex;justify-content:space-between;align-items:center;color:#e9ceb0;font:22px/1.35 O;padding-bottom:11px}
-.swapTitle78 button.link{font:16px O;color:var(--jade);padding:3px 0}
-.choices78{max-height:min(46vh,400px);overflow:auto;scrollbar-color:#826947 #18140f}
-.roster78 .give78{width:100%;padding:4px 13px 4px 8px;background:#1a1713a6;border:1px solid var(--rim);margin-bottom:7px;gap:11px}
-.give78 .loanIcon78{display:grid;place-items:center;min-height:68px;width:22%;overflow:hidden}
-.loanIcon78 .ic{--size:69px!important}
-.give78 b{font:400 16px O;color:#f5c180}
-.roster78 .give78:is(:hover,:focus-visible){outline:none;box-shadow:inset 3px 0 0 #f1b668;border-color:#dfa354;background:#784f253d}
-.roster78.waiting78{width:min(420px,95vw)}
-.waiting78 .paper78{display:block}
-.waiting78 .paper78>div:first-child{padding:0;border:0}
-.waiting78 .offers78{padding:18px 0 0}
-.join78{width:100%;font:21px O}
-@media(max-height:560px),(max-width:820px){
- .roster78 header,.roster78 footer{padding-block:7px;font-size:12px}
- .paper78{padding:13px}.paper78>div:first-child{padding-right:13px}.offers78{padding-left:13px}
- .passport78 .photo78{width:90px}
- .model78 strong{font-size:16px}.model78 small{font-size:10px}
- .swapHint78,.roster78 p{margin:10px 0;line-height:1.36}
- .roster78 .issued78{padding-block:4px}.issued78 .ic{--size:54px!important}
- .waiting78 .offers78{padding-top:10px}
-}
-@media(max-width:670px){.paper78{display:block}.paper78>div:first-child{padding:0;border:0}.offers78{padding:12px 0 0}.give78 b{font-size:14px}.choices78{max-height:28vh}}
-
 #itemMenu05 .install77:enabled,#itemMenu05 .unmount77{color:#a7e6cc;background-color:#34766122}
 #itemMenu05 .install77:disabled{color:#dc9a77;opacity:.78}
 #itemMenu05 .unmount77,.installed77,.installed77 span,.mounted77{display:flex;align-items:center;gap:6px}
@@ -1200,7 +1148,6 @@ body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
-<canvas id="loading22" width="480" height="320" aria-hidden="true" hidden></canvas>
 <div id="red" aria-hidden="true" hidden>
 <div id="pulse20"></div><canvas id="impact20" width="384" height="224"></canvas><canvas id="bleed20" hidden></canvas>
 </div>
@@ -1265,7 +1212,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/9dc0d7173fbc1392.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/171c2afaa44afebb.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
