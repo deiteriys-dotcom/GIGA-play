@@ -1200,7 +1200,7 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 .mobile93 #floorPlan :is(.sheet65,svg){pointer-events:auto;touch-action:manipulation}
 .mobile93 #floorPlan .sheet65{min-height:32px}
 body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
-</style></head>
+</style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
 <canvas id="screen"></canvas>
 <div id="fx"></div>
@@ -1221,7 +1221,7 @@ body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
 <div id="message"></div>
 <div id="life"></div><div id="ready15"><div id="grenades15" hidden></div><div id="ammo"></div></div><div id="timer"><span></span></div>
 </div>
-<div id="front" class="opening"><div class="topline"><span class="seal"> ЖИЛОЙ ДОМ № 17</span><button data-a="audio" id="soundButton">Звук включён</button></div>
+<div id="front" class="opening"><div class="topline"><span class="seal"> ЖИЛОЙ ДОМ № 17</span><button id="language" data-a="language" lang="en">English</button><button data-a="audio" id="soundButton">Звук включён</button></div>
 <main id="start">
 <h1>КРЫСИНЫЙ<br><em>РЕЙД</em></h1>
 <div id="home"></div></main>
@@ -1270,7 +1270,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/628ef264159e8ed7.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/30a9bc447029adcb.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
