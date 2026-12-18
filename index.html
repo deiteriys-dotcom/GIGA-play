@@ -166,7 +166,7 @@ h3 .ic,#prompt .ic{margin-right:7px;vertical-align:-5px}
 .kit .canDrop{border-color:#e8bc78}
 .kit .overSlot:not(.canDrop){border-color:#bf5943}
 .pickedUp .ic{opacity:.22}
-#ghost{position:fixed;pointer-events:none;z-index:50;transform:translate(-45%,-58%) rotate(-7deg);filter:drop-shadow(0 7px 8px #000b)}
+#ghost{position:fixed;pointer-events:none;z-index:50;filter:drop-shadow(0 7px 8px #000b)}
 .mannequin,.treatFigure76,.tipFigure76{background:url(play/2080031def095f2d.png) center/auto 99% no-repeat}
 .mannequin{min-height:25.85em;margin-bottom:.65em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);padding:.34em 2.2em .52em}
 .mannequin .tile{height:5.85em;width:6em;align-self:center;margin-bottom:1.08em}
@@ -535,12 +535,22 @@ body:has(:where(#layer:not([hidden])) .kit) #snack{bottom:.35vh;transform:transl
 .tune18 label{display:grid;align-items:center;grid-template-columns:32% 1fr 21%;min-height:clamp(30px,4.35vh,44px)}
 .tune18 input{margin:0;width:100%;min-width:0;cursor:pointer;accent-color:var(--gold)}
 .tune18 input[type=checkbox]{width:19px;height:19px}
+.tune18 .recoil18 small{padding-left:6px;color:#d5b48d;font:13px var(--m)}
+.tune18 .recoil18 input{cursor:text;user-select:text;background:#130d08;border:1px solid #ba8c52;border-radius:3px;padding:3px 6px;color:var(--gold);font:16px var(--m);text-align:right}
+.tune18 .recoil18 input:focus{outline:1px solid var(--gold);background:#342216}
+.tune18 .recoil18 input[aria-invalid]{outline-color:#ff8c70;border-color:#ff8c70}
 .tune18 output{text-align:right;font:14px var(--m);color:var(--gold)}
 .tune18 .row{gap:8px;margin:0 0 1vh}
 .tune18 .row button{flex:1;padding:9px 5px}
 .tune18 .action{font:inherit;text-transform:uppercase}
 #status18{color:#d5b48d;padding:1.3vh 0;font-size:16px;border-top:1px solid var(--br);margin-top:.7vh}
 #export18{user-select:text;max-width:100%;margin-bottom:8px;height:84px;font:13px var(--m)}
+@media(max-height:760px){
+ .panel:has(.tune18){padding-block:12px}
+ .tune18 header small{line-height:1.3}
+ .tune18 label{min-height:clamp(29px,4.1vh,32px)}
+ #status18{padding-block:6px}
+}
 @media(max-width:440px){
  .tune18 label{grid-template-columns:36% 1fr 24%;font-size:14px}
  .tune18 output{font-size:12px}
@@ -1117,8 +1127,9 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 .kit .tile.link76.overSlot{background:#1b5345;box-shadow:inset 0 0 0 2px #c6ffeb,0 0 14px #76ffcc52}
 #hint13.warn88{color:#ffab83}
 
-#ghost{transform-origin:top left;transform:translate(17px,-60px) rotate(-6deg) scale(.74);opacity:.92}
-#ghost.left88{transform:translate(-78px,-60px) rotate(-6deg) scale(.74)}
+#ghost{display:grid;place-items:center;width:74px;height:74px;transform:translate(-50%,-50%) scale(.74);opacity:.84}
+.kit .tile .active133{position:absolute;top:.14em;left:.14em;width:max(11px,1.04em);height:max(11px,1.04em);padding:1px;background:#102b27ee;border-radius:50%;stroke:#98f5cf;stroke-width:2;fill:none;pointer-events:none}
+.kit .tile.target133,.kit .lootMode13.target133{border-color:#86f1d5;outline:2px solid #86f1d5;outline-offset:-2px;box-shadow:inset 0 0 22px #42c8a05c,0 0 8px #59ebba53}
 .kit .tile.canDrop:not(.link76):not(.overSlot){border-color:#b99667aa}
 
 .mobile93{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none}
@@ -1254,7 +1265,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/d59b624f099cf5cf.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/3b91d44ced1533c2.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
