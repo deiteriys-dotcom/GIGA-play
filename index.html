@@ -55,8 +55,6 @@ h1{font-size:min(7.7vw,12vh);line-height:1.13;letter-spacing:-.03em;margin:1.8vh
 #snack,#captions{position:fixed;background:#0e0d0bdb;padding:6px 15px;pointer-events:none}
 #snack:empty,#prompt:empty,#captions:empty{display:none}
 #timer{top:66%;width:215px;height:4px;background:#1a110ca8}#timer span{height:100%;display:block;background:var(--gold)}
-.mark{position:absolute;transform:translate(-50%,-50%);color:#fff;font:15px O;white-space:nowrap;display:flex;align-items:center;flex-direction:column;text-shadow:0 2px 4px #000}
-.mark:after{content:'';width:8px;height:8px;transform:rotate(45deg);background:var(--gold);border:2px solid #2a1c12;margin-top:8px;box-shadow:0 0 8px #ffc860}
 #layer{background:#090907b8;backdrop-filter:blur(7px);display:flex;align-items:safe center;justify-content:center;overflow:auto;padding:3vh 3vw}
 .panel{width:min(560px,100%);background:linear-gradient(135deg,#24211df7,#141411f7);border:1px solid #dbbb8060;box-shadow:0 24px 70px #0008;padding:26px}
 .panel.wide{width:min(1220px,100%)}.panel h2{font-size:30px;font-weight:400;text-transform:uppercase;letter-spacing:.7px}.panel h3{font-size:20px;font-weight:400;margin:14px 0 8px;color:#dfc295}
@@ -81,14 +79,13 @@ h1{font-size:min(7.7vw,12vh);line-height:1.13;letter-spacing:-.03em;margin:1.8vh
 .ic{display:inline-block;width:var(--size);height:var(--size);flex:0 0 var(--size);vertical-align:middle;line-height:1;background-repeat:no-repeat;filter:drop-shadow(0 1px 2px #08050199);pointer-events:none}
 .ic.items{background-image:url(play/f34cd33c30e1a907.png)}
 .ic.props{background-image:url(play/b2390454cdcc8b2e.png)}
-.seal .ic,.mark .ic{color:var(--gold);filter:drop-shadow(0 1px 3px #000b)}
+.seal .ic{color:var(--gold);filter:drop-shadow(0 1px 3px #000b)}
 button.close82{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;line-height:1;color:var(--ink);border:1px solid #d5ab6959;border-radius:3px;background:#23191188}
 button.close82:is(:hover,:focus-visible){border-color:var(--gold);color:var(--gold);background:#59361d}
 .close82 .ic{display:block;filter:none}
 #home .link,#soundButton{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:15px}
 #home .row{gap:10px}
 h3 .ic,#prompt .ic{margin-right:7px;vertical-align:-5px}
-.mark:after{display:none}.mark .ic{margin-top:5px}
 #life>.ic{margin-right:9px;vertical-align:-1px}
 #ammo{min-width:215px;white-space:nowrap}#ammo>.ic{float:left;margin-right:12px}
 .panel.wide{max-height:95vh;overflow:auto;scrollbar-color:#916844 #171611}
@@ -598,7 +595,7 @@ body:has(#floorPlan:not([hidden])) #ready15{left:auto;right:2vw;align-items:flex
 }
 
 /* Keep the title, storey index and legend outside the explored area. */
-body:has(#floorPlan.atlas66:not([hidden])) :is(#location,#marks,#prompt,#cross){visibility:hidden}
+body:has(#floorPlan.atlas66:not([hidden])) :is(#location,#prompt,#cross){visibility:hidden}
 #floorPlan.atlas66{padding:1.35vh 1.8vh;background:linear-gradient(112deg,#30251d,#201b16 48%,#261f18);box-shadow:0 12px 50px #000b,inset 0 0 0 3px #241b14,inset 0 0 0 4px #a37e4b45}
 #floorPlan .floors65,#floorPlan .route66,#floorPlan .key66{display:flex;align-items:center;justify-content:space-between;gap:.75vh;white-space:nowrap}
 #floorPlan .floors65{font-size:clamp(13px,2.12vh,28px);line-height:1.35}
@@ -831,10 +828,11 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 #prompt:is([data-kind=desk76],[data-kind=switch]){top:68%}
 #prompt kbd,.lesson76 kbd{display:inline-grid;place-items:center;min-width:1.55em;padding:.1em .33em;border:1px solid var(--tone,#e9bf88);border-bottom-width:2px;color:var(--tone,#ffda9d);background:#45342665;font:600 .88em/1.26 Consolas,monospace;text-shadow:none;margin-right:.42em}
 #prompt .ic{--size:1.38em!important;vertical-align:-.31em}
+#prompt .slow137{display:inline-flex;align-items:center;gap:.32em;vertical-align:middle;border-left:1px solid #d5b07855;padding-left:.72em;margin-left:.72em;color:#e3d5bf;font-size:.95em}
+#prompt .slow137 kbd{margin:0}
+#prompt .slow137 svg{height:1.46em;width:1.07em;color:var(--tone);margin-right:.16em}
 #prompt small{color:#d5c7b1;font-size:.81em}
-.near76,#target76{display:block;position:absolute;pointer-events:none;width:9px;height:9px;border:1px solid #ffe1a5;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 2px #0e0a0780,0 0 9px #edb96e99;background:#362416b5}
-.near76.power76{border-radius:50%;border-color:#a9ebd9;box-shadow:0 0 0 2px #0d14119e,0 0 9px #7fefcc80}
-#target76{width:17px;height:17px;background:#ffbc5f45;border:2px solid #ffca6c;box-shadow:0 0 4px #251807,0 0 15px #fdad4cad}
+#target76{display:block;position:absolute;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);width:17px;height:17px;background:#ffbc5f45;border:2px solid #ffca6c;box-shadow:0 0 4px #251807,0 0 15px #fdad4cad}
 #target76[hidden],body:has(#floorPlan:not([hidden])) #target76{display:none}
 #target76.outside76{border-width:3px 3px 0 0;background:none;box-shadow:none;filter:drop-shadow(0 1px 3px black);transform:translate(-50%,-50%) rotate(calc(45deg + var(--turn)))}
 #guide:has(.lesson76){display:block;max-width:40vw;text-align:left}
@@ -899,7 +897,6 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
  font-size:clamp(12px,1.8vh,16px);line-height:1.2
 }
 /* Keep room labels off the moving fingers. */
-#hud:is(.loading113,.exchange113) #marks{visibility:hidden}
 .field78{color:#eed8b4;background:linear-gradient(115deg,#231f17fa,#12120ffe),#13110d;border:1px solid #8e7650;box-shadow:0 12px 58px #000b;padding:clamp(13px,2.4vh,24px) clamp(18px,2.5vw,36px);width:min(470px,94vw);max-height:96vh;overflow:auto;line-height:1.35;box-sizing:border-box}
 .field78 :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:12px}
 .field78 header{color:#9edbce;font:12px monospace;letter-spacing:.08em}
@@ -1072,7 +1069,7 @@ body:has(#snack.inspect78:not(:empty)) #cross,body:has(#floorPlan:not([hidden]),
 .lesson76 small span{white-space:nowrap;letter-spacing:.01em}
 .lesson76 em{white-space:normal}
 #hud:has(#spot80:not([hidden])) :is(#target76,#cross){z-index:7}
-#hud:has(#spot80:not([hidden])) :is(#message,#marks,#goal){visibility:hidden}
+#hud:has(#spot80:not([hidden])) :is(#message,#goal){visibility:hidden}
 body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible}
 #target76.outside76{border-color:var(--brass80);width:22px;height:22px}
 #bagSpot80,#bagGuide80{pointer-events:none}
@@ -1207,7 +1204,7 @@ body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
 <div id="location"></div><div id="goal"></div>
 <div class="spot80" id="spot80" hidden aria-hidden="true"></div>
 <div id="guide"></div>
-<div id="marks"></div><div id="target76" hidden aria-hidden="true"></div>
+<div id="target76" hidden aria-hidden="true"></div>
 <div id="cross" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 <div id="rangeReadout42" hidden></div>
 <div class="feedback08" aria-hidden="true"><div class="tick08"><i></i><i></i><i></i><i></i></div><div class="arc08" hidden><canvas width="288" height="288"></canvas></div></div>
@@ -1265,7 +1262,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/862f21cb93fdc694.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/d15e7ba40fa1d158.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
