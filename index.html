@@ -633,7 +633,7 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .panel.wide:has(.view135){width:min(1140px,96vw);padding:clamp(12px,2.4vh,24px);background-color:#1a110cf5}
 .view135{display:grid;grid-template-columns:minmax(0,1fr) 32%;align-items:center;gap:2.2vw;font:clamp(16px,2.5vh,20px)/1.16 O}
 .screen135{position:relative;border:1px solid #aa8150;background:linear-gradient(#251e1988,#1b1715a3),repeating-linear-gradient(#ffe69e20 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#ffe69e20 0 1px,transparent 1px 32px),radial-gradient(ellipse,#94816a,#393129);overflow:hidden}
-.screen135 .scope85{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:auto;image-rendering:pixelated;border-radius:50%;box-shadow:0 0 0 120vmax rgba(6,7,10,.78);z-index:2}
+.screen135 .scope85{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:auto;image-rendering:pixelated;border-radius:50%;box-shadow:0 0 0 120vmax rgba(6,7,10,.34);z-index:2}
 #sample135{display:block;width:100%;height:auto;transform:scaleY(-1)}
 .screen135:before,.screen135:after{content:'';position:absolute;top:50%;left:50%;width:100%;height:1px;transform:translate(-50%,-50%);background:#ffd29365}
 .screen135:after{width:1px;height:100%;pointer-events:none}
@@ -946,7 +946,7 @@ body:has(#snack.inspect78:not(:empty)) #cross,body:has(#floorPlan:not([hidden]),
 
 #cross.glass77:after{content:none}
 #cross .glass85{pointer-events:none;position:absolute;left:0;top:0;transform:translate(-50%,-50%);image-rendering:pixelated}
-#cross .scope85{width:min(74vh,90vw);height:min(74vh,90vw);border-radius:50%;box-shadow:0 0 0 120vmax rgba(6,7,10,.78)}
+#cross .scope85{border-radius:50%;box-shadow:0 0 0 120vmax rgba(6,7,10,.34)}
 
 .samples77{color:var(--gold);background:#241910aa;padding:5px 8px;border:1px solid #bd97665e}
 .samples77 .selects16{margin-top:7px}
@@ -1270,7 +1270,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/bff14a0dd44be4e5.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/0b4db8355fb76bfc.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
