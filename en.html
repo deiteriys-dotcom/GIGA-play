@@ -1270,7 +1270,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/27f59b6961f08c5d.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/fe50dcd4a4ce0def.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
