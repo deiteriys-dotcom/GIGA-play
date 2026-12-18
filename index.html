@@ -323,11 +323,12 @@ body:has(#floorPlan:not([hidden])) #floorPlan{top:48%}
 .limbs06 i{width:47%}
 .tile .wear06{position:absolute;bottom:.15em;right:.2em;padding:0 .2em;font:normal .84em/1.25 O;background:#1a100cd4;color:#ebc48e;pointer-events:none}
 .kit .tile.mag .ic.roundIcon{--size:3.26em!important;transform:translate(.31em,-.24em)}
+#loading22{position:absolute;bottom:0;right:0;height:min(44vh,44vw);width:auto;pointer-events:none;filter:drop-shadow(3px 6px 5px #0f0805b5);image-rendering:pixelated}
 #packing22{position:fixed;left:0;top:0;z-index:50;pointer-events:none;line-height:0;will-change:transform;filter:drop-shadow(0 3px 4px #130a06cc)}
 .round07{display:inline-block;flex:none;width:var(--rs);height:var(--rs);vertical-align:middle;background:var(--rounds22) var(--rx) var(--ry)/500% 200% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 2px #0e0805)}
 .tile>.round07{width:3.38em;height:3.38em}
-body:has(.kit) #captions{bottom:auto;top:.25vh;transform:translateX(-50%);max-width:76vw;font-size:clamp(12px,1.8vh,16px);line-height:1.16;padding:3px 12px}
-body:has(.kit) #snack{bottom:.35vh;transform:translateX(-50%);padding:3px 14px;font-size:14px}
+body:has(:where(#layer:not([hidden])) .kit) #captions{bottom:auto;top:.25vh;transform:translateX(-50%);max-width:76vw;font-size:clamp(12px,1.8vh,16px);line-height:1.16;padding:3px 12px}
+body:has(:where(#layer:not([hidden])) .kit) #snack{bottom:.35vh;transform:translateX(-50%);padding:3px 14px;font-size:14px}
 #ghost .round07{width:58px;height:58px}
 .tile .next07{display:flex;position:absolute;bottom:.11em;left:-.25em;pointer-events:none}
 .tile .next07 .round07{width:2.22em;height:2.22em}
@@ -836,7 +837,7 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
  opacity:.48;box-shadow:none;background:#151411c4
 }
 #hud.combat111:not([hidden]) ~ #captions:not(:empty){
- bottom:12.5%;transform:translateX(-50%);max-width:45vw;width:max-content;
+ top:auto;bottom:12.5%;transform:translateX(-50%);max-width:45vw;width:max-content;
  font-size:clamp(12px,2.4vh,17px);line-height:1.24;padding:.28em .62em
 }
 /* On wider displays grenades and weapon are next to the health panel. */
@@ -1110,7 +1111,7 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 #tools93 label{display:flex;align-items:center;gap:4px}
 #tools93 input{width:13vw}
 #save93{color:#ffd98e}
-.mobile93 #location{left:10vw}
+.mobile93 #location{left:calc(env(safe-area-inset-left) + 18vw)}
 .mobile93 #guide{right:9vw;max-width:38vw;pointer-events:none}
 .mobile93 #guide .lesson76{font-size:11px;width:32vw}
 .mobile93 #layer .panel{max-height:94vh;overflow-y:auto}
@@ -1130,12 +1131,19 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 .mobile93 #hud:not(.range16) #ammo{font-size:12px;max-width:37vw;min-width:0;padding:4px 8px}
 .mobile93 #hud:not(.range16) #ammo small{font-size:10px}
 .mobile93 #guide:has(.lesson76){left:50%!important;top:2vh!important;right:auto!important;transform:translateX(-50%)!important}
+/* The middle column is clear of the two sticks and the weapon label. */
+.mobile93:not(:has(#floorPlan:not([hidden]))) #hud:not([hidden]) ~ #captions:not(:empty){
+ top:auto;bottom:calc(2vh + 36px);transform:translateX(-50%);width:max-content;max-width:42vw;
+ font-size:clamp(12px,3.2vh,16px);line-height:1.24;padding:.28em .62em
+}
+.mobile93:not(:has(#floorPlan:not([hidden]))) #hud:is(.loading113,.exchange113):not([hidden]) ~ #captions:not(:empty){
+ top:max(26vh,calc(3.7vh + 79px));bottom:auto;max-width:38vw
+}
 .mobile93 #life .breath71:has(kbd){display:none}
 
 #pad93:not(.editing) :is([data-pad=fire],.fire95)::before{content:'';position:absolute;inset:-6px;border-radius:50%}
 #pad93:not(.editing) .fire95{border-width:2px;box-shadow:inset 0 0 0 6px #ffa75133}
 
-.mobile93 #location{left:18vw}
 #skip96{position:fixed;z-index:125;right:calc(10vw + env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));padding:7px 10px;color:#ffddab;background:#19130ed9;border:1px solid #cfaa6d80;font:14px O;border-radius:4px;touch-action:manipulation}
 .mobile93:has(.kit) #skip96{left:5px;right:auto;top:auto;bottom:5px}
 .mobile93:has(#floorPlan:not([hidden])) #pad93 button:not([data-pad=KeyM]){display:none}
@@ -1148,6 +1156,7 @@ body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
+<canvas id="loading22" width="480" height="320" aria-hidden="true" hidden></canvas>
 <div id="red" aria-hidden="true" hidden>
 <div id="pulse20"></div><canvas id="impact20" width="384" height="224"></canvas><canvas id="bleed20" hidden></canvas>
 </div>
@@ -1167,7 +1176,7 @@ body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
 <main id="start">
 <h1>КРЫСИНЫЙ<br><em>РЕЙД</em></h1>
 <div id="home"></div></main>
-<footer><span>ПОДЪЕЗД 03 &nbsp; · &nbsp; КВ. 47</span><span id="boot">ЗАГРУЗКА ДОМА…</span></footer></div>
+<footer><span>ПОДЪЕЗД 03</span><span id="boot">ЗАГРУЗКА ДОМА…</span></footer></div>
 <div id="story" hidden></div>
 <dialog id="finale36" aria-label="На крыше · Эпилог"></dialog>
 <div id="layer" hidden></div>
@@ -1212,7 +1221,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/10488d9190f29982.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/ac84b7ad486697ef.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
