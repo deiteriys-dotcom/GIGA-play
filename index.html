@@ -904,13 +904,16 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .field78 p,.field78 footer,.field78 small{font-size:clamp(12px,1.9vh,15px)}
 .field78 p{color:#dac6a8;margin:10px 0}
 .field78 button{font-size:clamp(14px,2vh,18px);padding:8px 12px}
-.field78 footer{color:#c6a575;border-top:1px solid #78604266;padding-top:6px;margin-top:12px}
+.field78 footer{justify-content:end;color:#c6a575;border-top:1px solid #78604266;padding-top:6px;margin-top:12px}
 .field78 footer button{padding:5px}
 .lock78{background:radial-gradient(closest-side,#96714133,transparent);display:flex;justify-content:center;align-items:center}
 .lock78 svg{height:min(38vh,310px);max-width:100%;overflow:visible}
 .wear78{height:4px;background:#a2442c;margin:8px 0 14px}
 .wear78 i{height:100%;display:block;background:linear-gradient(90deg,#ffba67,#e8d494)}
 .signal78{text-align:center;color:#ffcd80;font-size:clamp(16px,2.7vh,21px)}
+.mouse78,.mouse78 span{display:flex;align-items:center;justify-content:center;gap:6px}
+.mouse78{gap:clamp(8px,2vw,24px);font-size:clamp(15px,2.4vh,20px);user-select:none}
+.mouse78 svg{width:38px;height:30px;color:#ffcd83;flex:none}
 .press78{display:flex;gap:6px;touch-action:none}
 .press78 button{flex:1;white-space:nowrap;touch-action:none;user-select:none;min-width:0}
 .press78 button:nth-child(2){flex:2.55}
@@ -1270,7 +1273,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/2a4252339e2943df.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/cc95f89a1c9c96d0.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
