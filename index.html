@@ -286,10 +286,11 @@ body:has(#floorPlan:not([hidden])) #floorPlan{top:48%}
 #itemMenu05 button:hover,#itemMenu05 button:focus-visible{background:linear-gradient(90deg,#88532670,#69432757);color:#fff3dc;border-left-color:#f6b564;outline:none}
 #itemMenu05 p{padding:7px 12px;color:#c5b29a}
 
-/* Four stills, with a fixed reading area that doesn't move between scenes. */
+/* Motion comic, with a fixed reading area that doesn't move between scenes. */
 #story{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:4.7vh 5vw 6vh;background:#100e0c;cursor:auto;text-shadow:0 2px 6px #000}
-#stills06,#stills06 img,#story:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#stills06{z-index:-3}#stills06 img{object-fit:cover;opacity:0;transition:opacity .42s}#stills06 img.here{opacity:1}
+#stills06,#story:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stills06 video{width:100%;height:100%;object-fit:contain}
+#stills06{z-index:-3;overflow:hidden;background:#050609}
 #story:after{content:'';z-index:-1;background:linear-gradient(#06080da8,transparent 23%,transparent 54%,#0a0909b8 76%,#090707f7),repeating-linear-gradient(transparent 0 2px,#00000010 2px 3px)}
 #story header,#story footer{display:flex;justify-content:space-between;align-items:center;gap:3vw;padding:0}
 #story header span,#chapter06{font:600 clamp(12px,1vw,17px)/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;color:#ffcb90}
@@ -301,8 +302,8 @@ body:has(#floorPlan:not([hidden])) #floorPlan{top:48%}
 #strip06 i.past,#strip06 i.present:before{background:#f9c68a}
 #strip06 i.present:before{content:'';position:absolute;inset:0;transform-origin:left;animation:recording06 var(--duration,5s) linear both}
 @keyframes recording06{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-aspect-ratio:1/1){#stills06 img{object-fit:contain;object-position:50% 30%}#story:after{background:linear-gradient(transparent 45%,#0c0909 78%)}}
-@media(prefers-reduced-motion:reduce){#stills06 img{transition:none}}
+@media(max-aspect-ratio:1/1){#story:after{background:linear-gradient(transparent 45%,#0c0909 78%)}}
+
 
 .mannequin{position:relative}
 .plus .mannequin{padding-inline:.28em}
@@ -791,15 +792,19 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .range16 #life .breath71{min-height:31px}
 @media(max-width:680px){#life .breath71{font-size:12px;gap:4px}#life .breath71 span{font-size:13px}}
 #ammo .treatment21 .food46{width:38px;height:38px}
-/* Keep the whole rooftop, including the ring above and the handcuffs below, at every aspect ratio. */
 #finale36{
  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;
  box-sizing:border-box;padding:0;border:0;margin:0;background:#06070b;color:#fff4de;
  font-family:O,'Arial Narrow',sans-serif;user-select:none
 }
 #finale36::backdrop{background:#06070b}
-#finale36 .film36,#finale36 img,#finale36 .credit36{position:absolute;inset:0;width:100%;height:100%;outline:0}
-#finale36 img{object-fit:contain;opacity:0}
+#finale36 .film36,#finale36 .credit36{position:absolute;inset:0;width:100%;height:100%;outline:0}
+.shot176{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,177.7778vh);aspect-ratio:16/9;overflow:hidden;opacity:0}
+.shot176>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shot176 img{object-fit:contain}
+.shot176 img:first-child{object-fit:cover}
+.light176{mix-blend-mode:screen}
+.beacon176{position:absolute;width:.75%;height:.42%;background:#dfedff;box-shadow:0 0 .4vw .2vw #39f,0 0 1.1vw .56vw #005aff,0 .6vw .48vw .14vw #367dff}
 #finale36 .sub36{
  position:absolute;bottom:max(0px,calc(50vh - 34vw));left:0;right:0;padding:4.7vh 3vw 2.45vh;
  background:linear-gradient(transparent,rgba(5,6,12,.64) 60%,rgba(5,6,12,.85));
@@ -1288,7 +1293,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/72c4abf546748f7e.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/12a835f5c0dc4972.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
