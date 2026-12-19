@@ -645,7 +645,8 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .adjust135 button[aria-pressed=true]{color:var(--gold);background:#613619;border-color:var(--gold)}
 .adjust135 button:hover{border-color:var(--gold)}
 .field135[hidden]{display:none}
-.field135{display:grid;grid-template-columns:1fr 4.5em 1.3em;gap:3px 6px;align-items:center}
+.field135{display:grid;grid-template-columns:1fr 4.5em 1.3em 32px;gap:3px 6px;align-items:center}
+.adjust135 .undo174{padding:0;height:30px;font:22px/1 sans-serif;color:var(--gold)}
 .field135 label{grid-column:1;cursor:text}
 .field135 input{min-width:0;width:100%;margin:0}
 .field135 input[type=range]{grid-column:1/-1;grid-row:2;height:20px;cursor:pointer;accent-color:var(--gold);touch-action:none}
@@ -653,7 +654,7 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .field135 span,.adjust135 small{font-size:.82em;color:#d4b28b}
 @media(max-height:760px){
  .adjust135{gap:7px}
- .field135{grid-template-columns:6.4em minmax(0,1fr) 4em 1.3em;gap:4px}
+ .field135{grid-template-columns:6.4em minmax(0,1fr) 4em 1.3em 32px;gap:4px}
  .field135 input[type=range]{grid-column:2;grid-row:1}
 }
 @media(max-height:520px){
@@ -661,9 +662,10 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
  .panel.wide:has(.view135){padding:9px 14px}
  .panel.wide:has(.view135) h2{font-size:20px}
  .panel.wide:has(.view135) hr{margin:5px 0 8px}
- .view135{grid-template-columns:minmax(0,1fr) max(32%,220px);font-size:15px;gap:14px}
+ .view135{grid-template-columns:minmax(0,1fr) max(36%,265px);font-size:15px;gap:14px}
  .adjust135{gap:6px}
  .adjust135 :is(button,select){padding:.36em}
+ .adjust135 .undo174{height:26px}
  .field135 input[type=number]{height:24px}
  .adjust135{max-height:calc(96vh - 65px);overflow-y:auto}
 }
@@ -1286,7 +1288,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/16ecad903ca7d159.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/91687ba525984dc0.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
