@@ -671,6 +671,7 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
  .adjust135{max-height:calc(96vh - 65px);overflow-y:auto}
 }
 @media(max-width:620px) and (orientation:portrait){.view135{grid-template-columns:1fr}.screen135{width:60%;margin:auto}}
+.privacy summary{cursor:pointer;padding:8px 0;color:#efdbbe}
 .raidStats{display:grid;grid-template-columns:1.2em 1fr;gap:2px 8px;align-items:center;font:16px O,sans-serif;color:#efdbbe;cursor:pointer;text-align:left}
 .raidStats input{margin:0;accent-color:#eaaa52;width:1em;height:1em}
 .raidStats small{grid-column:2;color:#c5baa9;font:12px/1.3 sans-serif}
@@ -1296,7 +1297,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/eb77443a0c436551.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/b02aa4ce12abf8d7.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
