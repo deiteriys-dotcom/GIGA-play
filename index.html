@@ -1273,7 +1273,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/5bb005d7dc3a475f.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/7511ace39877c45a.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
