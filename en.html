@@ -675,6 +675,35 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 .raidStats{display:grid;grid-template-columns:1.2em 1fr;gap:2px 8px;align-items:center;font:16px O,sans-serif;color:#efdbbe;cursor:pointer;text-align:left}
 .raidStats input{margin:0;accent-color:#eaaa52;width:1em;height:1em}
 .raidStats small{grid-column:2;color:#c5baa9;font:12px/1.3 sans-serif}
+
+/* Conversation in apartment 47 */
+#layer:has(#contact180){padding:0;justify-content:end;backdrop-filter:none;background:linear-gradient(90deg,transparent 30%,#10090280 64%);overflow:hidden}
+#contact180{
+ --pad:clamp(16px,2.4vw,40px);width:clamp(44vw,620px,56vw);height:100%;display:flex;flex-direction:column;
+ background:linear-gradient(125deg,#2c2118ec,#141310fa 55%,#211910fa),var(--glass);
+ border-left:2px solid #c89255;box-shadow:-14px 0 42px #11090488;color:#f0dfc3;
+ font:clamp(17px,1.42vw,23px)/1.44 Georgia,"Times New Roman",serif;
+}
+#contact180 header{display:flex;justify-content:space-between;align-items:center;margin:0 var(--pad);padding:1.6vh 0;border-bottom:1px solid #b5986d55}
+#contact180 header b{font:1.35em O,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffca81}
+#contact180 header button{font:25px/1 sans-serif;background:none;padding:4px 8px;color:#dac6a8}
+#contact180 article,#contact180 nav{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#835d38 transparent;scrollbar-width:thin}
+#contact180 article{flex:1;padding:1.8vh var(--pad)}
+#contact180 p{margin-bottom:.8em}
+#contact180 p b{color:#e8a65d;text-transform:uppercase;font:1em O,sans-serif;letter-spacing:.045em}
+#contact180 p b:after{content:"  /  ";white-space:pre;color:#a38b69}
+#contact180 .mine180 b{color:#97c7be}
+#contact180 .aside180{color:#c6b59e;font-style:italic}
+#contact180 nav{flex:none;max-height:43%;counter-reset:option;padding:1.2vh var(--pad) 2vh;border-top:1px solid #a87a4f69;background:#0d0b09aa}
+#contact180 nav button{counter-increment:option;display:flex;gap:.7em;text-align:left;width:100%;border:0;background:none;color:#f8cc8d;padding:.28em .45em;line-height:1.23}
+#contact180 nav button:before{content:counter(option) ".";color:#cb8e51;font:1em O,sans-serif}
+#contact180 nav button:last-child{color:#c9b9a2}
+#contact180 nav button:hover,#contact180 nav button:focus-visible{color:#fff3dd;background:#82452270;outline:0;box-shadow:inset 3px 0 #f0ad5d}
+@media(max-height:560px),(max-width:810px){
+ #contact180{width:59vw;font-size:clamp(14px,1.9vw,17px);line-height:1.26;--pad:14px}
+ #contact180 header{padding:3px 0}#contact180 p{margin-bottom:.5em}
+ #contact180 nav button{min-height:32px;align-items:center}
+}
 #layer:has(.evolution37){background:linear-gradient(110deg,#110d09c4,#2216098c);backdrop-filter:blur(4px)}
 .panel.evolution37{width:min(830px,100%);background:linear-gradient(120deg,#30251aea,#18140ff7 65%),var(--glass);padding:clamp(16px,3vh,32px);font:clamp(15px,2vh,19px)/1.28 O,sans-serif}
 .evolution37 header,.evolution37 footer,.lead37,.spec37,.progress37,.result37{display:flex;align-items:center;gap:14px}
@@ -1297,7 +1326,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/c5d9c3c94c38f3ec.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/1fb4c0c27487e072.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
