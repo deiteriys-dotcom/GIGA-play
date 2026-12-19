@@ -165,6 +165,10 @@ h3 .ic,#prompt .ic{margin-right:7px;vertical-align:-5px}
 .pickedUp .ic{opacity:.22}
 #ghost{position:fixed;pointer-events:none;z-index:50;filter:drop-shadow(0 7px 8px #000b)}
 .mannequin,.treatFigure76,.tipFigure76{background:url(play/2080031def095f2d.png) center/auto 99% no-repeat}
+.civilian180-1{background-image:url(play/8884768ab0339580.png)}
+.civilian180-2{background-image:url(play/816efc642b42a58f.png)}
+.civilian180-3{background-image:url(play/53dbf4d5c4291f0d.png)}
+.civilian180-4{background-image:url(play/88a44725a780cee0.png)}
 .mannequin{min-height:25.85em;margin-bottom:.65em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);padding:.34em 2.2em .52em}
 .mannequin .tile{height:5.85em;width:6em;align-self:center;margin-bottom:1.08em}
 .mannequin .tile:nth-child(even){justify-self:end}
@@ -1326,7 +1330,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/1fb4c0c27487e072.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/5f547c3be5dfbfe2.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
