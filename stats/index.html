@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://dqjyqqwxzhlsrdboltvg.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Крысиный рейд · Аналитика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f0e9dd;background:#151515;font:15px/1.5 system-ui,sans-serif;--gold:#ffbf71;--line:#413a34;--muted:#c0b7ac}
+main,header{width:min(1280px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:2px;color:var(--gold)}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:29px}h2{font-size:19px}h3{font-size:15px;color:var(--gold)}
+button,input,select{border:1px solid #625344;border-radius:5px;padding:10px 14px;background:#282420;color:inherit;font:inherit;max-width:100%}
+button,select{cursor:pointer}button:hover,tr[tabindex]:hover{background:#453426}button:disabled{opacity:.55}
+strong,small,.gold{color:var(--gold)}small{font:13px monospace}p,.muted,th{color:var(--muted)}b{font-variant-numeric:tabular-nums}
+#login{width:min(480px,95%);margin:7vh auto;padding:32px;background:linear-gradient(180deg,#13111129,#151515 180px),url('cover.jpg') right top/auto 220px no-repeat,#151515;border:1px solid var(--line);border-radius:8px}
+#login h1{margin-top:110px}label,input{display:block}#login input{width:100%;margin:5px 0 16px;background:#1e1e1e}
+.primary{background:var(--gold);color:#251c12;font-weight:bold}.primary:hover{background:#ffd293}
+#status{color:#ffcb98;max-width:610px;margin:12px auto;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}
+.card,section{background:#201f1e;border:1px solid var(--line);border-radius:7px;padding:18px;min-width:0}
+.card b{display:block;font-size:26px;margin:3px 0;color:#ffcf91}section{margin:16px 0}
+.split{display:grid;grid-template-columns:1.75fr 1fr;gap:16px}.split section{margin:0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:10px;text-align:left;border-bottom:1px solid #393534;font-size:14px}
+th{font-weight:500}tr[tabindex]{cursor:pointer}tr:last-child td{border:0}
+.won{color:#9ed4a8}.dead{color:#ff9b87}.active,.saved{color:#dbbf8f}
+dialog{background:#181818;color:inherit;width:min(920px,94%);padding:24px;border:1px solid #635244;border-radius:8px}dialog::backdrop{background:#000a}
+.item{border-top:1px solid var(--line);padding:9px 0;display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.item img{width:54px;height:45px;object-fit:contain}.item span{display:block;font-size:14px}
+.track{background:#47372a;margin:5px 0 14px;height:5px}.track div{background:#d9a362;height:100%}
+#profile{overflow-wrap:anywhere}#board{padding:16px 0 50px}#tools{margin-bottom:14px}
+[hidden]{display:none!important}@media(max-width:850px){.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.card,section{padding:12px}header{font-size:12px;letter-spacing:1px}h1{font-size:24px}#login{padding:18px}td,th{padding:9px 6px}}
+</style>
+<header><b>КРЫСИНЫЙ РЕЙД　/　АНАЛИТИКА</b><button id="exit" hidden>Выйти</button></header>
+<main>
+<div id="status" role="status"></div>
+<form id="login" method="post">
+<h1>Вход в отчёты</h1><p>Для владельца игры. Здесь используется отдельная учётная запись аналитики.</p>
+<label>Электронная почта<input type="email" name="email" required autocomplete="username"></label>
+<label>Пароль панели<input type="password" name="password" required minlength="8" autocomplete="current-password"></label>
+<div class="row"><button class="primary">Войти</button><button value="signup" id="signup">Первый вход</button></div>
+<details><summary style="cursor:pointer;margin-top:18px">Как войти впервые</summary><p>Введи согласованный адрес и придумай отдельный пароль от 8 символов. Нажми «Первый вход», подтверди адрес по ссылке из письма Supabase и вернись сюда. Пароль от кабинета Supabase сюда вводить не нужно.</p></details>
+</form>
+<div id="board" hidden>
+<div class="row"><h1>Сводка по игре</h1><div class="row"><select id="period" aria-label="За период"><option value="1">За 24 часа</option><option value="7" selected>За 7 дней</option><option value="30">За 30 дней</option><option value="90">За 90 дней</option></select><button id="reload">Обновить</button></div></div>
+<p id="stamp"></p><div id="metrics" class="grid"></div>
+<div class="split"><section><h2>Оружие по числу выстрелов</h2><div class="scroll" id="guns"></div></section><section><h2>Причины гибели</h2><div id="causes"></div></section></div>
+<section><div class="row" id="tools"><h2>История рейдов</h2><div class="row"><input type="search" id="query" placeholder="ID игрока или код дома" aria-label="Поиск"><select id="filter" aria-label="Исход"><option value="">Все исходы</option><option value="won">Победа</option><option value="dead">Гибель</option><option value="saved">Сохранено</option><option value="active">Без финала</option></select></div></div>
+<div id="history" class="scroll"></div></section>
+<section><h2>Посещения</h2><div id="visits" class="scroll"></div></section>
+<p>Учитываются только участники, включившие статистику. Игрок — случайный идентификатор браузера. Посещение — загрузка игры с согласием. Время рейда не включает паузу. Винрейт и среднее время считаются по завершённым рейдам. Незавершённые рейды показаны на момент последней записи. Стрельбище и арена исключены.</p>
+</div>
+<dialog id="detail"><div class="row"><h2 id="profile"></h2><button id="close">Закрыть</button></div><div id="report"></div></dialog>
+</main><script src="panel.js"></script></html>
