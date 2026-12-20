@@ -1445,10 +1445,12 @@ body:has(#bench206) :is(#location,#goal){left:max(3vw,env(safe-area-inset-left))
  body:has(#bench206) :is(#location,#goal){visibility:hidden}
  #bench206{justify-content:center}
 }
+#layer .panel:has(.results206){width:min(760px,96vw)}
+#details208 p{font-size:.95em;color:#e3c9a7}
 .results206 table{border-collapse:collapse;width:100%;font:clamp(13px,2.4vh,18px)/1.32 Arial,sans-serif;font-variant-numeric:tabular-nums}
 .results206 :is(th,td){text-align:right;padding:.45vh .36em;white-space:nowrap;border-bottom:1px solid #ffe3af26}
 .results206 :is(th,td):first-child{text-align:left}
-.results206 th,.results206 td:nth-child(3){color:var(--gold);font-weight:bold}
+.results206 th,#summary208 td:nth-child(3),#details208 td:nth-child(7){color:var(--gold);font-weight:bold}
 .results206 tr:nth-child(n+7){background:#ffc27712}
 .results206 footer{display:flex;gap:1em;margin-top:1.4vh;font:inherit;color:inherit}
 .results206 footer button{flex:1;font:inherit;min-height:36px;padding:.3em}
@@ -1456,7 +1458,8 @@ body:has(#bench206) :is(#location,#goal){left:max(3vw,env(safe-area-inset-left))
  #layer .panel:has(.modes204,.results206){padding:1.6vh 2vw}
  .raid198.modes204 .action{height:clamp(44px,16vh,65px);gap:.08em}
  .modes204 b{font-size:1.18em}
- .results206 :is(th,td){padding-block:.24vh}
+ .results206 :is(th,td){padding:.16vh .24em}
+ .results206 table{line-height:1.2}
 }
 </style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
@@ -1529,7 +1532,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/c121c2e020d98b25.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/b8b5afa69f14bfff.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
