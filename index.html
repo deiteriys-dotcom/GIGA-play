@@ -631,6 +631,21 @@ body:has(#floorPlan:not([hidden])) #floorPlan.atlas66 svg{height:min(69vh,52vw,c
 #hud :is(#location,#guide):empty{display:none}
 #screen:has(~ #hud.fallen104:not([hidden])){animation:fall104 1.15s ease-out both}
 @keyframes fall104{from{filter:none}to{filter:saturate(.23) brightness(.53)}}
+#hud:not(.out207) #squad207,#hud.out207>:not(#squad207,#location,#goal),
+#hud.out207:not([hidden]) ~ #pad93:not(.editing) [data-pad]:not([data-pad=pause]){display:none}
+#squad207{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:max(4vh,env(safe-area-inset-bottom));font:clamp(17px,2.7vh,24px)/1.2 O;letter-spacing:.035em;text-align:center;color:#fff0d9}
+#squad207>div{background:linear-gradient(100deg,#19100bf2,#302117ee);border:1px solid #e6b57a91;box-shadow:0 6px 26px #0007}
+#squad207 .result207{align-self:center;display:grid;gap:1.2vh;min-width:min(76vw,38vh + 128px);padding:2.4vh 5vw;border-top:3px solid var(--gold)}
+.result207 strong{font:clamp(34px,7.2vh,74px)/1.06 O;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.result207.lost strong{color:#ff9974}
+.result207 b{font:1.44em O;letter-spacing:.12em;border-block:1px solid #f4c38d44}
+.down207{padding:.52em 1.2em}
+.watch207{display:flex;align-items:center}
+.watch207>div{display:grid;gap:3px;min-width:clamp(170px,24vw,300px);padding:.32em 1em}
+.watch207 b{font-weight:400;color:var(--gold)}
+.watch207 span{font-size:.84em;color:#ebd7be}
+.watch207 button{pointer-events:auto;align-self:stretch;min-width:52px;min-height:48px;touch-action:manipulation;line-height:1;font-size:30px;padding:0 .4em;color:var(--gold);background:#462e1c88}
+.watch207 button:is(:hover,:active):not(:disabled){background:#89532d}
 
 /* Per-model framing. The sample uses the player's full viewport ratio. */
 .panel.wide:has(.view135){width:min(1140px,96vw);padding:clamp(12px,2.4vh,24px);background-color:#1a110cf5}
@@ -1453,6 +1468,7 @@ body:has(#bench206) :is(#location,#goal){left:max(3vw,env(safe-area-inset-left))
 <div id="pulse20"></div><canvas id="impact20" width="384" height="224"></canvas><canvas id="bleed20" hidden></canvas>
 </div>
 <div id="location"></div><div id="goal"></div>
+<div id="squad207"></div>
 <div class="spot80" id="spot80" hidden aria-hidden="true"></div>
 <div id="guide"></div>
 <div id="target76" hidden aria-hidden="true"></div>
@@ -1513,7 +1529,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/ec678b242e483328.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/c121c2e020d98b25.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
