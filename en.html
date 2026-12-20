@@ -314,8 +314,8 @@ body:has(#floorPlan:not([hidden])) #floorPlan{top:48%}
 .map06 .fracture49{display:block;font-size:.81em;line-height:1.48}
 .map06{position:absolute;inset:0;width:min(22.3em,100%);margin:auto;pointer-events:none}
 .map06>div:after{content:'';position:absolute;top:50%;height:1px;background:var(--ink);opacity:.69;width:2em}
-.map06>div:nth-child(1):after,.map06>div:nth-child(4):after,.map06>div:nth-child(6):after{left:100%}
-.map06>div:nth-child(2):after,.map06>div:nth-child(3):after,.map06>div:nth-child(5):after{right:100%}
+.map06>div:nth-child(odd):after{left:100%}
+.map06>div:nth-child(even):after{right:100%}
 .map06>div:first-child:after{width:2.55em}
 .map06>div:nth-child(3):after,.map06>div:nth-child(4):after{width:.9em}
 .map06>div{position:absolute;transform:translate(-50%,-50%);width:3.64em;background:#100d09dd;color:var(--ink);border:1px solid #e8c89744;box-shadow:0 1px 5px #140b06b0;text-align:center;padding:.1em .2em .22em;font:normal .91em/1.2 O}
@@ -1161,11 +1161,11 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 .suit87 .plate87{position:absolute;filter:drop-shadow(0 2px 1.5px #140906ed) brightness(1.08);background-size:100% 100%}
 .suit87 .zone87-1{width:25%;left:37.5%;height:15.5%;top:20%;z-index:1}
 .suit87 .zone87-2,.suit87 .zone87-3{width:14%;height:9.1%;top:18.5%}
-.suit87 .zone87-2{right:25.6%;transform:scaleX(-1)}
-.suit87 .zone87-3{left:25.6%}
+.suit87 .zone87-2{left:25.6%}
+.suit87 .zone87-3{right:25.6%;transform:scaleX(-1)}
 .suit87 .zone87-4,.suit87 .zone87-5{width:12.8%;height:8.8%;top:70.5%}
-.suit87 .zone87-4{right:33.9%}
-.suit87 .zone87-5{left:33.9%}
+.suit87 .zone87-4{left:33.9%}
+.suit87 .zone87-5{right:33.9%}
 .suit87 .p3t5{height:11%;top:69.5%}
 .suit87 .zone87-1:before,.suit87 .zone87-1:after{content:'';position:absolute;z-index:-1;top:-25%;height:31%;width:13%;background:repeating-linear-gradient(#534231,#443626 2px,#2a201b 3px);border:1px solid #201815;border-bottom:2px solid #ab8d62}
 .suit87 .zone87-1:before{left:9%;transform:rotate(-17deg)}
@@ -1214,7 +1214,7 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 #pad93 [data-pad=KeyF]:has(.eye192){grid-template-columns:1fr 32%;padding-right:0}
 #pad93 .eye192{display:grid;place-items:center;width:100%;height:100%;color:#ffd78a;border-left:1px solid #ffd78a99;background:#17140ecc}
 #pad93.viewing192 button:not([data-pad=KeyF],[data-pad=view],[data-pad=pause]){visibility:hidden}
-#pad93.viewing192 [data-pad=KeyF]{opacity:.25!important}
+#pad93.viewing192 [data-pad=KeyF]{left:14%!important;top:80%!important;width:min(24vw,132px)!important;opacity:.9!important}
 #pad93 button:is(.pressed,.active){border-color:#ffc974;color:#ffc974;box-shadow:0 0 0 3px #ffbd615c;background-color:#714415}
 #tools93{position:fixed;top:3px;left:50%;transform:translateX(-50%);z-index:121;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:min(78vw,690px);gap:4px;padding:5px;font:15px O;background:#17120ef5;border:1px solid #725f43}
 #tools93.bottom{top:auto;bottom:3px}
@@ -1339,7 +1339,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/12d659bf8cd071c1.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/1e45ec2d964b447f.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
