@@ -1417,6 +1417,32 @@ body:has(#floorPlan:not([hidden])) #hud :is(#ammo,#ready15,#snack){visibility:hi
  body:not(.still198) .modes204 .action:before{transition:transform .32s ease-out}
  body:not(.still198) .modes204 .action:is(:hover,:focus-visible):before{transform:scale(1.05)}
 }
+
+/* Benchmark */
+.panel [data-a=bench206]{margin-top:1.3vh;color:var(--gold)}
+.panel [data-a=bench206] small{font-size:.9em;color:#e3c9a7}
+body:has(#bench206) #pad93{visibility:hidden}
+body:has(#bench206) :is(#location,#goal){left:max(3vw,env(safe-area-inset-left))}
+#bench206{position:fixed;inset:0;z-index:500;display:flex;justify-content:flex-end;align-items:flex-start;padding:3vh max(3vw,env(safe-area-inset-right)) 0 2vw;touch-action:none}
+#bench206>div{display:flex;align-items:center;gap:1em;padding:4px 4px 4px 1em;color:var(--gold);background:#170f09ee;border:1px solid #ad794c;font:clamp(16px,3.8vh,23px)/1.2 O;letter-spacing:.025em}
+#bench206 button{font:inherit;min-height:36px;padding:4px 1em}
+@media(max-width:700px),(max-aspect-ratio:3/2){
+ body:has(#bench206) :is(#location,#goal){visibility:hidden}
+ #bench206{justify-content:center}
+}
+.results206 table{border-collapse:collapse;width:100%;font:clamp(13px,2.4vh,18px)/1.32 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.results206 :is(th,td){text-align:right;padding:.45vh .36em;white-space:nowrap;border-bottom:1px solid #ffe3af26}
+.results206 :is(th,td):first-child{text-align:left}
+.results206 th,.results206 td:nth-child(3){color:var(--gold);font-weight:bold}
+.results206 tr:nth-child(n+7){background:#ffc27712}
+.results206 footer{display:flex;gap:1em;margin-top:1.4vh;font:inherit;color:inherit}
+.results206 footer button{flex:1;font:inherit;min-height:36px;padding:.3em}
+@media(max-height:420px){
+ #layer .panel:has(.modes204,.results206){padding:1.6vh 2vw}
+ .raid198.modes204 .action{height:clamp(44px,16vh,65px);gap:.08em}
+ .modes204 b{font-size:1.18em}
+ .results206 :is(th,td){padding-block:.24vh}
+}
 </style></head>
 <body>
 <canvas id="screen"></canvas>
@@ -1487,7 +1513,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/9f6cd30af9729e07.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/ed914efc8474072c.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
