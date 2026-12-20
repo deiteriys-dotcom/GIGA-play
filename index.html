@@ -1269,6 +1269,142 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 .mobile93 #floorPlan :is(.sheet65,svg){pointer-events:auto;touch-action:manipulation}
 .mobile93 #floorPlan .sheet65{min-height:32px}
 body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
+/* Opening. The lamp and the winter light stay in different parts of the frame. */
+#front{--edge:clamp(20px,6.6vw,150px);padding:4.4vh var(--edge);background-color:#110e0c}
+#front:after{background:linear-gradient(90deg,#090908ed,#0d0b09af 28%,transparent 61%),linear-gradient(0deg,#070709bc,transparent 28%,transparent 77%,#07070973),repeating-linear-gradient(#100a090c 0 1px,transparent 1px 3px)}
+#front .topline{border:0;padding:0;gap:1.6vw}
+#front .seal{margin-right:auto;gap:.6em;color:#d9c4a4;letter-spacing:.11em;font:clamp(13px,2.1vh,19px) O}
+#front .seal .ic{--size:1.62em!important}
+#front #language,#front #soundButton{font:clamp(14px,2.25vh,21px) O;letter-spacing:.05em;padding:.35em .65em;line-height:1.35;color:#f6e1bf;background:#130f0a9c;border:1px solid #e8c7944a}
+#front :is(#soundButton,#language):hover{background:#25180be0;color:var(--gold);border-color:var(--gold)}
+#front footer{color:#c6b598;font-size:clamp(10px,1.66vh,16px)}
+#front #start h1{display:block;width:max-content;font-size:min(8.9vw,13.2vh);line-height:1.08;letter-spacing:-.032em;margin:0 0 4vh;filter:drop-shadow(1px 4px 5px #090606ba);text-shadow:none}
+#front #start h1 span,#front #start h1 em{display:block;background:linear-gradient(#fff6df 20%,#ddc399);background-clip:text;color:transparent}
+#front #start h1 em{color:transparent;background-image:linear-gradient(#ffca78,#cd6a24);display:flex;align-items:center;gap:.2em}
+#front #start h1 em:after{content:'';flex:1;height:.12em;background:repeating-linear-gradient(120deg,#ffb851c7 0 .079em,transparent .08em .128em);mask-image:linear-gradient(90deg,black,transparent)}
+#front #home{width:min(36vw,410px);min-width:min(252px,88vw);gap:.45vh}
+#front #home button.action{position:relative;display:flex;justify-content:start;line-height:1.15;gap:.86em;text-transform:uppercase;font-size:clamp(19px,3.55vh,37px);letter-spacing:.06em;padding:.31em .65em .33em;border:none;background:none;box-shadow:none;color:#f1ddbd;transition:padding .17s,background .17s,color .17s;isolation:isolate}
+#front #home .action:before{content:'';position:absolute;inset:0;z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .19s;opacity:.93;background:linear-gradient(96deg,#ffca77 0,#e79a49 55%,#c5853600);border-left:3px solid #fff3c4;clip-path:polygon(0 3%,100% 0,95% 95%,0 100%)}
+#front #home .action .ic{--size:.91em!important;opacity:.86}
+#front #home .action:is(.primary,:hover,:focus-visible){color:#21150c;padding-left:1.05em;filter:none}
+#front #home .action:is(.primary,:hover,:focus-visible):before{transform:none}
+#front #home:has(button:is(:hover,:focus-visible)) .primary:not(:hover,:focus-visible){color:#ffeacb;padding-left:.65em}
+#front #home:has(button:is(:hover,:focus-visible)) .primary:not(:hover,:focus-visible):before{transform:scaleX(0)}
+#front .dust198{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 60% 11%,#f479242d,transparent 19%),radial-gradient(ellipse at 63% 41%,#accbfa15,transparent 22%)}
+.dust198 i{position:absolute;left:62%;top:33%;width:2px;height:2px;background:#ffecc199;box-shadow:-8vw 6vh #fff7,-13vw -6vh #ffeaa885,6vw 11vh #fff8,3vw -5vh #fff8,4vw 10vh #fff7,-10vw 19vh #ffe49265,7vw -11vh #ffedaf91,11vw 21vh #fff6,2vw 26vh #fff5,-14vw 25vh #ffe1ba80,-4vw -15vh #fff8,-5vw 9vh #fff7,9vw 35vh #ffda9987}
+@keyframes float198{0%{opacity:0;transform:translate(1vw,12vh)}25%,72%{opacity:.79}100%{opacity:0;transform:translate(-3vw,-16vh)}}
+@keyframes slide198{from{opacity:0;transform:translateX(-1.3em)}}
+@keyframes panel198{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still198) .dust198 i{animation:float198 13s linear infinite}
+ body:not(.still198) .dust198 i:nth-child(2){animation-delay:-8s;animation-duration:18s;left:55%;filter:blur(.7px)}
+ body:not(.still198) .dust198 i:nth-child(3){animation-delay:-4s;animation-duration:10s;left:67%;width:1px;height:1px}
+ body:not(.still198) #front:not([inert]) #start h1{animation:slide198 .54s ease-out both}
+ body:not(.still198) #home .action{animation:slide198 .37s ease-out both}
+ #front #home button:nth-child(2){animation-delay:55ms}
+ #front #home button:nth-child(3){animation-delay:105ms}
+ #front #home button:nth-child(4){animation-delay:150ms}
+ #front #home button:nth-child(5){animation-delay:195ms}
+ body:not(.still198) :is(.panel:has(.options198,.raid198,.choice198),.fields198 section,.lesson76){animation:panel198 .18s ease-out}
+}
+#story:before{content:'';position:absolute;inset:0;pointer-events:none;background:black;opacity:0;z-index:3;transition:opacity .3s}
+#story.fade198:before{opacity:1;pointer-events:auto}
+#layer:has(.raid198,.options198,.choice198){background:linear-gradient(100deg,#090807bc,#120a0588);backdrop-filter:blur(4px)}
+#layer .panel:has(.options198,.raid198,.choice198){--rule:#eac3874f;width:min(640px,93vw);padding:clamp(14px,3.4vh,36px);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:1px;background:var(--glass),#17130ff5;font:clamp(16px,2.55vh,23px)/1.23 O}
+#layer .panel:has(.choice198){width:min(460px,90vw);text-align:left}
+#layer .panel:has(.options198){width:min(890px,94vw);display:flex;flex-direction:column;overflow:hidden}
+.panel:has(.options198,.raid198,.choice198) h2{font-size:clamp(24px,4.4vh,41px);color:#fff0d2}
+.panel:has(.options198,.raid198,.choice198) hr{margin:1.6vh 0;border-color:var(--rule);width:100%}
+.panel:has(.options198,.raid198,.choice198) .action{padding:.51em .81em;font:inherit;min-height:36px}
+.panel:has(.options198,.raid198,.choice198) .primary{font-weight:bold;text-transform:uppercase}
+.raid198 h3{margin:1.4vh 0 .82vh;text-transform:uppercase;letter-spacing:.09em;font:clamp(14px,2.1vh,20px) O;color:#e3c9a7}
+.raid198 h3:first-child{margin-top:0}
+.raid198 .diff11{padding:0;border:0;background:none}
+.raid198 .diff11>div,.sizes198{gap:.65em}
+.raid198 .diff11 small{padding:1.4vh 0 2.4vh;font:clamp(12px,1.98vh,18px) O;letter-spacing:.08em;text-align:left}
+.sizes198{display:grid;grid-template-columns:1fr 1fr}
+.raid198 button:not(.primary),.options198 nav button{border:1px solid var(--rule);font:inherit;padding:.45em .65em;transition:background .18s,border-color .18s;background:#36291c80}
+.raid198 button:hover,.options198 nav button:hover{border-color:var(--gold)}
+.raid198 button[aria-pressed=true],.options198 nav button[aria-pressed=true]{color:var(--gold);background:linear-gradient(105deg,#79451d80,#50371640);border-color:#f8bf71;box-shadow:inset 3px 0 var(--gold)}
+.sizes198 span{font-size:1.13em}
+.sizes198 small{margin-top:.25em;display:block;font:normal .76em O;text-transform:none;color:#d3b99a}
+.options198{display:grid;grid-template-columns:27% 1fr;gap:3%;min-height:0}
+.options198 nav{display:grid;gap:.55em;align-content:start}
+.options198 nav button{display:flex;align-items:center;gap:.6em}
+.options198 nav .ic{--size:1.05em!important}
+.fields198{height:min(53vh,485px);overflow:auto;padding-right:.6em;scrollbar-color:#ad7043 #26170d}
+.fields198 .setting{display:flex;gap:.5em;align-items:center;min-height:clamp(38px,5.3vh,56px);padding:.38em 0;cursor:pointer;border-bottom:1px solid #ffe3af1e;color:#f0dfc8}
+.fields198 .setting:hover{color:#ffc476}
+.fields198 .setting :is(input,select){margin:0 0 0 auto;cursor:pointer}
+.fields198 .setting select{padding:.18em .55em;background:#110d09;border:1px solid var(--rule);color:#ffc476}
+.fields198 output{min-width:3em;font:normal .93em O;color:var(--gold);text-align:right}
+.fields198 [type=range]{width:34%;height:1em}
+.fields198 [type=checkbox]{appearance:none;flex:none;width:2.1em;background:#120e0b;border:1px solid #9a7c58;display:flex;padding:.13em}
+.fields198 [type=checkbox]:before{content:'';width:.75em;height:.75em;background:#947f6c;transition:transform .18s}
+.fields198 [type=checkbox]:checked:before{transform:translateX(.96em);background:#ffbf69}
+.fields198 [type=checkbox]:checked{border-color:#f4b154;background:#563419}
+.fields198 .legend{font:normal .84em/1.35 O;color:#cdaf89}
+.fields198 button.action{margin:0 0 .38em;border-color:var(--rule);background:#48301e82}
+.fields198 button.action:hover{border-color:var(--gold)}
+.fields198 .action small{font:.83em O;color:#edbf82}
+.options198+.primary{align-self:flex-end;width:36%;margin-top:1.8vh}
+@media(max-height:550px){
+ #front{padding-block:3vh}
+ #front #start h1{font-size:min(9vw,12vh);margin-bottom:2vh}
+ #front #home button.action{font-size:clamp(15px,4.6vh,23px);padding-block:.27em}
+ #layer .panel:has(.options198,.raid198,.choice198){padding:2vh 2.6vw}
+ body:has(#layer:not([hidden]) .choice198) #captions{bottom:2vh;font-size:clamp(12px,3.8vh,17px);max-width:92vw}
+ #layer .panel:has(.choice198){margin-bottom:8vh;max-height:80vh}
+ .panel:has(.options198,.raid198,.choice198) hr{margin:1.2vh 0}
+ .panel:has(.options198,.raid198,.choice198) .action,.fields198 .setting{padding-block:.28em;min-height:32px}
+ .fields198{height:61vh}
+ .raid198 .diff11 small{padding:1.2vh 0}
+}
+@media(max-width:600px){
+ #front .seal{font-size:12px}
+ #front #start h1{font-size:min(13.5vw,12vh)}
+ #front #home{width:80vw}
+ .options198{display:flex;flex-direction:column;gap:.7em}
+ .options198 nav{grid-template-columns:repeat(3,1fr)}
+ .options198 nav button{justify-content:center;padding:.5em .2em}
+ .options198 nav .ic{display:none}
+ .options198+.primary{width:100%}
+ .sizes198 span{font-size:1em}
+ .fields198{padding:0}
+}
+
+/* The ink shares the page transform, while the labels stay sharp at
+   low 3D resolutions. Keep the two thumb rests outside the SVG. */
+body:has(#floorPlan:not([hidden])) #hud #floorPlan{
+ top:50%;left:50%;width:min(88vh,59vw);padding:0;
+ background:none;border:0;box-shadow:none;color:#312215;letter-spacing:.025em
+}
+body:has(#floorPlan:not([hidden])) #hud #floorPlan svg{
+ width:calc(100% - 16vh);height:min(53vh,43vw);outline:0;margin:1vh auto
+}
+#hud #floorPlan :is(.floors65 b,.floors65 strong,.sheet65,.route66,.hint66,.key66,.bolt66,small){color:#382515;border-color:#59402cb5}
+#hud #floorPlan.atlas66 .selected65{background:#462e1c;color:#ffe7bd}
+#hud #floorPlan.atlas66 .locked65{color:#665241}
+#hud #floorPlan :is(.gap66,.you66){color:#832818}
+#hud #floorPlan .live61{color:#762618}
+#hud #floorPlan .live61:before{background:currentColor;box-shadow:none}
+#floorPlan .notes198{display:flex;align-items:end;justify-content:space-between;gap:2%;text-align:left}
+#hud #floorPlan .intel78{color:#7a2917;display:grid;gap:0;line-height:1.26}
+#hud #floorPlan .intel78 span:first-child{color:#114c4a}
+#hud #floorPlan .key66{display:grid;grid-template-columns:auto auto;gap:0 2.4vh}
+#hud #floorPlan :is(.route66,.key66,.intel78){letter-spacing:.018em;font-size:clamp(11px,2vh,24px)}
+#hud #floorPlan .route66{white-space:normal;text-align:left}
+#floorPlan .hint66{text-align:right}
+#floorPlan .floors65 strong{overflow:hidden;text-overflow:ellipsis}
+body:has(#floorPlan:not([hidden])) #hud :is(#ammo,#ready15,#snack){visibility:hidden}
+@media(max-height:500px){
+ body:has(#floorPlan:not([hidden])) #hud #floorPlan{width:min(98vh,61vw)}
+ body:has(#floorPlan:not([hidden])) #hud #floorPlan svg{height:47vh}
+}
+@media(max-aspect-ratio:4/3){
+ body:has(#floorPlan:not([hidden])) #hud #floorPlan{width:63vw}
+ #hud #floorPlan :is(.route66,.key66,.intel78){font-size:clamp(10px,1.55vw,20px)}
+}
 </style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
 <canvas id="screen"></canvas>
@@ -1291,8 +1427,8 @@ body.mobile93:has(#floorPlan:not([hidden])) #floorPlan.atlas66{top:46%}
 <div id="life"></div><div id="ready15"><div id="grenades15" hidden></div><div id="ammo"></div></div><div id="timer"><span></span></div>
 </div>
 <div id="front" class="opening"><div class="topline"><span class="seal"> ЖИЛОЙ ДОМ № 17</span><button id="language" data-a="language" lang="en">English</button><button data-a="audio" id="soundButton">Звук включён</button></div>
-<main id="start">
-<h1>КРЫСИНЫЙ<br><em>РЕЙД</em></h1>
+<div class="dust198" aria-hidden="true"><i></i><i></i><i></i></div><main id="start">
+<h1><span>КРЫСИНЫЙ</span><em>РЕЙД</em></h1>
 <div id="home"></div></main>
 <footer><span>ПОДЪЕЗД 03</span><span id="boot">ЗАГРУЗКА ДОМА…</span></footer></div>
 <div id="story" hidden></div>
@@ -1339,7 +1475,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/8e6ab23f7bcc3195.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/e8636e01174156df.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
