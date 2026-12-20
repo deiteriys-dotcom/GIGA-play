@@ -1151,7 +1151,7 @@ body:has(#floorPlan:not([hidden])) #hud #guide:has(.lesson76){visibility:visible
 
 .plate87{background-position:center;background-repeat:no-repeat;background-size:contain}
 .ic.plate87{background-size:82% auto;filter:brightness(1.13) drop-shadow(0 2px 3px #090606)}
-.ic.plate87:is(.p0t4,.p0t5,.p3t5){background-size:auto 86%}
+.ic.plate87:is(.p0t4,.p0t5,.p0t8,.p3t5){background-size:auto 86%}
 .suit87{position:absolute;height:99%;aspect-ratio:2/3;left:50%;top:.5%;transform:translateX(-50%);pointer-events:none}
 .suit87 .plate87{position:absolute;filter:drop-shadow(0 2px 1.5px #140906ed) brightness(1.08);background-size:100% 100%}
 .suit87 .zone87-1{width:25%;left:37.5%;height:15.5%;top:20%;z-index:1}
@@ -1330,7 +1330,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/5f547c3be5dfbfe2.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/96ee9e2adaace57b.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
