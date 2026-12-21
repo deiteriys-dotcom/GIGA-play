@@ -1475,6 +1475,7 @@ body:has(#bench206) :is(#location,#goal){left:max(3vw,env(safe-area-inset-left))
 <div class="spot80" id="spot80" hidden aria-hidden="true"></div>
 <div id="guide"></div>
 <div id="target76" hidden aria-hidden="true"></div>
+<div id="charge180" hidden style="position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#20170cd9;color:#ffdea0;padding:4px 10px;font:14px monospace;pointer-events:none"></div>
 <div id="cross" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 <div id="rangeReadout42" hidden></div>
 <div class="feedback08" aria-hidden="true"><div class="tick08"><i></i><i></i><i></i><i></i></div><div class="arc08" hidden><canvas width="288" height="288"></canvas></div></div>
@@ -1532,7 +1533,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/72b46353e5ff267a.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/1ca66269aba36512.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
