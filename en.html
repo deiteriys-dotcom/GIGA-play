@@ -364,12 +364,38 @@ body:has(:where(#layer:not([hidden])) .kit) #snack{bottom:.35vh;transform:transl
 .kit:has([data-mod="3"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="3"],
 .kit:has([data-mod="4"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="4"],
 .kit:has([data-mod="5"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="5"],
-.kit:has([data-gun="0"]:is(:hover,:focus-visible,.pickedUp)) [data-mag="0"],
-.kit:has([data-gun="1"]:is(:hover,:focus-visible,.pickedUp)) [data-mag="1"],
-.kit:has([data-gun="2"]:is(:hover,:focus-visible,.pickedUp)) [data-mag="2"],
-.kit:has([data-gun="3"]:is(:hover,:focus-visible,.pickedUp)) [data-mag="3"],
-.kit:has([data-gun="4"]:is(:hover,:focus-visible,.pickedUp)) [data-mag="4"],
-.kit:has([data-gun="5"]:is(:hover,:focus-visible,.pickedUp)) [data-mag="5"],
+.kit:has([data-host="0-base0"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="0-base0"],
+.kit:has([data-feed="0-base0"]:is(:hover,:focus-visible,.pickedUp)) [data-host="0-base0"],
+.kit:has([data-host="0-custom3"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="0-custom3"],
+.kit:has([data-feed="0-custom3"]:is(:hover,:focus-visible,.pickedUp)) [data-host="0-custom3"],
+.kit:has([data-host="1-base1"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="1-base1"],
+.kit:has([data-feed="1-base1"]:is(:hover,:focus-visible,.pickedUp)) [data-host="1-base1"],
+.kit:has([data-host="2-base2"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="2-base2"],
+.kit:has([data-feed="2-base2"]:is(:hover,:focus-visible,.pickedUp)) [data-host="2-base2"],
+.kit:has([data-host="2-custom1"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="2-custom1"],
+.kit:has([data-feed="2-custom1"]:is(:hover,:focus-visible,.pickedUp)) [data-host="2-custom1"],
+.kit:has([data-host="2-custom2"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="2-custom2"],
+.kit:has([data-feed="2-custom2"]:is(:hover,:focus-visible,.pickedUp)) [data-host="2-custom2"],
+.kit:has([data-host="3-base3"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-base3"],
+.kit:has([data-feed="3-base3"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-base3"],
+.kit:has([data-host="3-custom4"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom4"],
+.kit:has([data-feed="3-custom4"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom4"],
+.kit:has([data-host="3-custom5"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom5"],
+.kit:has([data-feed="3-custom5"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom5"],
+.kit:has([data-host="3-custom6"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom6"],
+.kit:has([data-feed="3-custom6"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom6"],
+.kit:has([data-host="3-custom7"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom7"],
+.kit:has([data-feed="3-custom7"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom7"],
+.kit:has([data-host="3-custom8"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom8"],
+.kit:has([data-feed="3-custom8"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom8"],
+.kit:has([data-host="4-custom9"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="4-custom9"],
+.kit:has([data-feed="4-custom9"]:is(:hover,:focus-visible,.pickedUp)) [data-host="4-custom9"],
+.kit:has([data-host="5-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="5-base5"],
+.kit:has([data-feed="5-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-host="5-base5"],
+.kit:has([data-host="8-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="8-base5"],
+.kit:has([data-feed="8-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-host="8-base5"],
+.kit:has([data-host="9-custom0"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="9-custom0"],
+.kit:has([data-feed="9-custom0"]:is(:hover,:focus-visible,.pickedUp)) [data-host="9-custom0"],
 .kit:has([data-pair="mag0"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack0"],
 .kit:has([data-pair="mag1"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack1"],
 .kit:has([data-pair="mag2"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack2"],
@@ -1533,7 +1559,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/6baee0ba02e1dccc.json')))
+  const {data,packs,script}=JSON.parse(new TextDecoder().decode(await request('play/c493c53b33291767.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
