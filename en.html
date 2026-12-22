@@ -1487,6 +1487,178 @@ body:has(#bench206) :is(#location,#goal){left:max(3vw,env(safe-area-inset-left))
  .results206 :is(th,td){padding:.16vh .24em}
  .results206 table{line-height:1.2}
 }
+/* Raid warnings */
+.alerts80:has(>.warnings246:only-child){min-width:0}
+.warnings246{display:flex;align-items:center;gap:.45em;padding:.1em 0}
+#hud .status246{display:inline-block;width:clamp(22px,3.2vh,30px);height:clamp(22px,3.2vh,30px);vertical-align:middle;flex:none;color:#ffc16d;filter:drop-shadow(0 1px 1px #110903)}
+#hud .tox246{color:#d5dc8c}
+#hud .critical246,#hud .jam246{color:#ff7553}
+/* Leave the left thumbstick clear. Keep the warning strip beside health. */
+.mobile93 #life .alerts80:has(>.warnings246){left:calc(100% + 6px);bottom:-1px;min-width:0;max-width:min(16em,32vw);padding:.26em .4em}
+.mobile93 .warnings246{gap:3px}
+body:not(.mobile93) #ready15 #ammo:empty{display:none}
+/* Opening typography and left-lit navigation, scoped to full menu dialogs. */
+#layer:has(>.menu247){
+ --paper247:#f1ddbd;--line247:#eac3874f;--shadow247:#110d09b3;
+ --title247:linear-gradient(#fff6df 20%,#ddc399);
+ --amber247:linear-gradient(#ffca78,#cd6a24);
+ --rail247:linear-gradient(96deg,#ffca77 0,#e79a49 57%,#c5853600);
+ --edge247:clamp(20px,6.6vw,150px);
+ color:var(--paper247)
+}
+#front[inert]:not([hidden]):has(~ #layer:not([hidden])>.menu247) :is(#start,.topline){visibility:hidden}
+#layer:has(>.menu247):not(:has(.tune18,.fitting16)){
+ justify-content:start;padding:4vh var(--edge247);
+ background:linear-gradient(90deg,#090806ed,#100b07bd 41%,#120e0a40 83%,#0b070630);
+ backdrop-filter:blur(3px)
+}
+#front:not([hidden])~#layer:has(>.menu247){
+ background:linear-gradient(90deg,#0c080597,transparent 71%);backdrop-filter:none
+}
+#layer>.panel.menu247{
+ --rule:var(--line247);background:none;backdrop-filter:none;box-shadow:none;
+ border:none;border-radius:0;padding:0;max-height:92vh;overflow:auto;
+ scrollbar-color:#ad7043 #26170d;color:var(--paper247);
+ font:clamp(16px,2.65vh,23px)/1.3 O,sans-serif
+}
+#layer>.menu247:not(.wide,.evolution37):not(:has(.options198,.view135,.tune18,.fitting16,.results206)){
+ width:min(45vw,68vh,670px);min-width:min(400px,100%);max-width:100%
+}
+#layer>.menu247>.row:first-child{gap:1em;align-items:center}
+#layer>.menu247 h2{
+ font:700 clamp(38px,min(6vw,8.8vh),88px)/1.15 O,sans-serif;
+ text-transform:uppercase;letter-spacing:-.03em;margin:0;
+ background:var(--title247);background-clip:text;color:transparent;
+ filter:drop-shadow(1px 3px 4px #090606ba);text-shadow:none
+}
+#layer>.menu247 h2>span{background:var(--amber247);background-clip:text;color:transparent}
+#layer>.menu247>hr{margin:1.75vh 0;border:0;border-top:1px solid var(--line247);width:100%}
+#layer>.menu247 .close82{
+ flex:none;color:var(--paper247);border:1px solid var(--line247);border-radius:0;
+ background:var(--shadow247);width:clamp(34px,4.6vh,46px);height:clamp(34px,4.6vh,46px)
+}
+#layer>.menu247 .close82:is(:hover,:focus-visible){color:var(--gold);border-color:var(--gold)}
+#layer>.menu247>.stack{gap:.46vh;margin-top:2.6vh}
+#layer>.menu247>hr+.row{font:clamp(14px,2.36vh,22px) O;color:#e8c99e;letter-spacing:.035em}
+#layer>.menu247>hr+.row span:last-child{text-align:right}
+#layer>.menu247 :is(.legend,p){color:#e2cdb0;line-height:1.36;text-shadow:0 1px 3px #090705}
+#layer>.menu247 :is(.stack>.action,.options198 nav button,.action.primary,.controlsFoot80 .primary,.pair135 .primary){
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:start;
+ gap:.78em;line-height:1.15;letter-spacing:.05em;text-transform:uppercase;
+ padding:.38em .65em;min-height:36px;border:none;border-radius:0;box-shadow:none;
+ color:var(--paper247);background:none;text-align:left;filter:none;font-weight:400;
+ transition:padding-left .17s,color .17s
+}
+#layer>.menu247>.stack>.action,
+#layer>.menu247 .raid198>.primary{font-size:clamp(18px,3.35vh,34px)}
+#layer>.menu247 :is(.stack>.action,.options198 nav button,.action.primary,.controlsFoot80 .primary,.pair135 .primary) .ic{--size:.95em!important;flex:none;opacity:.9}
+#layer>.menu247 :is(.stack>.action,.action.primary) small{
+ margin-left:auto;font:normal .72em O;color:#ffe1ab;text-shadow:0 1px 4px #000;white-space:nowrap
+}
+#layer>.menu247 :is(.stack>.action,.options198 nav button,.action.primary,.controlsFoot80 .primary,.pair135 .primary)::before{
+ content:'';position:absolute;inset:0;z-index:-1;transform-origin:left;
+ background:var(--rail247);border-left:3px solid #fff3c4;clip-path:polygon(0 3%,100% 0,95% 95%,0 100%);
+ transform:scaleX(0);transition:transform .19s;opacity:.95
+}
+#layer>.menu247 :is(.stack>.action,.options198 nav button,.action.primary,.controlsFoot80 .primary,.pair135 .primary):is(.primary,[aria-pressed=true],:hover,:focus-visible):enabled{
+ color:#21150c;padding-left:1em;text-shadow:none
+}
+#layer>.menu247 :is(.stack>.action,.options198 nav button,.action.primary,.controlsFoot80 .primary,.pair135 .primary):is(.primary,[aria-pressed=true],:hover,:focus-visible):enabled::before{transform:none}
+#layer>.menu247>.stack:has(>.action:is(:hover,:focus-visible):enabled)>.primary:not(:hover,:focus-visible){color:var(--paper247);padding-left:.65em}
+#layer>.menu247>.stack:has(>.action:is(:hover,:focus-visible):enabled)>.primary:not(:hover,:focus-visible)::before{transform:scaleX(0)}
+#layer>.menu247 button:focus-visible{outline:2px solid #ffcc80;outline-offset:-2px}
+#layer>.menu247 .raid198 h3{color:#f4d5a5;margin-block:1.6vh 1vh;font-size:.95em}
+#layer>.menu247 .raid198 :is(.sizes198,.diff11) button{
+ color:#f4dfbe;background:#140f0bba;border:1px solid var(--line247);border-radius:0;box-shadow:none
+}
+#layer>.menu247 .raid198 :is(.sizes198,.diff11) button:is([aria-pressed=true],:hover,:focus-visible){
+ border-color:var(--gold);color:#ffc579;background:linear-gradient(100deg,#754119da,#351e0cba);box-shadow:inset 3px 0 var(--gold)
+}
+#layer>.menu247 .modes204 .action{border:0;border-left:3px solid var(--line247);border-radius:0;background:#160f09bb}
+#layer>.menu247 .modes204 .action:is(:hover,:focus-visible){border-color:var(--gold);background:linear-gradient(93deg,#693716,#20140988)}
+#layer>.menu247 .modes204 b{font-weight:600;letter-spacing:.02em}
+#layer>.menu247 .modes204 .action:before{mask-image:linear-gradient(90deg,transparent,#000 63%)}
+/* Wider editors keep their scroll areas and live weapon previews. */
+#layer>.panel.menu247:is(.controlsPanel80,.evolution37,:has(.view135,.options198,.results206)){
+ background:linear-gradient(96deg,#100d0ae6,#17100bea 65%,#140f0bd9);
+ padding:clamp(12px,2.4vh,24px) clamp(14px,2.1vw,38px);
+ border-left:2px solid #ffc0719c;max-width:100%
+}
+#layer>.panel.menu247:is(.controlsPanel80,:has(.options198)){overflow:hidden}
+#layer>.panel.menu247:has(.options198){width:min(86vw,1050px)}
+#layer>.menu247 :is(.options198 nav,.fields198){min-width:0}
+#layer>.menu247 .options198 nav{gap:1vh}
+#layer>.menu247 .options198 nav button{font-size:clamp(15px,2.8vh,25px)}
+#layer>.menu247 .fields198 button.action{border:none;border-left:2px solid var(--line247);background:linear-gradient(90deg,#ffbc611a,transparent)}
+#layer>.menu247 .fields198 button.action:is(:hover,:focus-visible){color:var(--gold);border-color:var(--gold)}
+#layer>.menu247 .options198+.primary{font-size:1.18em}
+#layer>.menu247:is(.wide,.evolution37,:has(.options198,.tune18,.fitting16,.view135,.results206)) h2{font-size:clamp(26px,min(4.5vw,6.2vh),60px)}
+#layer>.menu247:is(.wide,.evolution37,:has(.options198,.tune18,.fitting16,.view135,.results206))>hr{margin:1vh 0 1.4vh}
+#layer>.panel.menu247:has(.fitting16,.tune18){scroll-padding-top:84px;padding:clamp(10px,2vh,24px);background:#100c09ee;border-inline-start:2px solid #ffc0719c}
+#layer>.panel.menu247:has(.fitting16,.tune18) h2{font-size:clamp(21px,3.8vh,25px)}
+#layer>.menu247 :is(select,input){accent-color:#ffc071}
+#layer>.menu247 :is(button,select):not(.close82){border-radius:0}
+@media (max-height:550px),(max-width:850px){
+ #layer:has(>.menu247):not(:has(.tune18,.fitting16)){padding-block:3vh}
+ #layer:has(>.menu247.wide,>.menu247.evolution37,>.menu247 .options198,>.menu247 .view135,>.menu247 .results206){padding-inline:3vw}
+ #layer>.panel.menu247{max-height:94vh}
+ #layer>.panel.menu247:is(.controlsPanel80,.evolution37,:has(.view135,.options198,.results206)){padding:1.6vh 2vw}
+ #layer>.panel.menu247:has(.options198){width:100%}
+ #layer>.menu247 h2{font-size:clamp(29px,8.8vh,44px)}
+ #layer>.menu247 .options198 nav button{font-size:clamp(13px,3.75vh,17px)}
+ #layer>.menu247>.stack{gap:2px;margin-top:1.5vh}
+ #layer>.menu247>.stack>.action,#layer>.menu247 .raid198>.primary{font-size:clamp(15px,4.3vh,20px);min-height:32px;padding-block:.3em}
+ #layer>.menu247 .raid198 h3{margin-block:1vh}
+ #layer>.menu247>hr{margin-block:1vh}
+ #layer>.panel.menu247:has(.modes204){padding:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still198) #layer>.menu247:not(:has(.tune18,.fitting16,.view135,.results206)){animation:open247 .23s ease-out}
+}
+@keyframes open247{from{opacity:0;transform:translateX(-1.1em)}}
+@media(prefers-reduced-motion:reduce){
+ #layer>.menu247 button,#layer>.menu247 button:before{transition:none!important}
+}
+/* Compact longer arena menus before the command list needs to scroll. */
+#layer>.menu247:has(>.stack>:nth-child(6))>.stack{gap:.3vh;margin-top:1.5vh}
+#layer>.menu247:has(>.stack>:nth-child(6))>.stack>.action{font-size:clamp(16px,2.95vh,31px);padding-block:.3em;min-height:32px}
+#layer>.menu247:has(>.stack>:nth-child(6))>.legend{margin-block:1.25vh 0;font:clamp(13px,2.1vh,18px)/1.3 O}
+#layer>.menu247:has(>.stack>:nth-child(6)) h2{font-size:clamp(31px,7.3vh,72px)}
+#layer>.menu247 :is(.controlsFoot80,.pair135)>.primary{padding-left:12%;font-weight:500}
+#layer>.menu247 :is(.controlsFoot80,.pair135)>.primary:enabled{padding-left:12%}
+#layer>.menu247 .launch25 .primary{background:linear-gradient(96deg,#ffca77,#df9141);border-left:3px solid #fff3c4}
+#layer>.menu247 :is(.fitting16,.tune18) button[aria-pressed=true]{background:linear-gradient(100deg,#744217ba,#351e0cba);box-shadow:inset 2px 0 var(--gold)}
+@media(max-height:550px) and (min-width:610px){
+ #layer>.panel.menu247:not(.wide):has(>.stack>:nth-child(6)){width:min(86vw,760px)}
+ #layer>.menu247:has(>.stack>:nth-child(6))>.stack{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw;row-gap:1vh}
+ #layer>.menu247:has(>.stack>:nth-child(6))>.stack>.action{font-size:clamp(14px,2.05vw,19px);gap:.6em;min-height:clamp(32px,9vh,42px)}
+ #layer:has(>.menu247>.stack>:nth-child(6)){background:linear-gradient(95deg,#0c0806ef,#0c0806c4 74%,#0c08067a)}
+}
+@media(max-width:740px){
+ #layer>.panel.menu247:has(.fitting16){max-height:none;overflow:visible}
+}
+/* Keep the exit control in reach while scrolling long setup forms. */
+#layer>.panel.menu247:has(.fitting16,.tune18)>.row:first-child{
+ position:sticky;top:calc(-1 * clamp(10px,2vh,24px));z-index:3;
+ background:linear-gradient(180deg,#100c09 92%,#100c09d9);
+ padding-block:.35em;margin-block:-.35em
+}
+#layer>.menu247 :is(.tune18,.fitting16)>.action:not(.primary){
+ background:linear-gradient(90deg,#ffbc611a,transparent);border:none;border-left:2px solid var(--line247)
+}
+#layer>.menu247 :is(.tune18,.fitting16)>.action:not(.primary):is(:hover,:focus-visible){
+ color:var(--gold);border-left-color:var(--gold)
+}
+#layer>.menu247 .tune18 h3{color:#ffcb84;text-transform:uppercase;letter-spacing:.04em}
+#layer>.menu247>.legend:last-child{padding-bottom:2px}
+/* A parked pointer and keyboard focus should never paint two active rows. */
+#layer>.menu247 :is(.stack,.options198 nav):has(>button:hover:enabled)>button:not(:hover):enabled,
+#layer>.menu247 .options198 nav:has(>button:focus-visible)>button:not(:focus-visible,:hover):enabled{
+ color:var(--paper247);padding-left:.65em
+}
+#layer>.menu247 :is(.stack,.options198 nav):has(>button:hover:enabled)>button:not(:hover):enabled:before,
+#layer>.menu247 .options198 nav:has(>button:focus-visible)>button:not(:focus-visible,:hover):enabled:before{transform:scaleX(0)}
+
 </style></head>
 <body>
 <canvas id="screen"></canvas>
@@ -1559,7 +1731,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/3254b1e89ded900a.js'
+  const script='play/6b8d540259a117c4.js'
   const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/84eef69b76303302.json')))
   const entries=packs.map(()=>[])
   function index(obj){
