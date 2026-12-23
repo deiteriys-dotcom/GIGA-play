@@ -2068,6 +2068,128 @@ body:has(#hud:not([hidden])) #captions:not(:empty){
 .mouse294 svg{height:1.6em;width:1.35em;color:var(--amber293);flex:none}
 .kit.compact .detail13:has(#take24) .mouse294{grid-area:2/1/3/3}
 .kit.compact .detail13:has(#take24) .gesture294{align-content:center}
+#layer:has(.armory){
+ display:grid;place-items:center;overflow:hidden;padding:0;
+ background:linear-gradient(90deg,#0d0906bd,#130b067a,#0d0906bf);backdrop-filter:blur(4px)
+}
+#layer .armory{
+ --unit:min(1.02vw,1.72vh,21px);--edge:#eabe7e4f;--gold:#ffbf65;
+ width:88em;height:51em;font-size:var(--unit);font-family:O,sans-serif;
+ display:flex;flex-direction:column;gap:1.2em;position:relative;
+ text-shadow:0 2px 6px #000b
+}
+#layer .armTop{display:flex;align-items:center;gap:1.7em;height:4.7em;padding-bottom:.9em;border-bottom:1px solid #ffca7b88}
+#layer .armTop h2{color:#fff1d2;margin:0;font:700 3.55em/1 O,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.armTop h2 span{background:linear-gradient(#ffda98,#e48431);background-clip:text;color:transparent;text-shadow:none}
+.armTop .armMode{display:flex;align-items:center;gap:.55em;font:500 1.52em/1.1 O;color:#ebc792;letter-spacing:.085em;text-transform:uppercase;border-left:1px solid #eabe7e68;padding-left:1.14em}
+.armMode svg{width:1.35em}
+.armTop button.armClose{margin-left:auto;display:grid;place-items:center;width:3.3em;height:3.3em;border:1px solid #ebc79273;border-radius:0;font-size:inherit;background:#160e099e;padding:0;color:#ffe1b3}
+.armClose svg{width:60%}
+.armGuns{display:grid;flex:1;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:.64em;min-height:0}
+.armGuns button{
+ position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;
+ border:1px solid var(--edge);padding:.8em .48em .62em;color:#fae3c2;
+ background:radial-gradient(ellipse at 38% 18%,#433228aa,transparent 90%),linear-gradient(150deg,#241911f5,#130d0bf7);
+ border-radius:0;min-width:0;min-height:0;text-align:center;font-size:inherit
+}
+.armGuns button:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(2deg,transparent 0 3px,#ffeeb305 3px 4px)}
+.armGuns button img{width:98%;height:100%;object-fit:contain;display:block;margin:auto;min-height:0;filter:brightness(1.45) drop-shadow(0 .3em .32em #000a)}
+.armGuns button span{font:500 1.51em/1.35 O,sans-serif;letter-spacing:.005em;white-space:nowrap;margin-top:.18em}
+.armGuns button kbd{position:absolute;left:.46em;top:.44em;color:#f6cb90;font:500 1.08em/1.3 var(--m);width:1.45em;background:#120d09ad;padding:0;border:1px solid #ddbd8369;z-index:1}
+.armGuns button[aria-pressed=true]{border:2px solid #ffc16c;background:radial-gradient(ellipse at top,#9e602d,#522b11 94%);box-shadow:0 0 1.15em #ff941420,inset 0 0 1em #ffba5122;color:#fff4da}
+.armGuns button svg{position:absolute;right:-1px;top:-1px;width:2.52em;height:2.22em;background:#ffc16c;padding:.16em .1em .45em .54em;clip-path:polygon(0 0,100% 0,100% 100%,28% 100%);color:#251306}
+.armGuns button:is(:hover,:focus-visible),.armTop button:hover{border-color:#ffe6ab;filter:brightness(1.2)}
+@media(max-height:500px){
+ #layer .armory{--unit:min(1.04vw,1.8vh);width:min(96vw,108em);gap:.82em}
+ .armGuns button span{font-size:min(1.7vw,2.1em);line-height:1.25}
+ .armGuns button kbd{display:none}
+ .armTop button.armClose{width:4.5em;height:4.5em}
+ #layer .armTop{height:5.6em}
+ .armGuns button img{width:92%}
+ .armGuns button svg{width:3.1em;height:2.6em}
+}
+#layer .armory{height:52.4em;gap:.88em}
+#layer .armTop{height:4.15em;padding-bottom:.72em}
+#layer .armTop h2{font-size:3.18em}
+.dmTiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75em}
+.dmTiers>div{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,3.55em);align-items:center}
+.dmTiers span{font:500 1.51em/1.1 O;color:#ffe8c7}
+.dmTiers button{
+ color:#f1ddbd;background:#1a110de6;font:500 1.47em/1 O;
+ border:1px solid #cea57273;border-radius:0;padding:0;height:2.08em;
+ min-width:0;margin-left:-1px;display:grid;place-items:center
+}
+.dmTiers button[aria-pressed=true]{
+ color:#241506;background:linear-gradient(110deg,#ffcf82,#e09240);
+ border-color:#ffcd83;position:relative;z-index:1
+}
+.dmTiers button:hover,.dmTiers button:focus-visible{border-color:#ffcf77;position:relative;z-index:2;filter:brightness(1.15)}
+.armGuns button{padding-top:.56em;padding-bottom:.42em}
+.armGuns button span{margin-top:.08em}
+@media(max-height:500px){
+ #layer .armory{height:52.8em;gap:.7em}
+ #layer .armTop{height:4.95em;padding-bottom:.6em}
+ .armTop button.armClose{width:4.25em;height:4.25em}
+ .dmTiers{gap:1.28em}
+ .dmTiers>div{grid-template-columns:minmax(0,1fr) repeat(5,13.4%)}
+ .dmTiers span{font-size:min(1.72vw,2.1em)}
+ .dmTiers button{font-size:2em;height:2.29em}
+ .armGuns button{padding-top:.36em;padding-bottom:.38em}
+ .armGuns button span{font-size:min(1.66vw,2.02em)}
+}
+.dmTiers:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.dmTiers:has(>div:nth-child(2):last-child)>div{grid-template-columns:minmax(0,1fr) repeat(5,15%)}
+.armGuns button:focus-visible,.dmTiers button:focus-visible{outline:2px solid #fff2c9;outline-offset:-3px}
+@media (max-aspect-ratio: 13/10){
+ #layer .armory{--unit:min(1.05vw,1.58vh);width:91em;height:min(90vh,78em)}
+ .dmTiers>div{grid-template-columns:repeat(5,1fr);row-gap:.52em}
+ .dmTiers:has(>div:nth-child(2):last-child)>div{grid-template-columns:repeat(5,1fr)}
+ .dmTiers span{grid-column:1/-1}
+ .dmTiers button{height:2.4em;font-size:1.9em}
+}
+@media (max-aspect-ratio: 9/10){
+ #layer .armory{height:93vh}
+ #layer .armTop{height:8em}
+ #layer .armTop h2{font-size:4.7em}
+ .armTop .armMode{font-size:2.2em}
+ .armTop button.armClose{width:7em;height:7em}
+ .armGuns{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}
+ .armGuns button span{font-size:2.25em}
+ .dmTiers span{font-size:2.9em}
+ .dmTiers button{font-size:2.8em;height:2.5em}
+}
+
+.armTop .rangeTools296{display:flex;gap:.55em;margin-left:auto}
+.armTop .rangeTools296+.armClose{margin-left:0}
+.armTop .rangeTools296 button{
+ color:#ffe4b9;border:1px solid #ebc79273;background:#160e099e;
+ font:500 1.52em/1 O,sans-serif;padding:0 .72em;height:2.17em;letter-spacing:.025em
+}
+.armTop button:is(:hover,:focus-visible){
+ color:#ffbf65;background:#35200ef2;border-color:#ffbf65
+}
+@media (max-height:560px),(max-width:1000px){
+ #layer .armTop:has(.rangeTools296) .armMode{display:none}
+ .armTop .rangeTools296 button{font-size:1.88em;height:2.22em}
+}
+@media (max-aspect-ratio:9/10){
+ #layer .armTop:has(.rangeTools296) h2{font-size:3.3em}
+ .armTop .rangeTools296 button{font-size:2.4em;height:2.86em;padding-inline:.46em}
+}
+
+#front #full296{
+ font:clamp(14px,2.25vh,21px)/1.35 O;letter-spacing:.05em;padding:.35em .65em;
+ color:#f6e1bf;background:#130f0a9c;border:1px solid #e8c7944a;white-space:nowrap
+}
+#full296::before{
+ content:"";display:inline-block;width:.87em;height:.87em;margin-right:.45em;vertical-align:-.015em;
+ background:conic-gradient(currentColor 0 0) top left,conic-gradient(currentColor 0 0) top right,
+ conic-gradient(currentColor 0 0) bottom left,conic-gradient(currentColor 0 0) bottom right;
+ background-repeat:no-repeat;background-size:34% 34%;
+ mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);mask-composite:exclude;
+ padding:.1em;box-sizing:border-box
+}
+#front #full296:is(:hover,:focus-visible){color:#ffbf65;background:#35200ef2;border-color:#ffbf65}
 </style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
 <canvas id="screen"></canvas>
@@ -2140,7 +2262,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/b0647c4872bc864f.js'
+  const script='play/addf36bd42c30cba.js'
   const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/d3dc3192d6446a49.json')))
   const entries=packs.map(()=>[])
   function index(obj){
