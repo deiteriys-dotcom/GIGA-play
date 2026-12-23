@@ -1903,6 +1903,171 @@ body:has(#hud:not([hidden])) #captions:not(:empty){
  :is(#hud #guide,#layer #bagGuide80) .lesson76{animation:none!important}
 }
 
+/* A short paint stamp above the target, independent of the crosshair. */
+#hud .point292{
+ position:absolute;left:0;top:0;z-index:3;pointer-events:none;
+ font:700 clamp(19px,3.55vh,38px)/1 O,sans-serif;letter-spacing:.025em;
+ color:#24150c;filter:drop-shadow(0 .09em .12em #120901cc);text-shadow:none
+}
+.point292 b{
+ display:block;padding:.1em .49em .15em .42em;background:linear-gradient(105deg,#ffdf94,#f09637);
+ clip-path:polygon(10% 3%,100% 0,87% 95%,0 100%)
+}
+#hud .match250 .verdict292{
+ --metal:#ffc170;--tint:#a9621d88;position:relative;display:grid;justify-items:center;
+ min-width:17em;margin:.32em auto 0;padding:.48em 1.65em .65em;gap:.32em;
+ background:linear-gradient(90deg,transparent,#160e08ed 22% 78%,transparent),linear-gradient(90deg,transparent,var(--tint),transparent);
+ color:#fff1d7;text-shadow:0 2px 3px #100905;font:500 1em/1.1 O,sans-serif
+}
+#hud .match250 .defeat292{--metal:#ff9468;--tint:#b8361e80}
+#hud .match250 .draw292{--metal:#e4d7bf;--tint:#89775e70}
+.verdict292 strong{
+ font:700 2.15em/1 O,sans-serif;color:var(--metal);text-transform:uppercase;
+ letter-spacing:.075em;display:flex;align-items:center;gap:.38em
+}
+.verdict292 strong:before,.verdict292 strong:after{
+ content:"";width:.47em;height:.56em;transform:skew(-17deg);
+ background:linear-gradient(90deg,currentColor 0 22%,transparent 22% 39%,currentColor 39% 100%)
+}
+.verdict292 strong:after{transform:skew(-17deg) scaleX(-1)}
+.verdict292 time{color:var(--metal);display:inline-block;min-width:1.55em}
+.verdict292 i{width:74%;height:2px;background:#ffe2ae35;position:relative;margin-top:.17em}
+.verdict292 i:before{content:"";position:absolute;inset:0;background:var(--metal);transform:scaleX(var(--left292,1))}
+@media(prefers-reduced-motion:no-preference){
+ .point292 b{animation:mark292 .28s ease-out both}
+ .verdict292{animation:band292 .29s ease-out both}
+ .verdict292 strong{animation:stamp292 .46s cubic-bezier(.15,.83,.3,1) both}
+ .verdict292>div{animation:band292 .24s .13s ease-out both}
+}
+@keyframes mark292{0%{transform:scale(.48) rotate(-8deg)}48%{transform:scale(1.21) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes band292{from{opacity:0;clip-path:inset(0 50%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes stamp292{0%{opacity:0;transform:translateY(-.32em) scale(1.32)}55%{opacity:1;transform:scale(.95)}100%{transform:scale(1)}}
+/* Inventory 293 */
+/* Keep the original kit geometry, touch targets, equipment art and drag states. */
+.kit,#itemMenu05,#weaponCard{
+ --paper293:#f5e4c7;--line293:#ebc9954d;--amber293:#ffc272;
+ --rail293:linear-gradient(98deg,#ffcf82,#e79b49 62%,#bd7030 100%);
+ --shade293:linear-gradient(100deg,#181109fa,#100c09f5);
+ --br:var(--line293);--ink:var(--paper293);--gold:var(--amber293)
+}
+#layer:has(>.kit:not(.compact)){
+ background:linear-gradient(100deg,#0a0704cc,#0a07047a 60%,#110c0766);
+ backdrop-filter:blur(3px)
+}
+#layer:has(>.kit.compact){background:linear-gradient(90deg,transparent 27%,#0b0704bb)}
+#layer>.kit{
+ color:var(--paper293);border-radius:0;border-color:transparent;
+ backdrop-filter:none;box-shadow:none;
+ background:linear-gradient(95deg,#100c09cc 0%,#130e0ac9 41%,#0e0a07bc 86%,#100c0966);
+ scrollbar-color:#a57946 #150e08
+}
+#layer>.kit.compact{
+ background:linear-gradient(101deg,#1d140cf5,#100c09ed 80%,#100c09bb);
+ box-shadow:inset 2px 0 #f1b866
+}
+.kit .loadout>section{border-color:var(--line293)}
+.kit header{
+ position:relative;color:#f5d9ae;letter-spacing:.065em;
+ border-color:var(--line293);text-shadow:0 1px 3px #100905
+}
+.kit header>.ic{color:var(--amber293)}
+.kit header:first-child{
+ font-weight:700;letter-spacing:.01em;color:var(--paper293);
+ border-color:transparent
+}
+.kit header:first-child::after{
+ content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;
+ background:linear-gradient(90deg,#ffca78 0 2em,#eac38760 2em,transparent 100%);
+ pointer-events:none
+}
+.kit header:first-child>.ic{
+ box-sizing:border-box;padding:.16em;color:#25160b;stroke-width:2;
+ background:var(--rail293);clip-path:polygon(5% 2%,100% 0,91% 96%,0 100%)
+}
+.kit header span:last-child{font-weight:400;letter-spacing:.045em;color:#e5c69c}
+.kit header span .ic,.kit #life142{color:var(--amber293)}
+.kit #bleed142{color:#ff9974}
+.kit .closer,.kit .lootMode13{
+ border-radius:0;border-color:var(--line293);color:var(--paper293);
+ background:#110d09b3;box-shadow:none
+}
+.kit .lootMode13{color:#ffcf88}
+.kit :is(.closer,.lootMode13):is(:hover,:focus-visible):enabled{
+ border-color:var(--amber293);color:#ffe0a6;background:#63371075
+}
+/* Empty cells recede. Keep turquoise reserved for compatible combinations. */
+.kit .tile{
+ border-radius:0;border-color:#e8c5913d;
+ background:linear-gradient(120deg,#e8ba790c,#f4c88805),#110e0a70;
+ box-shadow:none;color:var(--paper293)
+}
+.kit .tile:where([data-a]){
+ border-color:#f1ce9573;
+ background:linear-gradient(122deg,#51371f99,#2d2015a8 52%,#1f170fe6)
+}
+.kit .tile:where(.arms,.plates){background-color:#191109b3}
+.kit .tile:where(.arms[data-a],.plates[data-a]){
+ background:linear-gradient(105deg,#51351e9e,#22190fb3 70%,#1a120cd9)
+}
+.kit .tile .slotlabel{color:#e8cfaa}
+.kit .tile>em:not(.loaded23){
+ background:#140e09c9;border-color:#f1c38152;color:#f3cd95
+}
+.kit .tile>i{background:#180e05a8;color:var(--amber293)}
+.kit .tile:where(.current,.chosen,:focus-visible,:hover):not(.overSlot,.link76,.pickedUp,.target133,.filling,.source23,.searching24){
+ border-color:#f4b65d;
+ background:linear-gradient(101deg,#9a541dcc,#63381091 57%,#3521148c);
+ box-shadow:inset 3px 0 #ffce81;
+ color:#ffe3b5
+}
+.kit .tile:is(.current,.chosen) .slotlabel{color:#ffe1ad;font-weight:600}
+.kit .tile:focus-visible{outline:2px solid #ffd28b;outline-offset:-2px}
+.kit .map06>div{background:#110d08ed;border-color:#e3c18d40;box-shadow:none}
+.kit .map06>div:after{opacity:.55}
+.kit #vitals142{color:#e6cfaa}
+.kit #vitals142 .meter{background-color:#fbce8726}
+.kit .detail13{color:#ddc8a9;border-color:var(--line293)}
+.kit .detail13 b#take24{color:#ffca7d}
+.mobile93 .kit button#take24:enabled{
+ background:var(--rail293);color:#231409;
+ clip-path:polygon(2% 2%,100% 0,95% 98%,0 100%);border-radius:0;border-color:transparent
+}
+#itemMenu05,#weaponCard{
+ color:var(--paper293);background:var(--shade293);
+ border-color:transparent;border-radius:0;
+ box-shadow:inset 3px 0 #edaa55,0 8px 26px #05030288
+}
+#itemMenu05 header,#weaponCard header{
+ color:var(--amber293);border-color:var(--line293);letter-spacing:.035em
+}
+#itemMenu05 button{color:var(--paper293);border-radius:0;box-shadow:none}
+#itemMenu05 button[data-command=drop]{color:#ff9e7a}
+#itemMenu05 button:is(:hover,:focus-visible):enabled{
+ color:#251609;border-left-color:#ffe6aa;background:var(--rail293);
+ clip-path:polygon(0 1%,100% 0,96% 98%,0 100%);text-shadow:none
+}
+#itemMenu05 header,#itemMenu05 button,#itemMenu05 p{
+ font-family:O,sans-serif;letter-spacing:.045em
+}
+#itemMenu05 button{text-transform:uppercase;line-height:1.28}
+#itemMenu05 header{font-weight:600}
+#itemMenu05 header small{font-weight:400}
+/* Keep the 36px touch target above the first row of loot on short screens. */
+@media(max-height:500px){
+ .mobile93 .kit:is(.compact,.plus) .closer{
+  top:max(0px,min(2.54em - var(--side)/2,4.52em - 36px));
+  right:max(2px,1.55em - 8px)
+ }
+}
+.mobile93 .kit.compact .detail13:has(#take24) span{
+ padding-top:.7em;line-height:1
+}
+.kit .detail13 .mouse294,.mouse294>b{display:flex;align-items:center}
+.kit .detail13 .mouse294{gap:1.55em}
+.kit .detail13 .mouse294>b{gap:.44em;margin:0;color:var(--paper293);letter-spacing:.035em}
+.mouse294 svg{height:1.6em;width:1.35em;color:var(--amber293);flex:none}
+.kit.compact .detail13:has(#take24) .mouse294{grid-area:2/1/3/3}
+.kit.compact .detail13:has(#take24) .gesture294{align-content:center}
 </style></head>
 <body>
 <canvas id="screen"></canvas>
@@ -1975,7 +2140,7 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/8ebbf7b72a45feb3.js'
+  const script='play/50e0af754e115337.js'
   const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/f053fb1c5164ef37.json')))
   const entries=packs.map(()=>[])
   function index(obj){
