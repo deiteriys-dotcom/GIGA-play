@@ -5716,7 +5716,7 @@ const headlightFrame220 = `
     return vec3(.99939*v.z-.03499*v.x,.1564*v.y-.98769*along,.98769*v.y+.1564*along);
    }
    vec3 headlampOrigin220(float side){
-    return vec3(-1.635-.024*side,.987,4.229+.682*side);
+    return vec3(-1.741-.024*side,1.034,4.225+.69*side);
    }`;
 const vanGlass216 = headlightFrame220 + `
    vec3 headlamps220(vec3 ray){
@@ -5748,6 +5748,7 @@ const vanGlass216 = headlightFrame220 + `
     vec2 uv=mix(p.yz,lamp.yz,k);
     float edge=.018+.087*k;
     vec2 frame=abs(vec2(uv.x-1.35,abs(uv.y)-.995))-vec2(.249,.673);
+    frame.y=max(frame.y,.053-abs(abs(uv.y)-1.21));
     float bars=abs(abs(uv.x-1.35)-.092);
     return (1.-smoothstep(-edge,edge,max(frame.x,frame.y)))*(.12+.88*smoothstep(.006,.019+edge,bars));
    }`;
@@ -5755,7 +5756,7 @@ const streetBlur216 = `
     if(travel216< -1.5){
      vec3 ray=mat3(rayFrame12)*eye(coord);
      color=night220(color)+headlamps220(ray);
-     vec3 offset=rayFrame12[3].xyz+ray-vec3(-4.61,2.42,4.125);
+     vec3 offset=rayFrame12[3].xyz+ray-vec3(-4.282,2.31,4.136);
      float blue=1.-smoothstep(.04,4.8,dot(offset,offset));
      color+=vec3(.013,.083,.46)*blue*bulb220*(.12+color.b*3.);
     }else if(travel216>=0.){
@@ -5899,6 +5900,8 @@ function cabin216(d, g) {
     for (const [x, w] of [[-1.995, 0.55], [0, 0.54], [1.995, 0.55]]) z(face, x, 1.349, 0, w, 0.53, 0.1, skin);
     for (const mid of [-0.995, 0.995]) {
       Mt(g, s * 1.193, 1.35, mid, 1.45, 0.535, glass, -s * H / 2);
+      z(face, Math.sign(mid) * 1.21, 1.349, 0.031, 0.106, 0.55, 0.09, skin);
+      for (const sign of [-1, 1]) z(face, Math.sign(mid) * 1.21 + sign * 0.058, 1.349, 0.067, 0.018, 0.55, 0.042, rim);
       for (const y of [1.258, 1.442]) z(face, mid, y, 0.082, 1.411, 0.029, 0.052, rim);
       for (const y of [1.052, 1.641]) {
         z(face, mid, y, 0.116, 1.54, 0.023, 0.039, 6508353);
@@ -6505,12 +6508,12 @@ function yard216(d, g) {
     c.fillText("17", 96, 95);
   }, false));
   z(door, 0, 2.595, 0.44, 0.49, 0.136, 0.21, Cn(16773044, false));
-  a.props = [[-3.89, 4.15, 4.54, 2.12], [-9.16, 5.75, 3.97, 2.12], [8.34, 3.42, 4.49, 2.09], [3.41, -4.38, 2.28, 0.73], [0.74, 9, 16.71, 0.12], [-7.15, -5.34, 2.76, 1.18]].map(([x, z2, w, d2]) => ({ x, z: z2, w, d: d2, h: 2.4, type: "wall" }));
+  a.props = [[-3.89, 4.15, 4.5, 2.095], [-9.16, 5.75, 3.84, 2.09], [8.34, 3.42, 4.24, 2.09], [3.41, -4.38, 2.28, 0.73], [0.74, 9, 16.71, 0.12], [-7.15, -5.34, 2.76, 1.18]].map(([x, z2, w, d2]) => ({ x, z: z2, w, d: d2, h: 2.4, type: "wall" }));
   const entranceLight = Tf(d.v, 0, 2.56, -6.41, 0, true);
   entranceLight.userData.height76 = 2.41;
   a.lamps.push(
     [0, 2.52, -6.12, 16750650, 9, 6.6],
-    [-4.61, 2.45, 4.13, 4950783, 6, 5],
+    [-4.282, 2.34, 4.136, 4950783, 6, 5],
     [-0.52, 0.68, 4.28, 16766618, 0.82, 2.9],
     [0, 2.23, -8.51, 16758901, 6, 5.1]
   );
@@ -6619,26 +6622,30 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
   const van = type === "uaz", niva = type === "niva";
   const car = pt(parent, x, 0, z2, yaw);
   car.userData.hit = "metal";
-  const half = van ? 2.16 : niva ? 1.84 : 2.08, width = van ? 0.98 : niva ? 0.84 : 0.805;
-  const axle = van ? 1.16 : niva ? 1.11 : 1.215, radius = van ? 0.388 : niva ? 0.348 : 0.308;
-  const sill = van ? 0.54 : niva ? 0.39 : 0.335, hood = van ? 1.45 : niva ? 1.055 : 0.928, roof = van ? 2.18 : niva ? 1.625 : 1.448;
-  const rear = van ? -2.117 : niva ? -1.795 : -1.38, front = van ? 2.01 : niva ? 0.91 : 0.973;
-  const topRear = rear + (van ? 0.087 : niva ? 0.26 : 0.355), topFront = front - (van ? 0.231 : niva ? 0.382 : 0.41);
+  const [lengthMm, widthMm, heightMm, base, overhang, frontTrack, rearTrack] = van ? [4440, 1940, 2101, 2300, 1070, 1445, 1445] : niva ? [3740, 1680, 1640, 2200, 705, 1440, 1420] : [4166, 1611, 1440, 2424, 650, 1365, 1321];
+  const half = lengthMm / 2e3 - 0.17, width = widthMm / 2e3, axle = base / 2e3;
+  const axleOffset = (lengthMm - base - 2 * overhang) / 2e3;
+  const radius = van ? 0.36 : niva ? 0.349 : 0.277;
+  const sill = van ? 0.466 : niva ? 0.347 : 0.221, hood = van ? 1.333 : niva ? 1.074 : 0.884, roof = van ? 1.923 : niva ? 1.567 : 1.324;
+  const rise = roof - hood;
+  const rear = van ? -2.034 : niva ? -1.632 : -1.341, front = van ? 1.991 : niva ? 0.73 : 1.034;
+  const topRear = rear + (van ? 0.153 : niva ? 0.341 : 0.361), topFront = front - (van ? 0.154 : niva ? 0.483 : 0.427);
   const rubber = 1315867, chrome = 10130573, steel = 5393995, trim = 2367786;
-  const frost = Cn(9607861, false);
+  const frost = Cn(11911126, false);
   const snow = ve("carSnow220", 128, 128, ({ fill, noise, r }) => {
-    fill("#bec7de");
+    fill("#c4cce1");
     for (let i = 0; i < 1100; i++) {
       const w = 0.6 + 7 * r() ** 3;
       fill(r() < 0.4 ? "#55669028" : "#f6fcff3d", r() * 128, r() * 128, w, w * 0.6);
     }
-    noise(21);
+    for (let j = 0; j < 68; j++) fill("#8795b051", r() * 128, r() * 128, 2 + 9 * r(), 1 + 4 * r());
+    noise(48);
   }, false);
-  const corner = van ? 0.231 : niva ? 0.069 : 0.082;
+  const corner = van ? 0.176 : niva ? 0.116 : 0.102;
   const paint = ve("steelCar220" + colour, 512, 192, ({ fill, grad, noise, r }) => {
     const hex = "#" + colour.toString(16).padStart(6, "0");
     fill(hex);
-    fill(grad(0, 0, 0, 192, "#fff0d234", "#66586f15", "#2413230e", "#29213327", "#271b1779"));
+    fill(grad(0, 0, 0, 192, "#fff0d234", "#66586f1d", "#24132310", "#29213327", "#271b1779"));
     for (let i = 0; i < 340; i++) {
       const x2 = r() * 512, y = r() * 165;
       fill("#d7deb00d", x2, y, r() * 19, r() * 5);
@@ -6653,7 +6660,12 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
       fill(r() < 0.58 ? "#35212464" : "#d7caa641", x2, y, 1 + r() * 2, h + 1);
       if (i % 9 === 0) fill("#6b331b97", x2, y, 1 + r() * 6, 1.3 + r() * 3);
     }
-    noise(19);
+    for (let i = 0; i < 1180; i++) {
+      const x2 = r() * 512, y = 192 - r() ** 2 * 160;
+      fill(r() < 0.7 ? "#51251469" : "#eee6da6e", x2, y, 1 + r() * 3, r() * 4);
+      if (i % 11 === 0) fill("#391c175c", x2, y, 0.9, r() * 21);
+    }
+    noise(37);
   });
   const glass = ve("carGlass220" + type, 192, 96, ({ c, fill, grad, noise, r }) => {
     fill(grad(0, 0, 18, 96, "#5d6580", van ? "#273347" : niva ? "#33424d" : "#3e4253", "#18192a", "#34405b"));
@@ -6697,12 +6709,12 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
     noise(25);
   });
   const tyre = ve("tyre220", 256, 64, ({ c, fill, noise, r }) => {
-    fill("#1b1a1e");
+    fill("#24222a");
     for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) {
       c.setTransform(1, 0, j < 2 ? 0.21 : -0.21, 1, i * 8, j * 16);
-      fill("#0e0e12", 0, 0, 7, 15);
-      fill("#37333a", 0, 0, 1, 15);
-      if (r() < 0.18) fill("#a5a9b5b3", 1, 1, 2, 7);
+      fill("#0e0e12", 0, 0, 7, 14);
+      fill("#565458", 0, 0, 2, 14);
+      if (r() < 0.52) fill("#abb4ccae", 1, 1, 2, 3 + r() * 8);
     }
     noise(14);
   });
@@ -6724,7 +6736,7 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
         const b = [...points[j], ...uv[j]], a = (j + 3) % 4, c = (j + 1) % 4;
         const edge = (k) => [...points[k], ...uv[k]].map((v, i) => v - b[i]);
         const incoming = edge(a), outgoing = edge(c);
-        const radius2 = van ? 0.067 : 0.037;
+        const radius2 = van ? 0.054 : niva ? 0.073 : 0.037;
         const length = (e) => Math.hypot(e[0], e[1], e[2]);
         for (let i = 0; i < 4; i++) {
           const t = i / 3;
@@ -6752,11 +6764,12 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
         const t = Math.max(0, local - steps) / (span - steps);
         const u = (sign > 0 ? right - rad : left + rad) + Math.cos(a) * rad + (side === 0 ? -1 : side === 2 ? 1 : 0) * t * (right - left - 2 * r);
         const v = (side < 2 ? w - rad : rad - w) + Math.sin(a) * rad + (side === 1 ? -1 : side === 3 ? 1 : 0) * t * (2 * w - 2 * r);
-        const drift = m === snow && j < 3 ? 0.013 * Math.sin(i * 8.15 + x) + 9e-3 * Math.sin(i * 4.44 + z2) : 0;
+        const drift = m === snow ? 0.018 * Math.sin(i * 8.15 + x) + 0.016 * Math.sin(i * 4.44 + z2) : 0;
         points.push(u, y + drift, v);
-        const level = m === paint ? it((y - sill) / (hood - sill), 0.015, 0.985) : j / (rows.length - 1);
-        if (m === snow) uv.push(u, v + level * 0.24);
-        else uv.push((side + local / steps * 0.12) * 0.5, level);
+        const level = m !== paint ? j / (rows.length - 1) : y >= hood - 0.015 ? 0.723 + 0.245 * (y - hood) / rise : it((y - sill) / (hood - sill), 0.015, 0.985);
+        if (m === snow) uv.push(u * 1.6 + v * 0.54, v * 1.6 - u * 0.42 + level * 0.28);
+        else if (straight && Math.abs(v) > w - 0.023) uv.push((u + half) / (2 * half), level);
+        else uv.push(side % 2 ? 1 - local / steps * 0.074 : local / steps * 0.074, level);
         const k = j * n + i, l = j * n + (i + 1) % n;
         if (j) faces.push(k - n, k, l, l, l - n, k - n);
         if (i > 0 && i < n - 1) {
@@ -6773,68 +6786,103 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
     geo.userData.own = true;
     car.add(new se(geo, Cn(m)));
   }
-  function cap(left, right, y, w, r) {
+  function cap(left, right, y, w, r, crown = 0) {
+    const inset = Math.min(0.24, (right - left) * 0.29);
     shell([
       [y - 0.015, left, right, w, r],
       [y + 0.033, left + 0.012, right - 0.012, w - 0.012, r],
-      [y + 0.065, left + 0.065, right - 0.065, w - 0.06, r],
-      [y + 0.086, left + 0.15, right - 0.15, w - 0.19, r]
+      [y + 0.065 + crown * 0.43, left + 0.065, right - 0.065, w - 0.06, r],
+      [y + 0.086 + crown, left + inset, right - inset, w - 0.26, Math.min(r, inset * 0.62)]
     ], snow);
   }
-  const arch = radius + 0.055, deck = 2 * radius + 0.043;
-  body(0, sill, 0, half * 1.95, 0.22, width * 1.69, rubber);
-  const shoulder = van ? 0.205 : 0.067;
+  const arch = radius + (van ? 0.047 : niva ? 0.083 : 0.058), deck = radius + arch + (niva ? 0.041 : 2e-3);
+  body(0, sill, 0, van ? 3.77 : half * 1.95, van || niva ? 0.22 : 0.092, width * (van ? 1.14 : 1.41), rubber);
+  for (const j of [-1, 1]) body(axleOffset + j * axle, (deck + sill) / 2, 0, 2 * arch, deck - sill, van ? 1.14 : width * 1.41, rubber);
+  if (van) for (const j of [-1, 1]) {
+    body(j * axle, 0.339, 0, 0.112, 0.105, 1.445, rubber);
+    body(j * axle, 0.326, 0, 0.21, 0.212, 0.244, steel);
+  }
+  if (!van && !niva) body(axleOffset - axle, 0.222, 0, 0.138, 0.104, 1.321, rubber);
+  const shoulder = van ? 0.202 : niva ? 0.209 : 0.121;
   shell([
     [deck, -half, half, width, corner],
     [hood - shoulder, -half, half, width, corner],
-    [hood - shoulder * 0.44, -half + 5e-3, half - (van ? 0.036 : 8e-3), width - 6e-3, corner],
-    [hood - 0.018, -half + 0.017, half - (van ? 0.082 : 0.019), width - 0.016, corner],
-    [hood, van ? rear : -half + 0.042, van ? front : half - 0.043, width - 0.031, corner]
+    [hood - shoulder * 0.44, -half + 5e-3, half - (van ? 0.012 : niva ? 0.019 : 8e-3), width - 6e-3, corner],
+    [hood - 0.018, -half + (van || niva ? 0.017 : 0.222), half - (van ? 0.039 : niva ? 0.41 : 0.285), width - 0.016, corner],
+    [hood, rear, front, width - 0.031, corner]
   ]);
-  body(0, (sill + deck) / 2, 0, (axle - arch) * 2, deck - sill, 2 * width - 0.02);
+  body(axleOffset, (sill + deck) / 2, 0, (axle - arch) * 2, deck - sill, 2 * width - 0.02);
   for (const s of [-1, 1]) {
-    const edge = axle + arch;
-    const end = (y, inset) => [y, s < 0 ? inset - half : edge, s < 0 ? -edge : half - inset, width - inset, corner];
-    shell([end(sill, 0.018), end(sill + 0.069, 0), end(deck, 0)], paint, -s);
+    const edge = axle + arch + s * axleOffset;
+    const end = (y, inset) => [y, s < 0 ? inset - half : edge, s < 0 ? -edge : half - inset, width - inset * 0.37, Math.min(corner, (half - edge - inset) * 0.84)];
+    const slope = van ? 0.115 : niva ? 0.061 : s > 0 ? 0.082 : 0.16;
+    shell([end(sill, slope), end(sill + (van ? 0.148 : 0.114), 0), end(deck, 0)], paint, -s);
     const side = s * width;
-    const panelEdge = axle - arch;
-    pane([[-panelEdge, sill, side], [panelEdge, sill, side], [panelEdge, deck, side], [-panelEdge, deck, side]], paint, s < 0);
+    const back = axleOffset - axle + arch, nose = axleOffset + axle - arch;
+    pane([[back, sill, side], [nose, sill, side], [nose, deck, side], [back, deck, side]], paint, s < 0);
     for (const j of [-1, 1]) {
-      const at2 = j * axle;
-      disc(at2, radius, side * 0.894, radius, 0.252, detail ? tyre : rubber);
-      if (detail) disc(at2, radius, side + s * 0.028, radius * 0.956, 0.037, rubber);
-      disc(at2, radius, side + s * 0.041, radius * 0.62, 0.044, steel);
-      disc(at2, radius, side + s * 0.064, radius * 0.557, 0.013, rim);
-      disc(at2, radius, side + s * 0.083, radius * (van || niva ? 0.137 : 0.221), 0.034, van ? steel : chrome);
-      if (detail) body(at2 - arch, 0.24, side * 0.894, 0.029, 0.217, 0.223, rubber).rotation.z = -0.143;
+      const at2 = axleOffset + j * axle;
+      const track = (j > 0 ? frontTrack : rearTrack) / 2e3, tyreWidth = van ? 0.222 : niva ? 0.196 : 0.17;
+      const outer = s * (track + tyreWidth / 2);
+      disc(at2, radius, s * track, radius, tyreWidth, detail ? tyre : rubber);
+      if (detail) disc(at2, radius, outer, radius * 0.937, 0.034, rubber);
+      disc(at2, radius, outer + s * 9e-3, radius * 0.644, 0.042, steel);
+      disc(at2, radius, outer + s * 0.032, radius * 0.594, 0.013, rim);
+      disc(at2, radius, outer + s * 0.044, radius * (van || niva ? 0.156 : 0.124), 0.047, van ? steel : chrome);
+      if (detail) body(at2 - arch, van ? 0.392 : niva ? 0.259 : 0.189, s * track, 0.034, van ? 0.343 : niva ? 0.299 : 0.171, tyreWidth, rubber).rotation.z = -0.123;
+      if (van) {
+        const contour = [[-arch, sill], [-0.317, 0.634], [-0.271, 0.661], [0.271, 0.661], [0.317, 0.634], [arch, sill]];
+        for (let i = 1; i < contour.length; i++) {
+          const [a, y] = contour[i - 1], [b, h] = contour[i];
+          pane([[at2 + a, y, side], [at2 + b, h, side], [at2 + b, deck, side], [at2 + a, deck, side]], paint, s < 0);
+          body(at2 + (a + b) / 2, (y + h) / 2, side, Math.hypot(b - a, h - y) + 5e-3, 0.023, 0.024, steel).rotation.z = Math.atan2(h - y, b - a);
+        }
+        body(at2, 0.684, side, 0.586, 0.018, 0.036, frost);
+        continue;
+      }
+      const crown = niva && j > 0 ? arch + 0.038 : arch;
       if (detail) for (let i = 0; i < 10; i++) {
         const a = H * (i + 0.5) / 10;
-        const lip = (k) => [at2 + arch * Math.cos(H * k / 10), Math.max(sill, radius + arch * Math.sin(H * k / 10)), side];
+        const lip = (k) => [at2 + arch * Math.cos(H * k / 10), Math.max(sill, radius + crown * Math.sin(H * k / 10)), side];
         const u = lip(i + 1), v = lip(i);
         pane([u, v, [v[0], deck + 3e-3, side], [u[0], deck + 3e-3, side]], paint, s < 0);
-        body(at2 + arch * Math.cos(a), radius + arch * Math.sin(a), side, 0.325 * arch, 0.045, 0.045, van ? steel : chrome).rotation.z = a - H / 2;
-        if (i >= 2 && i < 8) body(at2 + arch * Math.cos(a), radius + 0.026 + arch * Math.sin(a), side, 0.318 * arch, 0.023, 0.053, frost).rotation.z = a - H / 2;
+        body(at2 + arch * Math.cos(a), radius + crown * Math.sin(a), side, 0.325 * arch, 0.045, 0.045, chrome).rotation.z = a - H / 2;
+        if (i >= 2 && i < 8) body(at2 + arch * Math.cos(a), radius + 0.026 + crown * Math.sin(a), side, 0.318 * arch, 0.023, 0.053, frost).rotation.z = a - H / 2;
       }
     }
-    body(0, sill + 0.04, side, 2 * (axle - arch), 0.053, 0.046, steel);
-    const bumper = s * (half + 0.058);
+    body(axleOffset, sill + 0.04, side, 2 * (axle - arch), 0.053, 0.046, steel);
+    const bumper = s * (half + 0.058), bumperY = van ? 0.628 : niva ? 0.459 + s * 0.024 : 0.378 + s * 0.031;
     shell([-0.045, -0.024, 0.061, 0.092].map((h, i) => {
       const lip = i === 0 || i === 3 ? 0.019 : 0;
-      return [sill + h, bumper - 0.081 + lip, bumper + 0.081 - lip, width + 0.024 - lip, 0.056];
+      return [bumperY + h, bumper - 0.081 + lip, bumper + 0.081 - lip, width + (van ? -0.045 : 0.024) - lip, 0.056];
     }), van ? steel : chrome);
-    body(bumper, sill + 0.098, 0, 0.119, 0.022, width * 1.93, frost);
+    body(bumper, bumperY + 0.098, 0, 0.119, 0.022, width * (van ? 1.84 : 1.93), frost);
     if (s > 0 || van) {
-      body(s * (half + 0.145), sill + 0.022, 0, 0.032, 0.144, 0.49, trim);
-      body(s * (half + 0.164), sill + 0.022, 0, 0.013, 0.118, 0.461, 11839119);
+      const plateY = bumperY + 0.022, plateX = half + 0.145;
+      body(s * plateX, plateY, 0, 0.032, 0.144, 0.49, trim);
+      body(s * (plateX + 0.0185), plateY, 0, 0.013, 0.118, 0.461, 11839119);
     }
-    for (const j of [-1, 1]) body(s * (half + 0.09), sill + 0.026, width * j * 0.69, 0.15, 0.169, 0.065, rubber);
+    for (const j of [-1, 1]) {
+      const post2 = j * width * (van ? 0.804 : niva ? 0.851 : 0.532);
+      body(s * (half + 0.0895), bumperY + 0.026, post2, 0.161, van || niva ? 0.175 : 0.211, 0.081, rubber);
+      if (detail && !van && !niva) body(s * (half + 0.094), bumperY + 0.029, post2 - 0.04, 0.148, 0.216, 0.013, chrome);
+    }
   }
-  const belt = van ? 1.134 : hood - 0.135;
-  for (const s of [-1, 1]) body(0, belt, s * (width + 4e-3), 2 * (half - corner), van ? 0.201 : 0.025, 0.012, van ? 1525655 : chrome);
-  if (van) body(-half - 5e-3, belt, 0, 0.012, 0.201, 1.59, 1525655);
-  const topWidth = width - (van ? 0.099 : 0.125), rise = roof - hood;
+  const belt = van ? 1.177 : niva ? 0.914 : hood - 0.203;
+  for (const s of [-1, 1]) body(0, belt, s * (width + 4e-3), 2 * (half - corner), van ? 0.221 : 0.019, 0.018, van ? 1455995 : steel);
+  if (van) {
+    body(-half - 5e-3, belt, 0, 0.012, 0.221, 1.607, 1455995);
+    for (const s of [-1, 1]) for (const end of [-1, 1]) {
+      const wing = pt(car, end * (half - corner), belt, s * (width - corner));
+      for (let j = 0; j < 4; j++) {
+        const a = H * (j + 0.5) / 8;
+        z(wing, end * corner * Math.sin(a), 0, s * corner * Math.cos(a), 0.072, 0.221, 0.019, 1455995, s * end * a);
+      }
+    }
+  }
+  const topWidth = width - (van ? 0.086 : niva ? 0.104 : 0.143);
   const mid = (topFront + topRear) / 2;
-  const post = van ? 0.168 : 0.076, ledge = width - 0.027;
+  const post = van ? 0.113 : 0.107, ledge = width - 0.027;
   shell([
     [hood - 0.014, rear, front, ledge, post],
     [roof - 0.043, topRear, topFront, topWidth, post],
@@ -6844,38 +6892,103 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
     [roof - 0.058, topRear - 0.014, topFront + 0.015, topWidth + 0.013, post],
     [roof - 0.032, topRear - 0.016, topFront + 0.017, topWidth + 0.015, post]
   ], chrome);
-  cap(topRear - 0.019, topFront + 0.019, roof - 0.022, topWidth + 0.016, post);
-  if (!van) cap(front - 0.03, half - 0.033, hood, width - 0.034, 0.096);
-  if (!van && !niva) cap(-half + 0.033, rear + 0.03, hood, width - 0.034, 0.096);
+  if (van) {
+    shell([
+      [roof - 0.026, topRear, topFront, topWidth, post],
+      [2.002, -1.815, 1.782, 0.854, 0.155],
+      [2.067, -1.723, 1.69, 0.779, 0.179],
+      [heightMm / 1e3, -1.576, 1.591, 0.649, 0.185]
+    ]);
+    shell([
+      [1.985, -1.855, 1.82, 0.871, 0.143],
+      [2.055, -1.815, 1.766, 0.832, 0.151],
+      [2.122, -1.721, 1.649, 0.773, 0.183],
+      [2.168, -1.459, 1.423, 0.566, 0.195]
+    ], snow);
+  } else if (niva) {
+    shell([
+      [roof - 0.026, topRear, topFront, topWidth, post],
+      [1.617, -1.188, 0.192, 0.715, 0.134],
+      [heightMm / 1e3, -0.981, 0.087, 0.646, 0.14]
+    ]);
+    cap(topRear, topFront, 1.598, topWidth, 0.119, 0.022);
+  } else {
+    shell([
+      [roof - 0.026, topRear, topFront, topWidth, post],
+      [1.387, -0.917, 0.525, 0.646, 0.14],
+      [heightMm / 1e3, -0.778, 0.352, 0.562, 0.148]
+    ]);
+    cap(topRear, topFront, 1.372, topWidth, 0.145, 0.041);
+  }
+  if (niva) {
+    shell([[1.024, 0.573, 1.644, 0.773, 0.084], [1.064, 0.617, 1.581, 0.735, 0.081], [1.127, 0.661, 1.29, 0.68, 0.069]], snow);
+  } else if (!van) {
+    shell([[0.821, 0.923, 1.891, 0.759, 0.078], [0.889, 0.954, 1.823, 0.72, 0.084], [0.953, 0.988, 1.579, 0.692, 0.093]], snow);
+    shell([[0.82, -1.889, -1.288, 0.758, 0.082], [0.89, -1.834, -1.331, 0.716, 0.093], [0.943, -1.655, -1.375, 0.664, 0.089]], snow);
+  }
   for (const s of [-1, 1]) {
     const point = (u, t, off = 0) => [u, hood + rise * t, s * (Nt(ledge, topWidth, t) + off)];
-    const windows = van ? [[-1.88, -0.809], [-0.598, 0.463], [0.898, 1.847]] : [[rear + 0.135, -0.265], [-0.184, front - 0.131]];
+    const windows = van ? [[-1.929, -1.491], [-1.348, -0.565], [-0.391, 0.369], [0.513, 0.914], [1.027, 1.654]] : niva ? [[-1.402, -0.497], [-0.428, 0.555]] : [[-0.974, -0.109], [-0.016, 0.826]];
     for (const [a, b] of windows) {
-      const left = a + (a < rear + 0.26 ? (topRear - rear) * 0.88 : 0), right = b - (b > front - 0.24 ? (front - topFront) * 0.89 : 0);
+      const left = a + (a < rear + 0.26 ? (topRear - rear) * 0.84 : !van && !niva && a < -0.4 ? 0.244 : 0);
+      const right = b - (b > front - 0.255 || van && a > 1 ? (front - topFront) * (niva ? 0.565 : 0.89) : 0);
       for (const k of [0, 0.027]) {
-        pane([point(a + k, 0.074 + k, k + 5e-3), point(b - k, 0.074 + k, k + 5e-3), point(right - k, 0.885 - k, k + 5e-3), point(left + k, 0.885 - k, k + 5e-3)], k ? glass : rubber, s < 0);
+        const low = (van ? 0.084 : 0.022) + k, high = (van ? 0.804 : 0.885) - k;
+        pane([point(a + k, low, k + 5e-3), point(b - k, low, k + 5e-3), point(right - k, high, k + 5e-3), point(left + k, high, k + 5e-3)], k ? glass : rubber, s < 0);
       }
-      if (van && a < 0.8) for (const y of [0.36, 0.604]) {
-        const [u, h, w] = point((a + b) / 2, y, 0.046);
-        body(u, h, w, b - a - 0.028, 0.026, 0.032, trim);
+      if (van) {
+        if (a < 1) {
+          for (const t of [0.36, 0.604]) {
+            const l = Nt(a, left, t), r = Nt(b, right, t);
+            body(...point((l + r) / 2, t, 0.046), r - l - 0.029, 0.017, 0.024, trim);
+          }
+          if (detail) for (let j = 1; j <= 3; j++) {
+            body(...point(Nt((a + left) / 2, (b + right) / 2, j / 4), 0.444, 0.044), 0.015, 0.391, 0.018, trim).rotation.x = -0.101 * s;
+          }
+        }
+        if (b - a > 0.77 || a > 1) body(...point(a + 0.255, 0.443, 0.039), 0.019, 0.407, 0.021, trim).rotation.x = -0.101 * s;
       }
-      if (van && a < 0.8) for (let j = 1; j <= 6; j++) {
-        body(...point(a + (b - a) * j / 7, 0.478, 0.045), 0.021, 0.535, 0.038, trim).rotation.x = -0.101 * s;
-      }
-      body((a + b) / 2, hood + 0.071, s * ledge, b - a - 0.044, 0.022, 0.042, frost);
+      body((a + b) / 2, hood + (van ? 0.061 : 0.021), s * (ledge + 0.024), b - a - 0.044, 0.024, 0.042, frost);
     }
-    for (const door of van ? [0.824] : niva ? [-0.236] : [-0.236, -1.272]) {
-      body(door, (sill + hood) / 2, s * (width + 0.014), 0.018, hood - sill, 0.015, trim);
-      body(door + 0.158, hood - 0.098, s * (width + 0.024), 0.185, 0.063, 0.029, rubber);
-      body(door + 0.158, hood - 0.088, s * (width + 0.039), 0.164, 0.029, 0.039, chrome);
+    for (const door of van ? [-0.482, 0.436, 0.966, 1.818] : niva ? [-0.461] : [-0.066, -0.962]) {
+      const bottom = van ? door > 0.9 ? 0.691 : sill : niva ? 0.443 : door < -0.65 ? 0.642 : 0.323;
+      body(door, (bottom + hood) / 2, s * (width + 0.013), 0.012, hood - bottom, 0.016, steel);
+      if (van) {
+        if (door < 1) body(...point(door, 0.5, 8e-3), 0.012, rise, 0.017, steel).rotation.x = -0.101 * s;
+        if (door > 0.4 && door < 0.9 || door > 1) continue;
+      }
+      if (niva) {
+        body(0.558, 0.768, s * (width + 0.013), 0.012, 0.622, 0.016, steel);
+        body(0.048, 0.443, s * (width + 0.013), 1.021, 0.013, 0.016, steel);
+      }
+      if (!van && !niva && door < -0.65) {
+        body(0.873, 0.602, s * (width + 0.013), 0.012, 0.565, 0.016, steel);
+        body(0.149, 0.323, s * (width + 0.013), 1.448, 0.013, 0.016, steel);
+        body(-0.768, 0.481, s * (width + 0.013), 0.503, 0.013, 0.016, steel).rotation.z = -0.682;
+      }
+      const handle = door + (van ? 0.127 : 0.158);
+      body(handle, hood - (van ? 0.253 : 0.098), s * (width + 0.024), van ? 0.135 : 0.185, 0.058, 0.029, rubber);
+      body(handle, hood - (van ? 0.247 : 0.088), s * (width + 0.039), van ? 0.116 : 0.164, 0.029, 0.039, chrome);
     }
-    body(front - 0.232, hood + 0.106, s * (width + 0.053), 0.042, 0.042, 0.212, trim).rotation.x = -0.39 * s;
-    const mirror = pt(car, front - 0.232, hood + 0.193, s * (width + 0.158), -0.34 * s);
-    z(mirror, 0, 0, 0, 0.061, van ? 0.211 : 0.11, 0.166, trim);
-    z(mirror, -0.032, 0, 0, 9e-3, van ? 0.181 : 0.086, 0.136, 7767705);
+    if (van) {
+      for (const y of [0.753, 1.212]) body(1.81, y, s * (width + 0.022), 0.065, 0.052, 0.045, chrome);
+      body(0.031, 0.465, s * 0.941, 0.954, 0.046, 0.094, steel);
+    }
+    body(front - (van ? 0.368 : 0.213), hood + 0.093, s * (width + (niva ? 0.025 : 0.063)), 0.038, 0.034, niva ? 0.137 : 0.25, chrome).rotation.x = -0.568 * s;
+    const mirror = pt(car, front - (van ? 0.368 : 0.213), hood + 0.193, s * (width + (van ? 0.166 : niva ? 0.06418 : 0.094)), 0.303 * s);
+    z(mirror, 0, 0, 0, 0.079, van ? 0.221 : 0.11, 0.196, trim);
+    z(mirror, 0, van ? 0.114 : 0.056, 0, 0.083, 0.023, 0.184, frost);
+    z(mirror, -0.04, 0, 0, 9e-3, van ? 0.197 : 0.086, 0.169, 7767705);
+    if (detail && !van && !niva) {
+      for (const divider of [-0.657, 0.482]) {
+        const quarter = pt(car, ...point(divider, 0.48, 0.042));
+        quarter.rotation.x = -s * Math.atan2(ledge - topWidth, rise);
+        z(quarter, 0, 0, 0, 0.018, 0.342, 0.022, chrome);
+      }
+    }
     const lower = s > 0 ? front : rear, upper = s > 0 ? topFront : topRear;
     const screen = (u, t, k) => [Nt(lower, upper, t) + s * k, hood + rise * t, u * Nt(ledge, topWidth, t)];
-    for (const [a, b] of van ? [[-0.853, -0.037], [0.037, 0.853]] : [[-0.89, 0.89]]) {
+    for (const [a, b] of van ? [[-0.879, -0.024], [0.024, 0.879]] : [[-0.89, 0.89]]) {
       for (const k of [0, 0.032]) pane([
         screen(a + k, 0.074 + k, 0.01 + k * 0.31),
         screen(b - k, 0.074 + k, 0.01 + k * 0.31),
@@ -6883,36 +6996,38 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
         screen(a + k, 0.877 - k, 0.01 + k * 0.31)
       ], k ? glass : rubber, s > 0);
       if (van && s < 0) {
-        for (const t of [0.36, 0.604]) body(...screen((a + b) / 2, t, 0.03), 0.029, 0.025, 0.763, trim);
-        for (let i = 1; i <= 5; i++) body(...screen(a + (b - a) * i / 6, 0.472, 0.038), 0.027, 0.516, 0.021, trim).rotation.z = -0.08;
+        for (const t of [0.36, 0.604]) body(...screen((a + b) / 2, t, 0.03), 0.029, 0.021, 0.72, trim);
+        for (let i = 1; i <= 5; i++) body(...screen(a + (b - a) * i / 6, 0.472, 0.038), 0.023, 0.407, 0.018, trim).rotation.z = -0.219;
       }
     }
     if (van) {
-      body(-half - 0.01, (sill + hood) / 2, s * 0.732, 0.016, hood - sill, 0.016, steel);
-      for (const y of [0.835, 1.368, 1.927]) body(-half + (y > 1.5 ? 0.046 : -0.03), y, s * 0.735, 0.064, 0.053, 0.112, chrome);
-      for (let j = 0; j < 4; j++) body(-1.75, 0.893 + j * 0.039, s * (width + 9e-3), 0.202, 0.017, 0.024, steel);
-      body(-half - 0.015, 1.095, s * 0.842, 0.045, 0.289, 0.118, trim);
-      body(-half - 0.04, 1.109, s * 0.842, 0.02, 0.22, 0.088, 11547938);
-      body(-half - 0.04, 1.18, s * 0.842, 0.024, 0.094, 0.088, 16746543);
-      body(-half - 0.024, 1.068, s * 0.842, 0.058, 0.013, 0.105, steel);
-      body(-half - 0.036, 1.304, s * 0.117, 0.054, 0.034, 0.141, chrome);
-      body(0.943, roof - 0.135, s * (topWidth + 0.022), 0.058, 0.048, 0.048, 12801811);
+      body(-half - 0.01, 0.987, s * 0.702, 0.016, 0.663, 0.016, steel);
+      for (const y of [0.774, 1.188, 1.765]) body(-half + (y > 1.5 ? 0.119 : -0.03), y, s * 0.702, 0.064, 0.053, 0.112, chrome);
+      for (let j = 0; j < 4; j++) body(-0.74, 0.824 + j * 0.037, s * (width + 9e-3), 0.148, 0.018, 0.024, steel);
+      body(-half - 0.015, 0.947, s * 0.811, 0.045, 0.317, 0.113, trim);
+      body(-half - 0.04, 0.947, s * 0.811, 0.02, 0.268, 0.092, 11547938);
+      body(-half - 0.04, 1.022, s * 0.811, 0.024, 0.094, 0.093, 16746543);
+      body(-half - 0.024, 0.971, s * 0.811, 0.058, 0.013, 0.103, steel);
+      body(-half - 0.036, 1.171, s * 0.117, 0.054, 0.034, 0.141, chrome);
+      body(0.956, roof - 0.082, s * (topWidth + 0.021), 0.055, 0.046, 0.048, 12801811);
     } else {
-      body(-half - 0.026, hood - 0.197, s * 0.574, 0.068, niva ? 0.311 : 0.167, niva ? 0.145 : 0.357, trim);
-      body(-half - 0.066, hood - 0.197, s * 0.574, 0.026, niva ? 0.268 : 0.136, niva ? 0.117 : 0.317, 11285288);
-      body(-half - 0.084, hood - 0.151, s * (niva ? 0.574 : 0.664), 0.018, 0.083, 0.118, 15894561);
-      body(-half - 0.086, hood - 0.224, s * 0.574, 0.024, 0.014, niva ? 0.123 : 0.326, steel);
-      body(-half - 0.085, hood - 0.245, s * (niva ? 0.574 : 0.473), 0.017, 0.026, 0.097, 12694689);
+      const tail = niva ? 0.715 : 0.632;
+      body(-half - 0.026, tail, s * (niva ? 0.688 : 0.555), 0.068, niva ? 0.311 : 0.167, niva ? 0.145 : 0.357, trim);
+      body(-half - 0.066, tail, s * (niva ? 0.688 : 0.555), 0.026, niva ? 0.268 : 0.136, niva ? 0.117 : 0.317, 11285288);
+      body(-half - 0.084, tail + 0.035, s * (niva ? 0.688 : 0.647), 0.018, 0.083, 0.118, 15894561);
+      body(-half - 0.086, tail - 0.017, s * (niva ? 0.688 : 0.555), 0.024, 0.014, niva ? 0.123 : 0.326, steel);
+      body(-half - 0.085, tail - 0.068, s * (niva ? 0.688 : 0.465), 0.017, 0.026, 0.097, 12694689);
       if (detail) {
-        body(half - 0.274, hood - 0.133, s * (width + 0.012), 0.108, 0.039, 0.028, 13064978);
+        body(-half - 0.027, tail - 1e-3, s * (niva ? 0.688 : 0.555), 0.058, niva ? 0.345 : 0.185, niva ? 0.168 : 0.377, chrome);
+        body(half - 0.274, niva ? 0.913 : hood - 0.133, s * (width + 0.012), 0.108, 0.039, 0.028, 13064978);
         for (let i = 0; i < 4; i++) {
-          const t = 0.209 + i * 0.068;
+          const t = 0.212 + i * 0.061;
           body(...point(Nt(rear, topRear, t) + 0.089, t, 2e-3), 0.059, 0.017, 0.024, trim);
         }
       }
     }
   }
-  const centre = van ? 0.987 : niva ? 0.732 : 0.68;
+  const centre = van ? 1.034 : niva ? 0.708 : 0.66;
   const lens = ve(van ? "headlightOn220" : "headlightOff220", 96, 96, ({ c, fill, grad, noise }) => {
     fill(van ? grad(0, 0, 0, 96, "#553025", "#ffbd62", "#fff4ba", "#c88749", "#693418") : grad(0, 0, 0, 96, "#191a28", "#656d80", "#b8bec2", "#878078", "#27232a"));
     for (let i = 0; i < 96; i += 8) {
@@ -6929,42 +7044,61 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
     fill("#fff9dc60", 4, 28, 88, 3);
     noise(12);
   }, !van);
-  const gy = van ? centre - 0.094 : centre;
+  const gy = van ? centre - 0.118 : centre;
   if (van) {
-    shell([[gy - 0.176, half - 0.02, half + 0.058, 0.466, 0.033], [gy + 0.166, half - 0.02, half + 0.058, 0.373, 0.032]], steel);
-    shell([[gy - 0.147, half + 0.041, half + 0.066, 0.428, 0.01], [gy + 0.138, half + 0.041, half + 0.066, 0.345, 0.01]], trim);
-    for (let i = -9; i <= 9; i++) body(half + 0.069, gy, 0.036 * i, 9e-3, 0.265, 9e-3, steel);
+    shell([[gy - 0.161, half - 0.02, half + 0.058, 0.499, 0.033], [gy + 0.169, half - 0.02, half + 0.058, 0.398, 0.032]], steel);
+    shell([[gy - 0.133, half + 0.041, half + 0.066, 0.428, 0.01], [gy + 0.139, half + 0.041, half + 0.066, 0.345, 0.01]], trim);
+    for (let i = -9; i <= 9; i++) body(half + 0.069, gy, 0.04 * i, 9e-3, 0.265, 0.012, steel);
   } else {
-    body(half + 0.015, gy, 0, 0.046, 0.314, width * 1.87 + 0.028, chrome);
-    body(half + 0.041, gy, 0, 0.028, 0.282, width * 1.87, trim);
-    body(-half - 0.053, hood - 0.217, 0, 0.05, 0.187, 0.519, trim);
-    body(-half - 0.081, hood - 0.217, 0, 0.023, 0.139, 0.463, 11180937);
-    if (niva) body(-1.768, hood + 0.103, 0, 0.044, 0.019, 0.78, trim).rotation.x = 0.211;
+    body(half + 0.015, gy, 0, 0.046, niva ? 0.261 : 0.224, width * 1.87 + 0.028, chrome);
+    body(half + 0.041, gy, 0, 0.028, niva ? 0.232 : 0.202, width * 1.87, trim);
+    const plate = niva ? 0.738 : 0.63;
+    body(-half - 0.033, plate, 0, 0.08, 0.158, 0.519, trim);
+    body(-half - 0.081, plate, 0, 0.023, 0.125, 0.463, 11180937);
+    if (niva) {
+      const blade = pt(car, rear - 0.037, hood, 0);
+      blade.rotation.z = -Math.atan2(topRear - rear, rise);
+      z(blade, 0.018, 0.057, -0.081, 0.084, 0.093, 0.052, trim);
+      z(blade, 0, 0.157, 0.041, 0.044, 0.024, 0.774, trim).rotation.x = 0.211;
+      z(blade, -0.015, 0.113, 0.063, 0.029, 0.031, 0.326, steel).rotation.x = 0.58;
+    }
+    if (detail) {
+      body(half + 0.086, gy, 0, 0.029, 0.12, 0.064, chrome);
+      body(half + 0.103, gy, 0, 0.014, 0.079, 0.04, steel);
+      body(-half - 8e-3, niva ? 0.974 : 0.762, 0, 0.057, 0.044, 0.048, chrome);
+      if (niva) body(-half - 0.019, 0.902, 0, 0.061, 0.031, 0.083, steel);
+    }
   }
-  for (let i = -3; i <= 3; i++) body(half + 0.07, gy + 0.036 * i, 0, 0.017, 0.012, van ? 0.76 - 0.019 * i : 0.806, steel);
+  for (let i = -3; i <= 3; i++) body(half + 0.07, gy + (van || niva ? 0.036 : 0.027) * i, 0, 0.017, 0.012, van ? 0.76 - 0.019 * i : niva ? 0.887 : 0.753, steel);
   for (const s of [-1, 1]) {
-    for (const at2 of van || niva ? [0.682] : [0.489, 0.687]) {
-      const rad = van ? 0.132 : niva ? 0.114 : 0.092;
+    for (const at2 of van ? [0.69] : niva ? [0.607] : [0.432, 0.622]) {
+      const rad = van ? 0.127 : niva ? 0.112 : 0.088;
       disc(half + 0.052, centre, s * at2, rad, 0.074, chrome, true);
       disc(half + 0.09, centre, s * at2, rad * 0.89, 9e-3, rubber, true);
       disc(half + 0.095, centre, s * at2, rad * 0.79, 0.01, lens, true);
     }
     if (van) {
-      disc(half + 0.034, 0.754, s * 0.689, 0.068, 0.072, trim, true);
-      disc(half + 0.071, 0.754, s * 0.689, 0.047, 0.021, 14052388, true);
-    } else body(half + 0.053, centre + (niva ? 0.197 : -0.166), s * 0.665, 0.068, 0.071, 0.151, 14052388);
+      disc(half + 0.034, 0.816, s * 0.712, 0.068, 0.072, trim, true);
+      disc(half + 0.071, 0.816, s * 0.712, 0.047, 0.021, 14052388, true);
+    } else {
+      const marker = centre + (niva ? 0.207 : -0.132);
+      if (detail) body(half + 0.014, marker, s * (niva ? 0.607 : 0.612), 0.063, niva ? 0.112 : 0.068, 0.192, rubber);
+      body(half + 0.053, marker, s * (niva ? 0.607 : 0.612), 0.068, niva ? 0.084 : 0.051, 0.165, 14052388);
+    }
     if (detail) {
       const rake = Math.atan2(front - topFront, rise);
-      const arm = pt(car, front + 0.037, hood, s * (van ? 0.431 : 0.346));
+      const arm = pt(car, front + 0.038, hood, s * (van ? 0.431 : 0.346));
       arm.rotation.z = rake;
-      z(arm, 0, 0.177, 0, 0.019, 0.018, van ? 0.596 : 0.506, rubber).rotation.x = 0.154 * s;
-      z(arm, 0.013, 0.135, -s * 0.105, 0.024, 0.021, 0.278, steel).rotation.x = -0.395 * s;
+      z(arm, -0.021, 0.038, -s * 0.237, 0.082, 0.065, 0.037, trim);
+      z(arm, 0, 0.154, 0, 0.025, 0.026, van ? 0.596 : 0.526, rubber).rotation.x = 0.124 * s;
+      z(arm, 0.013, 0.097, -s * 0.117, 0.026, 0.025, 0.326, steel).rotation.x = -0.498 * s;
     }
   }
   if (van) {
-    body(-half - 0.02, 0.981, 0, 0.033, 0.85, 0.02, trim);
-    cap(1.624, 2.104, 1.416, 0.815, 0.056);
-    body(-0.72, roof + 0.119, 0, 0.334, 0.064, 0.333, rubber);
+    body(-half - 0.02, 1, 0, 0.033, 0.653, 0.019, trim);
+    body(-half + 0.083, 1.626, 0, 0.024, 0.596, 0.018, trim).rotation.z = -0.231;
+    cap(1.823, 2.025, hood - 0.047, 0.816, 0.039, 9e-3);
+    body(-0.392, 2.178, 0, 0.334, 0.091, 0.333, rubber);
     const blue = ve("beacon220", 64, 48, ({ fill, grad }) => {
       fill(grad(0, 0, 0, 48, "#70a6ed", "#204fcf", "#337afa", "#132873"));
       for (let i = 0; i < 64; i += 4) fill("#85d7ff70", i, 0, 1, 48);
@@ -6972,21 +7106,34 @@ function car220(parent, type, x, z2, yaw, colour, detail = true) {
     }, false);
     const dome = new se(new za(0.106, 0.133, 0.188, 16), blue);
     dome.geometry.userData.own = true;
-    dome.position.set(-0.72, roof + 0.242, 0);
+    dome.position.set(-0.392, 2.31, 0);
     car.add(dome);
   } else if (niva) {
     for (const s of [-1, 1]) {
-      body(mid, roof + 0.204, s * 0.599, 1.689, 0.037, 0.036, trim);
-      body(mid + s * 0.827, roof + 0.204, 0, 0.038, 0.038, 1.212, trim);
-      if (detail) body(mid, roof + 0.232, s * 0.599, 1.662, 0.017, 0.041, frost);
-      for (const j of [-1, 1]) body(mid + s * 0.769, roof + 0.102, j * 0.599, 0.034, 0.208, 0.034, steel);
+      body(mid, roof + 0.204, s * 0.599, 1.655, 0.04, 0.043, trim);
+      body(mid, roof + 0.131, s * 0.599, 1.655, 0.029, 0.035, steel);
+      body(mid + s * 0.81, roof + 0.204, 0, 0.038, 0.038, 1.212, trim);
+      if (detail) body(mid + s * 0.81, roof + 0.231, 0, 0.046, 0.017, 1.212, frost);
+      if (detail) body(mid, roof + 0.232, s * 0.599, 1.639, 0.021, 0.048, frost);
+      for (const j of [-1, 1]) body(mid + s * 0.624, roof + 0.102, j * 0.599, 0.034, 0.208, 0.034, steel);
     }
-    if (detail) for (let i = -2; i <= 2; i++) body(mid + i * 0.31, roof + 0.153, 0, 0.036, 0.035, 1.19, steel);
+    if (detail) for (let i = -2; i <= 2; i++) {
+      body(mid + i * 0.287, roof + 0.102, 0, 0.043, 0.039, 1.212, steel);
+      for (const s of [-1, 1]) body(mid + i * 0.287, roof + 0.152, s * 0.599, 0.022, 0.106, 0.026, steel);
+    }
   }
   if (detail) {
-    body(-half + 0.141, (sill + 0.231) / 2, -0.461, 0.091, sill - 0.153, 0.078, steel);
-    body(-half + 0.026, 0.231, -0.461, 0.377, 0.069, 0.078, steel);
-    body(-half - 0.165, 0.231, -0.461, 0.01, 0.046, 0.054, rubber);
+    for (const s of [-1, 1]) {
+      const lip = s * (half - (van ? 0.051 : 0.105));
+      if (s > 0 || !van && !niva) for (let i = -5; i <= 5; i++) {
+        const u = i * (van ? 0.147 : 0.131), t = Math.abs(Math.sin(i * 2.85 + x));
+        body(lip, hood - (van ? 0.03 : niva ? 0.059 : 0.031) + t * 0.014, u, 0.084 + t * 0.078, 0.034 + t * 0.042, 0.155, snow).rotation.x = 0.142 * Math.sin(i * 4);
+      }
+    }
+    const exhaust = van || niva ? 0.308 : 0.219;
+    if (van) body(-half + 0.141, (sill + exhaust) / 2, -0.461, 0.091, sill - 0.235, 0.078, steel);
+    body(-half + 0.046, exhaust, -0.461, 0.333, 0.069, 0.078, steel);
+    body(-half - 0.122, exhaust, -0.461, 0.01, 0.046, 0.054, rubber);
   }
   U1(car, 0, 0, 2 * half + 1, 2 * width + 0.91);
 }
