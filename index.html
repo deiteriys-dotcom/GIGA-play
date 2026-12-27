@@ -2208,19 +2208,16 @@ body:has(#layer:not([hidden])) #dispatch216,body:has(#dispatch216) :is(#hud,#sna
 #dispatch216 .cue216{bottom:14%;white-space:normal;width:max-content;max-width:62%;font-size:1.05em;z-index:2}
 #dispatch216 b{color:#ffc580;margin-right:.45em;font-weight:400}
 #dispatch216 kbd{font:bold .77em O;color:#ffc580;border:1px solid #ffc58094;padding:.08em .35em;margin-right:.8em}
-#dispatch216 i{position:absolute;width:.64em;height:.64em;border:solid #ffd48d;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(0 1px 3px #000)}
 #dispatch216 .ammo216{left:3%;transform:none;bottom:5%;font-size:1.15em}
 #dispatch216 .ammo216 b{margin-right:0}
-#dispatch216 .frame216,#dispatch216 .wash216{position:absolute;inset:0;opacity:0;background-size:max(100vw,201vh) auto;background-position:50% 99.8%;z-index:1}
-#dispatch216[data-phase=give] .frame216{opacity:1}
-#dispatch216[data-phase=fall] .frame216{background-position:50% .2%;}
-#dispatch216[data-phase=fall] .wash216{opacity:1;z-index:3}
-#dispatch216[data-phase=fall] :is(header,button){display:none}
 
 #pad93 .press216{opacity:1!important;box-shadow:0 0 0 3px #f6bd75b3;background-color:#714415}
 .mobile93 #dispatch216 .cue216{bottom:14%;max-width:48%}
 .mobile93 #dispatch216[data-phase=yard] .cue216{bottom:8%}
 .mobile93 #dispatch216[data-phase=yard]:has(.goal216:not(:empty)) .cue216{bottom:15%}
+#dispatch216 .wash216{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5}
+#dispatch216.cross217>:not(.wash216),#dispatch216[data-phase=grenade] :is(header,button,.ammo216,.goal216){visibility:hidden}
+body:has(#dispatch216) #outline,body:has(.cross217) #pad93{visibility:hidden}
 /* /chapter216 */</style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
 <canvas id="screen"></canvas>
@@ -2293,8 +2290,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/b0358a74f6abef5f.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/8cbdba0c0f32b72e.json')))
+  const script='play/ddbc1865bbe0f444.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/506853b6066f57cc.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
