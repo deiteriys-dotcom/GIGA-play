@@ -8804,7 +8804,7 @@ function lotPlanner232(d,block){
   }
 }
 function unstick232(d){
-  const obstacles=d.court232.solids;
+  const obstacles=d.court232.solids.concat(d.cover229.filter(p=>p.h===.8));
   for(const a of [S,...d.a.enemies]){
     if(!obstacles.some(b=>ee(a.x,a.z,b,.25)))continue;
     for(let i=1;i<560;i++){
@@ -9227,11 +9227,11 @@ function yard227(d, root) {
   const banks = [
     [14, 1.5, 5, 1.2],
     [20.5, 20.5, 3, 2],
-    [17, 51.9, 2.1, 1.2],
+    [19.3, 49.56, 2.1, 1.2],
     [27, 70.2, 4, 1.4],
     [45, 38.5, 4, 1.1],
     [54, 46.5, 1.6, 4],
-    [84, 19.8, 3, 1],
+    [84.24, 22.54, 3, 1],
     [90.5, 22.7, 3, 1],
     [67.5, 2.5, 3, 1.9],
     [100.4, 40, 1.9, 4.2],
