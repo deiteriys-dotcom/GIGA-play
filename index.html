@@ -2224,7 +2224,11 @@ body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
 #chapters227 p{margin:1.4em 0 0;color:#d3b99a;font:clamp(15px,2.4vh,20px)/1.3 O}
 #dispatch216[data-stage=site]{background:none}
 @media(max-width:560px){#chapters227 .sizes198 button{gap:.4em;padding:.6em}}
-/* /chapter216 */</style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
+/* /chapter216 */</style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script><style>
+.menuYard216 #front{background:transparent}
+.menuYard216 #front:after{background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(7,8,11,.59) 21%,transparent 42%),linear-gradient(0deg,#070709ac,transparent 15%,transparent 87%,#07070973)}
+.menuYard216 #front .dust198,.menuYard216 #fx{display:none}
+</style></head>
 <body>
 <canvas id="screen"></canvas>
 <div id="fx"></div>
@@ -2296,8 +2300,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/28dd3eafd0501239.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/2edac58ffff2e836.json')))
+  const script='play/3fbb8604c8bf3556.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/65c76d95df9b922a.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
