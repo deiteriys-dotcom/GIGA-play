@@ -2195,29 +2195,32 @@ body:has(#hud:not([hidden])) #captions:not(:empty){
 .start216 .action{flex:1}
 .start216 [aria-pressed]:before{display:inline-block;content:'✓';margin-right:.5em;color:transparent;border:1px solid #d5b68f7a;width:1em;line-height:1;text-align:center}
 .start216 [aria-pressed=true]:before{color:#ffbf69;border-color:#ffbf69}
-#dispatch216{position:fixed;inset:0;pointer-events:none;color:#fff4d8;font:clamp(16px,2.7vh,27px)/1.2 O,sans-serif;text-shadow:0 2px 6px #000;isolation:isolate;background:radial-gradient(ellipse at center,transparent 45%,#120c1c55),radial-gradient(ellipse,transparent 44%,rgba(154,12,4,var(--pain,0)))}
-body:has(#layer:not([hidden])) #dispatch216,body:has(#dispatch216) :is(#hud,#snack,#captions,#skip96),#pad93 .hide216{display:none!important}
+#dispatch216{position:fixed;inset:0;pointer-events:none;color:#fff4d8;font:clamp(16px,2.7vh,27px)/1.2 O,sans-serif;text-shadow:0 2px 6px #000;isolation:isolate;background:radial-gradient(ellipse at center,transparent 45%,#120c1c55)}
+body:has(#layer:not([hidden])) #dispatch216,body:has(#dispatch216) #skip96,body:has(#dispatch216:not([data-stage=hall])) :is(#snack,#captions),#pad93 .hide216{display:none!important}
 #dispatch216 header{position:absolute;left:4%;top:6%;border-left:2px solid #efae63;padding-left:.73em;display:grid;gap:.14em;text-transform:uppercase;background:linear-gradient(90deg,#120d0ca1,transparent);padding-right:2em}
 #dispatch216 header small{font-size:.72em;letter-spacing:.18em;color:#ffcb83}
 #dispatch216 header strong{font:1.55em/1.1 O;letter-spacing:.045em}
 #dispatch216>button{position:absolute;top:5%;right:4%;background:#130e10b8;font:.8em O;letter-spacing:.035em;border:1px solid #ffc78356;padding:.6em 1em;color:inherit;pointer-events:auto}
 .mobile93 #dispatch216>button{right:12%}
-#dispatch216 :is(.goal216,.cue216,.ammo216){position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#100c0ad4,#1e1713ed,#100c0ad4);padding:.38em .9em;text-align:center;white-space:nowrap;max-width:90%;font-variant-numeric:tabular-nums}
-#dispatch216 :empty:is(.goal216,.cue216,.ammo216){display:none}
-#dispatch216 .goal216{bottom:4%;border-bottom:2px solid #e3a15c;letter-spacing:.025em}
+#dispatch216 .cue216{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#100c0ad4,#1e1713ed,#100c0ad4);padding:.38em .9em;text-align:center;white-space:nowrap;max-width:90%;font-variant-numeric:tabular-nums}
+#dispatch216 .cue216:empty{display:none}
 #dispatch216 .cue216{bottom:14%;white-space:normal;width:max-content;max-width:62%;font-size:1.05em;z-index:2}
 #dispatch216 b{color:#ffc580;margin-right:.45em;font-weight:400}
-#dispatch216 kbd{font:bold .77em O;color:#ffc580;border:1px solid #ffc58094;padding:.08em .35em;margin-right:.8em}
-#dispatch216 .ammo216{left:3%;transform:none;bottom:5%;font-size:1.15em}
-#dispatch216 .ammo216 b{margin-right:0}
 
 #pad93 .press216{opacity:1!important;box-shadow:0 0 0 3px #f6bd75b3;background-color:#714415}
 .mobile93 #dispatch216 .cue216{bottom:14%;max-width:48%}
 .mobile93 #dispatch216[data-phase=yard] .cue216{bottom:8%}
-.mobile93 #dispatch216[data-phase=yard]:has(.goal216:not(:empty)) .cue216{bottom:15%}
 #dispatch216 .wash216{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5}
-#dispatch216.cross217>:not(.wash216),#dispatch216[data-phase=grenade] :is(header,button,.ammo216,.goal216){visibility:hidden}
-body:has(#dispatch216) #outline,body:has(.cross217) #pad93{visibility:hidden}
+#dispatch216.cross217>:not(.wash216),#dispatch216[data-phase=grenade] :is(header,button){visibility:hidden}
+body:has(#dispatch216[data-stage=van]) #hud>:not(#prompt),body:has(#dispatch216:is(.cross217,[data-phase=grenade])) :is(#hud,#pad93){visibility:hidden}
+#dispatch216[data-stage=hall]:not(.cross217){background:none}
+#dispatch216[data-stage=hall] :is(header,button){display:none}
+#dispatch216[data-stage=hall] .cue216{bottom:24%}
+body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
+#dispatch216[data-stage=van] header{display:none}
+#dispatch216 .studio216{position:absolute;inset:0;text-align:center;align-content:center;letter-spacing:.24em;font:clamp(22px,5vh,50px)/1.3 Georgia,serif;color:#f6e8d1;opacity:0;background:radial-gradient(ellipse,#0e0b0abf,#0b0a0a22);text-shadow:0 2px 8px #000}
+#dispatch216 .studio216 span{display:block;color:#deb786;letter-spacing:.46em;margin-top:1.05em;font:normal .5em O,sans-serif}
+#dispatch216[data-stage=van] .cue216{bottom:8%}
 /* /chapter216 */</style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
 <canvas id="screen"></canvas>
@@ -2290,8 +2293,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/ddbc1865bbe0f444.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/506853b6066f57cc.json')))
+  const script='play/2a3a134a514382bd.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/47863eb770474064.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
