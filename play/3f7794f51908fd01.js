@@ -5888,6 +5888,7 @@ function touchDispatch216() {
 function refreshDispatch216() {
   const d = dispatch216;
   if (d.stage === "van") {
+    apartmentUpdate235(d.v,d.street.position.z);
     x6.intensity = 0.19;
     px.intensity = 0.095;
     Ln.fog.color.setHex(4476011);
@@ -5913,7 +5914,7 @@ function refreshDispatch216() {
       // the ground continuous and preserve the original prologue draw list.
       if(mesh.visible&&d.stage==="site"&&mesh.material.fog&&bounds.max.y>.32&&bounds.distanceToPoint(_t.position)>52)mesh.visible=false;
     }
-    if(d.v.residential235)apartmentUpdate235(d.v);
+    apartmentUpdate235(d.v);
     d.glimmer = Ur.matches ? 0.36 : 0.16 + 0.84 * Math.sin(P.time * 4.6) ** 6;
     for (const light of d.v.volumes) {
       const distance = _t.position.distanceTo(light.position);
@@ -6356,7 +6357,7 @@ function cabin216(d, g) {
     const z2 = i * 9;
     z(street, 0, -0.18, z2, 21, 0.14, 9.1, Cn(4738660, false));
     for (const s of [-1, 1]) {
-      building216(street, s * ((i + 8) % 8 % 3 === 0 ? 13 : 10.4), z2, -s * H / 2, 3, false);
+      building216(d, s * ((i + 8) % 8 % 3 === 0 ? 13 : 10.4), z2, -s * H / 2, 3, false);
       z(street, s * 4.86, 0.42, z2, 0.075, 0.075, 9.1, 1644327);
       for (let j = 0; j < 3; j++) z(street, s * 4.86, 0.34, z2 + j * 3, 0.085, 1.13, 0.08, 2301473);
       if (i % 2 !== 0 || s !== (i % 4 === 0 ? -1 : 1)) continue;
@@ -6366,6 +6367,7 @@ function cabin216(d, g) {
     }
   }
   gs(street);
+  cards236(d.v.highway236);finish236(d.v.highway236.chunk,d.v.skin236);
   flakes216(d, g, Jt(815));
   _t.position.set(0, 1.184, 1.838);
   d.passengers = [[-0.665, -1.51], [0.69, -1.49], [-0.782, -0.086], [0.766, -0.151], [-0.831, 1.106], [0.815, 1.053]].map(([x, z2], i) => seat217(d, x, z2, i));
@@ -6382,6 +6384,7 @@ function ride217(d, t, b) {
   d.snow.speed.value = speed;
   d.snow.height.value = ge.domElement.height;
   d.street.position.z = -(path % 72);
+  d.v.travel236.position.z=d.street.position.z;
   d.speed = speed;
   d.road = path % 36;
   d.tail.position.set(0.66 * Math.sin(0.51 * t), 0.055 * Math.cos(2.15 * t), -18 + 2.7 * Math.sin(0.41 * t) + 4 * (1 - speed));
@@ -6536,13 +6539,13 @@ function flat235(style,warm,pot){
   },false)
 }
 
-function grille235(g,type){
+function grille235(g,type,trace){
   const iron=[0x3c3938,0x444246,0x544e49,0x33363c,0x524642][type];
-  const rod=(a,b,w=.021,z=.229)=>rod232(g,[a[0],a[1],z],[b[0],b[1],z],w,iron,.024);
+  const rod=(a,b,w=.021,z=.229)=>trace?trace(a,b,w,iron):rod232(g,[a[0],a[1],z],[b[0],b[1],z],w,iron,.024);
   for(const s of [-1,1]){
     rod([s*.803,-.838],[s*.803,.838],.038);
     rod([-.823,s*.83],[.823,s*.83],.04);
-    for(const k of [-1,1])z(g,s*.803,k*.665,.134,.05,.083,.231,iron)
+    if(g)for(const k of [-1,1])z(g,s*.803,k*.665,.134,.05,.083,.231,iron)
   }
   if(type===0){
     // The asymmetric sunrise grille seen in the reference.
@@ -6553,7 +6556,7 @@ function grille235(g,type){
       const pt=i=>[a[0]-.32*Math.cos(i*H/18),a[1]+.32*Math.sin(i*H/18)];
       rod(pt(i),pt(i+1),.027,.239)
     }
-    z(g,a[0],a[1],.239,.148,.113,.052,iron)
+    if(g)z(g,a[0],a[1],.239,.148,.113,.052,iron)
   }else if(type===1||type===4){
     for(let i=-4;i<=4;i++)rod([i*.159,-.82],[i*.159,.82],type===4?.029:.018);
     for(const y of type===1?[-.5,.5]:[-.59,-.193,.204,.593])rod([-.805,y],[.805,y],.021,.247)
@@ -6572,55 +6575,99 @@ function grille235(g,type){
       }
     }
   }
-  g.userData.hit="metal"
+  if(g)g.userData.hit="metal"
 }
-function residential235(d,wall,u,y,index,view,angle,window216,render){
-  const style=(view?[8,2,5,0,9,0,7,1,4,6,3]:[4,7,9,0,2,0,1,6,8,5,3])[index];
-  const warm=(view?[1,3,7,9]:[1,3,6,7,9]).includes(index);
+function residential235(d,wall,u,y,index,view,angle,house,render,skin,lit){
+  const v=d.v,main=house.entrance,van=d.stage==="van";
+  const variant=(index+house.seed)%10;
+  const style=main?(view?[8,2,5,0,9,0,7,1,4,6,3]:[4,7,9,0,2,0,1,6,8,5,3])[index]:(variant*7+Math.floor(house.seed/10))%10;
+  const warm=main?(view?[1,3,7,9]:[1,3,6,7,9]).includes(index):lit;
+  const type=main?(view?[1,0,2,3,-1,-1,4,0,2,-1,-1]:[4,-1,2,3,1,-1,-1,0,2,1,-1])[index]:[0,2,-1,1,4,-1,0,3,-1,2][variant];
   const x0=wall.localToWorld(ct(u,y,0));
   const frame=pt(wall,u,y,0),ice=Cn(0xbcc7d8,false);
   const block=(x,h,t,w,l,dep,color)=>z(frame,x,h,t,w,l,dep,color);
   for(const k of [-1,1]){
     for(const [x,h,w,l] of [[1.175*k,0,.65,3],[0,k*1.194,1.7,.612]]){
-      const section=block(x,h,-.139,w,l,.278,render);
+      const section=Mt(frame,x,h,0,w,l,render);
       section.geometry=section.geometry.clone();
       const uv=section.geometry.attributes.uv;
       for(let j=0;j<uv.count;j++)uv.setXY(j,.5+(x+(uv.getX(j)-.5)*w)/3,.5+(h+(uv.getY(j)-.5)*l)/3)
     }
-    block(k*.839,0,-.165,.038,1.778,.313,0x76706a);
+    if(van)continue;
+    block(k*.839,0,-.165,.038,1.778,.331,0x76706a);
     block(k*.776,0,-.071,.078,1.728,.113,0xbfb7a5);
     block(0,k*.817,-.076,1.495,.078,.099,0xb5ab99);
-    block(0,k*.856,-.181,1.657,.043,.345,0x66544c)
+    block(0,k*.856,-.181,1.657,.043,.368,0x66544c)
   }
   // Flat plaster joins the opening. The grille and snow project into the yard.
-  block(0,-.914,.051,1.837,.087,.445,0x656361);
+  if(!van)block(0,-.914,.051,1.837,.087,.445,0x656361);
   block(0,-.852,.113,1.861,.063,.361,ice);
-  block(0,-.884,.298,1.837,.03,.021,0x8e8992);
+  if(!van)block(0,-.884,.298,1.837,.03,.021,0x8e8992);
   const mullion=index%3===0?-.134:.206;
   block(mullion,0,-.029,.064,1.564,.085,0xc0ad96);
   if(style%3!==2)block(0,.427,-.024,1.5,.047,.079,0xb8a693);
-  const sheet=glass235();
+  const sheet=van?null:glass235();
   if(view){
     i2(view,wall,u,y,-.069,1.49,1.572,sheet,2,.427);
     const pos=wall.localToWorld(ct(u,y,.54));
     view.a.windows.push({x:pos.x,y:pos.y,z:pos.z,yaw:angle,warm})
-  }else{
+  }else if(!van){
     const surface=Mt(frame,0,0,-.069,1.49,1.572,sheet);
     surface.userData.hit="glass"
   }
-  const inside=pt(d.v.root,x0.x,x0.y,x0.z,angle),close=pt(inside),mid=pt(inside);
+  const potX=index%2?-.287:.344;
+  const tall=main?index===7:style===6;
+  const key=style+(warm?10:0)+(potX>0?20:0);
+  tile236(Mt(house.cards,u,y,-.112,1.564,1.677,skin),skin,"mid"+key);
+  const pool=v.kits236;
+  let grille=null,close=null;
+  if(type>=0){
+    const marker=Mt(house.rods,u,y,.229,1.803,1.803,grilleMap236());
+    marker.geometry=marker.geometry.clone();
+    const uv=marker.geometry.attributes.uv;
+    for(let j=0;j<uv.count;j++)uv.setX(j,(type+uv.getX(j))/5);
+    const tag="bars"+type;
+    if(!pool.has(tag)){
+      const sample=pt(house.details);
+      grille235(sample,type);gs(sample);pool.set(tag,sample);sample.removeFromParent()
+    }
+    grille=pool.get(tag).clone();house.details.add(grille);
+    grille.position.set(u,y,0);
+    grille.visible=false
+  }
+  // The menu camera is fixed at least 16 metres from the nearest opening.
+  if(!d.menu216){
+    const tag="room"+key+"-"+tall;
+    if(!pool.has(tag)){
+      const sample=pt(house.details);
+      furnished236(sample,style,warm,potX,tall);
+      pool.set(tag,sample);sample.removeFromParent()
+    }
+    close=pool.get(tag).clone();house.details.add(close);
+    close.position.set(u,y,0);close.visible=false
+  }
+  const h={u,key,light:view?view.a.windows[view.a.windows.length-1]:null,x:x0.x,z:x0.z,y:x0.y,grille,close,type,index,warm,style};
+  house.list.push(h);v.residential235.push(h)
+}
+function furnished236(close,style,warm,potX,tall){
   // Two full-depth planes extend beyond the opening, including oblique angles.
-  Mt(close,0,.02,-1.23,3.98,2.95,room235(style,warm));
-  const curtain=drape235(style%6,warm);
-  curtain.alphaTest=.5;
-  Mt(close,0,.02,-.689,2.905,2.21,curtain);
+  const layers=ve("static-layers236-"+style+warm,896,320,({c})=>{
+    c.drawImage(room235(style,warm).map.image,0,0);
+    c.drawImage(drape235(style%6,warm).map.image,512,0)
+  },false);
+  layers.alphaTest=.5;
+  for(const [offset,w,depth,width,height] of [[0,512,-1.23,3.98,2.95],[512,384,-.689,2.905,2.21]]){
+    const plane=Mt(close,0,.02,depth,width,height,layers);
+    plane.geometry=plane.geometry.clone();
+    const uv=plane.geometry.attributes.uv;
+    for(let i=0;i<uv.count;i++)uv.setX(i,(offset+uv.getX(i)*w)/896)
+  }
   for(const k of [-1,1]){
     z(close,0,.82*k,-.652,1.72,.071,1.286,k<0?0x7d6851:0x433434);
     z(close,k*.844,0,-.687,.062,1.64,1.16,0x765d51)
   }
-  const potX=index%2?-.287:.344;
   if(![4,5,9].includes(style)){
-    plant235(close,potX,-.783,-.388,index===7?1.12:.9,style);
+    plant235(close,potX,-.783,-.388,tall?1.12:.9,style);
     if(style===6||style===0)plant235(close,-potX-.08,-.78,-.423,.61,style+3)
   }else{
     for(let j=0;j<6;j++)z(close,-.41+j*.141,-.757+j*.003,-.313,.132,.029,.21,0x463739);
@@ -6631,30 +6678,7 @@ function residential235(d,wall,u,y,index,view,angle,window216,render){
     z(close,k*.547,-.677,-.511,.089,.215,.086,0x755544);
     z(close,k*.547,-.545,-.511,.048,.061,.052,0x5b412f)
   }
-  gs(close);
-  const type=(view?[1,0,2,3,-1,-1,4,0,2,-1,-1]:[4,-1,2,3,1,-1,-1,0,2,1,-1])[index];
-  const grille=pt(inside);
-  if(type>=0){grille235(grille,type);gs(grille)}
-  // Medium and far windows substitute a precomposed view behind the same pane.
-  Mt(mid,0,0,-.112,1.564,1.677,flat235(style,warm,potX));
-  gs(mid);
-  d.v.residential235.push({x:x0.x,z:x0.z,y:x0.y,grille,close,mid,type,index,warm});
-}
-function apartmentUpdate235(v){
-  for(const handle of v.residential235||[]){
-    const dx=_t.position.x-handle.x,dz=_t.position.z-handle.z;
-    const dist=dx*dx+dz*dz;
-    handle.close.visible=dist<144;
-    handle.grille.visible=dist<900;
-    handle.mid.visible=!handle.close.visible
-  }
-}
-function apartmentHits235(v){
-  for(const item of v.residential235||[]){
-    // Glazing remains a real ballistic surface even though the pane is transparent.
-    for(const m of item.grille.children)v.staticMeshes.push(m)
-  }
-  for(const mesh of v.yardBoxes)if(mesh.material.userData.pane235)v.staticMeshes.push(mesh)
+  gs(close)
 }
 function housing235(name){
   const red=name==="brick",h=red?160:384;
@@ -6687,13 +6711,12 @@ function housing235(name){
     noise(red?32:25)
   },false)
 }
-function balcony235(wall,u,y,i,floor,ice){
+function balcony235(wall,u,y,i,floor,ice,skin){
   const g=pt(wall,u,y,0),glazed=(i+floor*3)%5<2,rail=0x342d32;
   const metal=Cn([0x6a463c,0x535961,0x4e5e58,0x776451][(floor+i)%4],false);
   z(g,0,-1.23,.54,2.994,.159,1.193,0x756e70);
   z(g,0,-1.132,.54,3,.064,1.204,ice);
-  z(g,0,-.806,1.028,2.885,.669,.072,metal);
-  for(let k=-8;k<=8;k++)z(g,k*.17,-.8,1.071,.029,.66,.028,0x474147);
+  tile236(z(g,0,-.806,1.028,2.885,.669,.072,skin),skin,"rail"+((floor+i)%4));
   z(g,0,-.459,1.07,2.92,.043,.073,rail);
   z(g,0,-.124,1.061,2.923,.061,.084,rail);
   if(glazed){
@@ -6713,43 +6736,50 @@ function balcony235(wall,u,y,i,floor,ice){
     else for(let j=1;j<=5;j++)z(g,s*1.423,-.29,.21*j,.03,.301,.034,rail)
   }
 }
-function base235(wall,view,render,ice){
+function base235(wall,view,render,ice,house){
+  const {n,half,entrance}=house;
   const brick=housing235('brick'),iron=0x50464a,red=Cn(0x9b443a,false),pipe=Cn(0xc49342,false);
-  z(wall,0,3.465,-.151,3,.83,.3,render);
-  for(let i=-5;i<=5;i++)if(i){
-    const x=i*3;
+  if(entrance)z(wall,0,3.465,-.151,3,.83,.3,render);
+  const van=n===3;
+  for(let j=0;j<n;j++){
+    const i=j-(n-1)/2,x=i*3;
+    if(!x&&entrance)continue;
     z(wall,x,.438,-.041,3,.884,.365,brick);
-    z(wall,x,.796,.168,3,.09,.164,red);
+    if(!van)z(wall,x,.796,.168,3,.09,.164,red);
     z(wall,x,.858,.139,3,.044,.252,ice);
-    z(wall,x,.049,.097,3,.099,.149,0x696162);
-    if(i%2===0){
+    if(!van)z(wall,x,.049,.097,3,.099,.149,0x696162);
+    if(!van&&(j%3===1&&!entrance)||(entrance&&i%2===0)){
       z(wall,x,.394,.156,.943,.347,.055,iron);
       z(wall,x,.393,.197,.84,.268,.03,0x181a21);
       for(let j=-4;j<=4;j++)z(wall,x+.084*j,.392,.23,.016,.291,.026,iron);
       z(wall,x,.578,.194,.944,.045,.099,ice)
     }
-    z(wall,x+Math.sign(x)*1.448,2.377,.004,.032,2.995,.023,0x5e5555);
+    if(van)continue;
+    z(wall,x+(x<0?-1:1)*1.448,2.377,.004,.032,2.995,.023,0x5e5555);
     z(wall,x,3.871,.013,3,.034,.027,0x4e4746);
     z(wall,x+.99,3.584,.143,.044,.157,.296,iron)
   }
+  if(van)return;
   for(const s of [-1,1]){
-    const x=s*2.114;
+    const x=s*(entrance?2.114:half-.41);
     z(wall,x,2.741,.292,.064,1.721,.068,pipe);
     z(wall,x,1.813,.181,.076,.184,.307,pipe);
     for(const y of [2.26,3.23])z(wall,x,y,.148,.108,.053,.364,iron);
-    z(wall,s*7.44,.218,.323,.126,.42,.125,0x726260).rotation.x=-.57;
-    z(wall,s*7.44,.062,.443,.127,.106,.177,0x514b49);
+    z(wall,s*house.drain,.218,.323,.126,.42,.125,0x726260).rotation.x=-.57;
+    z(wall,s*house.drain,.062,.443,.127,.106,.177,0x514b49);
     for(let k=0;k<8;k++){
-      const pt=k=>[s*(1.54+k*1.865),4.32-.46*Math.sin(k*H/8),.328];
+      const start=entrance?1.54:0;
+      const pt=k=>[s*(start+k*(half-start-.05)/8),4.32-.46*Math.sin(k*H/8),.328];
       rod232(wall,pt(k),pt(k+1),.027,0x2d2726)
     }
   }
   for(const [x,y] of [[4.072,4.87],[-10.89,7.81],[-4.096,10.78]]){
-    z(wall,x,y,.214,.692,.476,.398,0xaca696);
-    z(wall,x,y+.256,.217,.714,.055,.415,ice);
-    for(let k=-3;k<=3;k++)z(wall,x-.072,y+k*.047,.425,.416,.023,.024,0x403c3d)
+    if(Math.abs(x)>half-.435||n%2===0&&Math.abs(x)>half-1.96)continue;
+    z(wall,x-(n%2?0:1.5),y,.214,.692,.476,.398,0xaca696);
+    z(wall,x-(n%2?0:1.5),y+.256,.217,.714,.055,.415,ice);
+    for(let k=-3;k<=3;k++)z(wall,x-(n%2?0:1.5)-.072,y+k*.047,.425,.416,.023,.024,0x403c3d)
   }
-  if(view){
+  if(view&&entrance){
     z(wall,0,3.127,.518,3.139,.182,1.492,0x6c6561);
     z(wall,0,3.244,.529,3.173,.064,1.504,ice);
     for(const s of [-1,1]){
@@ -6762,6 +6792,208 @@ function base235(wall,view,render,ice){
   }
 }
 
+// One shared material for the opaque facade, window cards, sills and roof.
+// Keep the original painted maps as sources. Leave gutters for filtering.
+function skins236(window216){
+  const skin=ve("static-district236",1536,768,({c,fill})=>{
+    fill('#554943');
+    const rects=new Map();
+    function paint(key,material,x,y,w,h){
+      const img=material.map.image;
+      c.drawImage(img,x,y,w,h);
+      rects.set(key,[x+1,y+1,w-2,h-2])
+    }
+    paint('wall',housing235('wall'),0,0,384,384);
+    paint('brick',housing235('brick'),0,392,384,160);
+    for(let i=0;i<6;i++)paint('upper'+i,window216(i>=3,i%3),396+i*136,537,128,160);
+    for(let i=0;i<40;i++){
+      const mat=flat235(i%10,!!(i%20>=10),i>=20?.344:-.287);
+      paint('mid'+i,mat,396+(i%10)*114,128*Math.floor(i/10),110,124)
+    }
+    // Corrugated panels. Open railings and the end plates have real depth.
+    for(let i=0;i<4;i++){
+      const x=4,y=561+48*i;
+      fill(['#6a463c','#535961','#4e5e58','#776451'][i],x,y,372,45);
+      for(let j=0;j<17;j++){
+        fill('#110d116e',x+8+j*22,y,5,45);
+        fill('#efe4c138',x+13+j*22,y,2,45)
+      }
+      rects.set('rail'+i,[x+1,y+1,370,43])
+    }
+    c.canvas.districtRects=rects
+  },false);
+  return skin
+}
+function tile236(mesh,skin,key){
+  const img=skin.map.image,rects=img.districtRects;
+  let rect=rects.get(key);
+  if(!rect){
+    if(typeof key!=="number")throw Error("Unknown facade texture "+key)
+    const idx=skin.userData.palette236||0,x=400+32*idx;
+    const c=img.getContext('2d');
+    c.fillStyle='#'+key.toString(16).padStart(6,'0');
+    c.fillRect(x,705,32,63);
+    rect=[x+16,736,0,0];rects.set(key,rect);skin.userData.palette236=idx+1;skin.map.needsUpdate=true
+  }
+  const geo=mesh.geometry=mesh.geometry.clone(),uv=geo.attributes.uv;
+  for(let i=0;i<uv.count;i++){
+    uv.setXY(i,(rect[0]+rect[2]*uv.getX(i))/1536,1-(rect[1]+rect[3]*(1-uv.getY(i)))/768)
+  }
+  mesh.material=skin;
+  return mesh
+}
+function finish236(g,skin){
+  g.traverse(o=>{
+    if(!o.isMesh||!o.material.isMeshBasicMaterial||o.material===skin)return;
+    const m=o.material;
+    if(!m.map)tile236(o,skin,m.color.getHex());
+    else if(m===housing235('brick')||m===housing235('wall'))tile236(o,skin,m===housing235('brick')?'brick':'wall')
+  });
+  gs(g)
+}
+// Each mid-distance surface is a list of world-space quads. Switch the
+// visible subset by editing the index buffer, only when crossing a threshold.
+function quadBatch236(g,list,key){
+  gs(g);
+  const mesh=g.children[0],geom=mesh.geometry;
+  if(geom.attributes.position.count!==list.length*6)throw Error('Window count mismatch');
+  geom.setIndex(Array.from({length:list.length*6},(_,i)=>i));
+  return {mesh,list,key}
+}
+function switchQuads236(batch){
+  const {mesh,list,key}=batch;
+  const geom=mesh.geometry,index=geom.index;
+  let p=0;
+  for(let i=0;i<list.length;i++)if(list[i][key])for(let j=0;j<6;j++)index.array[p++]=i*6+j;
+  geom.setDrawRange(0,p);
+  index.needsUpdate=true
+}
+// Reuse the exact bar paths of the five 3D grilles for their thin silhouettes.
+function grilleMap236(){
+  const m=ve('static-railings236',1280,256,({c})=>{
+    for(let i=0;i<5;i++){
+      c.save();c.translate(i*256+128,128);c.scale(142,-142);
+      grille235(null,i,(a,b,w,iron)=>{
+        c.beginPath();c.moveTo(...a);c.lineTo(...b);
+        c.strokeStyle=['#25242a','#303037','#363331','#23242b','#393230'][i];
+        c.lineWidth=Math.max(.021,w);c.lineCap='square';c.stroke()
+      });
+      c.restore()
+    }
+  },false);
+  m.alphaTest=.38;
+  return m
+}
+function cards236(block){
+  const group=block.cards;
+  block.mid=quadBatch236(group,block.list,"flat");
+  block.lines=quadBatch236(block.rods,block.list.filter(i=>i.type>=0),"lines")
+}
+function apartmentUpdate235(v,travel=0){
+  const pos=_t.position;
+  let roomChange=false,barChange=false;
+  for(const block of v.district236){
+    const dx=pos.x-block.x,dz=pos.z-block.z-travel;
+    const front=dx*block.s+dz*block.c;
+    const along=Math.max(0,Math.abs(dx*block.c-dz*block.s)-block.half);
+    const range=along*along+front*front;
+    const distant=!!block.far&&range>900;
+    if(block.far){
+      block.far.visible=distant&&range<2916;
+      if(distant)for(const mesh of block.solid)mesh.visible=false
+    }
+    const visible=!distant&&front>-.34&&range<2916;
+    if(!visible&&block.active===false)continue;
+    block.active=visible;
+    let rooms=false,bars=false;
+    for(const h of block.list){
+      const dist=(pos.x-h.x)**2+(pos.z-h.z-travel)**2;
+      const near=visible&&!h.covered&&dist<144;
+      const flat=visible&&!near&&dist<2704;
+      const lines=visible&&!h.covered&&dist>=144&&dist<900;
+      if(h.grille){
+        h.grille.visible=near;
+        if(h.lines!==lines){bars=true;h.lines=lines}
+      }
+      if(h.flat!==flat){rooms=true;h.flat=flat}
+      if(h.close)h.close.visible=near
+    }
+    if(v.travel236){roomChange||=rooms;barChange||=bars}
+    else{
+      if(rooms)switchQuads236(block.mid);
+      if(bars)switchQuads236(block.lines)
+    }
+  }
+  if(roomChange)switchQuads236(v.highway236.mid);
+  if(barChange)switchQuads236(v.highway236.lines)
+}
+function apartmentHits235(v){
+  for(const item of v.residential235)if(item.grille)v.staticMeshes.push(...item.grille.children);
+  for(const mesh of v.yardBoxes)if(mesh.material.userData.pane235)v.staticMeshes.push(mesh)
+}
+// Divide the long perimeter walls at panel seams. Large roof and support
+// pieces stay whole. Keep every object in its original world position.
+function divide236(v,chunk,wall,skin,house){
+  const sections=house.n>=16?3:1;
+  if(sections===1){
+    finish236(chunk,skin);v.structures236.push(...chunk.children);return
+  }
+  const spans=[];
+  for(let i=0;i<sections;i++){
+    const seg=pt(v.root);
+    const group=pt(seg,house.x,0,house.z,wall.rotation.y);
+    spans.push({seg,group})
+  }
+  // Place large continuous details in one common batch to avoid extending
+  // the frustum bounds of the local clusters out to the other end of the row.
+  for(const obj of [...wall.children]){
+    if(obj.isMesh&&obj.scale.x>6)continue;
+    const x=obj.position.x;
+    const idx=Math.max(0,Math.min(sections-1,Math.floor((x+house.half)*sections/(2*house.half))));
+    spans[idx].group.add(obj)
+  }
+  for(const g of [chunk,...spans.map(s=>s.seg)]){
+    finish236(g,skin);
+    v.structures236.push(...g.children)
+  }
+}
+// Fogged elevations retain their silhouette and the exact window lighting.
+// The full facade stays in the collision index even when its render is culled.
+function distant236(v,block,height,skin){
+  const root=pt(v.root),face=pt(root,block.x,0,block.z,block.angle),w=2*block.half;
+  z(face,0,height*.5,-5.35,w-.04,height,10.25,Cn(4275541,false));
+  const panel=housing235("wall");
+  const base=housing235("brick");
+  const ice=Cn(10921927,false);
+  Mt(face,0,.85,.173,w,.073,ice);
+  Mt(face,0,height,.1,w,.21,ice);
+  Mt(face,0,3.6,.29,w,.078,Cn(0xc49342,false));
+  for(const [u,y,k,balcony] of block.upper){
+    Mt(face,u,y,0,3,3,panel);
+    tile236(Mt(face,u,y,.118,1.49,1.61,skin),skin,"upper"+k);
+    Mt(face,u,y-.83,.145,1.73,.09,ice);
+    if(balcony>=0){
+      tile236(Mt(face,u,y-.806,1.05,2.88,.75,skin),skin,"rail"+balcony);
+      Mt(face,u,y-1.21,.98,2.94,.18,ice)
+    }
+  }
+  for(const h of block.list){
+    Mt(face,h.u,h.y,0,3,3,panel); Mt(face,h.u,.443,.116,3,.885,base);
+    tile236(Mt(face,h.u,h.y,.055,1.49,1.572,skin),skin,"mid"+h.key);
+    Mt(face,h.u,h.y-.856,.199,1.86,.082,ice);
+    Mt(face,h.u+.04,h.y,.074,.047,1.588,Cn(2498606,false))
+  }
+  finish236(root,skin);
+  block.far=root.children[0];block.far.visible=false;
+  delete block.upper
+}
+function cutWindows236(d){
+  for(const block of d.v.district236)for(const h of block.list){
+    const x=h.x+block.s*.46,z=h.z+block.c*.46;
+    h.covered=d.cover229.some(b=>Math.abs(x-b.x)<b.w*.5-Math.abs(block.c)*.99&&Math.abs(z-b.z)<b.d*.5-Math.abs(block.s)*.99&&Math.abs(h.x+block.s*1.1-b.x)<b.w*.5+.01&&Math.abs(h.z+block.c*1.1-b.z)<b.d*.5+.01);
+    if(h.covered&&h.light)h.light.warm=false
+  }
+}
 // Fixed across both wings, not parented to a moving pivot. Bolted but usable
 // gates retain their handles, their clean centre line and the original hinges.
 function barricade235(d,b){
@@ -6826,26 +7058,7 @@ function fixedGate235(d,b){
   barricade235(d,b)
 }
 
-function building216(g, x, z2, angle, n, entrance, floors = 5, view, menuGlass, sample235) {
-  const lift235=sample235?.88:0; if(sample235)sample235.v.residential235=[];
-  const wall = pt(g, x, 0, z2, angle);
-  const ice = Cn(10921927, false);
-  const render = sample235?housing235('wall'):ve("panel216", 384, 384, ({ c, fill, grad, noise, r }) => {
-    fill(grad(0, 0, 0, 384, "#353041", "#666076", "#554b5d", "#514657"));
-    for (let i = 0; i < 4800; i++) fill(r() < 0.5 ? "#221f2b25" : "#e5c4ba17", r() * 384, r() * 384, 1 + r() * 4, 1 + r() * 7);
-    for (let i = 0; i < 20; i++) fill("#19162926", r() * 384, 0, 1 + r() * 10, r() * 234);
-    fill("#1d182d", 0, 0, 384, 5);
-    fill("#928994", 0, 5, 384, 2);
-    fill("#373044", 0, 0, 4, 384);
-    for (let y = 0; y < 384; y += 16) {
-      fill("#2017224a", 0, y, 384, 1);
-      for (let x2 = y / 16 % 2 * 18; x2 < 384; x2 += 36) {
-        fill("#24172444", x2, y, 1, 16);
-        fill(r() < 0.52 ? "#ffdebc13" : "#200d1515", x2 + 1, y + 1, 35, 14);
-      }
-    }
-    noise(29);
-  }, false);
+function building216(d,x,z2,angle,n,entrance,floors=5,view,menuGlass){
   const window216 = (warm, style) => ve("glass216" + warm + style, 128, 160, ({ c, fill, grad, r, noise }) => {
     fill(warm ? grad(0, 0, 80, 160, "#ae5433", "#fff0ad", "#ce5d2f") : grad(0, 0, 88, 157, "#0c1025", "#20213a", "#484569"));
     for (let i = 0; i < 22; i++) fill("#120f281a", r() * 125, 0, r() * 8, 160);
@@ -6870,71 +7083,93 @@ function building216(g, x, z2, angle, n, entrance, floors = 5, view, menuGlass, 
     for (const py of [0, 40, 154]) fill("#291c2c", 0, py, 128, 6);
     noise(17);
   }, false);
-  const random = Jt(317 + Math.floor(x * 43 + (n === 3 ? (z2 + 72) % 72 : z2) * 13));
-  for (let i = 0; i < n; i++) for (let floor = 0; floor < floors; floor++) {
-    const u = (i - (n - 1) / 2) * 3, y = 1.5 + 3 * floor+lift235, gate = entrance && i === (n - 1) / 2 && !floor;
-    if (gate) continue;
-    if(sample235&&!floor){random();random();residential235(sample235,wall,u,y,i,view,angle,window216,render);continue}
-    if (entrance) z(wall, u, y, -0.15, 3, 3, 0.3, render);
-    else Mt(wall, u, y, 0, 3, 3, render);
-    const balcony = i % 4 === 1 && floor > 0, warm = random() < 0.39;
-    if (entrance) z(wall, u, y, 0.05, 1.65, 1.76, 0.12, Cn(2498606, false));
-    else Mt(wall, u, y, 0.09, 1.65, 1.76, Cn(2498606, false));
-    const pane = window216(warm, Math.floor(random() * 3));
-    if (view && !floor) {
-      i2(view, wall, u, y, 0.118, 1.49, 1.61, pane, 2, 0.38);
-      const pos = wall.localToWorld(ct(u, y, 0.62));
-      view.a.windows.push({ x: pos.x, z: pos.z, yaw: angle, warm });
-    } else {
-      const windowMesh = Mt(wall, u, y, 0.118, 1.49, 1.61, pane);
-      if (menuGlass && floor === 1) {
-        const col = i - Math.floor(n / 2) + 1;
-        if (col === 0 || col === 1) windowMesh.getWorldPosition(ct()).toArray(menuGlass, col * 3);
+  const v=d.v,van=d.stage==="van",org=van?(v.travel236??=pt(v.root)):v.root;
+  const skin=v.skin236??=skins236(window216);
+  v.residential235??=[];v.district236??=[];v.kits236??=new Map();
+  const half=n*1.5,zone=Math.round(Math.abs(x)*89+(van?(z2+72)%72:Math.abs(z2))*7)+(x<0?137:0);
+  const c=Math.round(Math.cos(angle)),s=Math.round(Math.sin(angle));
+  if(van&&!v.highway236)v.highway236={chunk:pt(org),cards:pt(org),rods:pt(org),list:v.residential235};
+  const chunk=van?v.highway236.chunk:pt(org);
+  const wall=pt(chunk,x,0,z2,angle);
+  const house={upper:[],angle,n,entrance,x,z:z2,half,c,s,seed:zone,drain:entrance?7.44:n%2?half-3.04:half-3.03,
+    list:[],details:pt(org,x,0,z2,angle),cards:pt(van?v.highway236.cards:org,x,0,z2,angle),rods:pt(van?v.highway236.rods:org,x,0,z2,angle)};
+  v.district236.push(house);
+  const random=Jt(317+Math.floor(x*43+(van?(z2+72)%72:z2)*13));
+  const render=housing235("wall"),ice=Cn(10921927,false),height=floors*3+.88;
+  const slate=Cn(2498606,false);
+  for(let i=0;i<n;i++)for(let floor=0;floor<floors;floor++){
+    const u=(i-(n-1)/2)*3,y=2.38+floor*3;
+    if(entrance&&!u&&!floor)continue;
+    const warm=random()<.39,variant=Math.floor(random()*3);
+    if(!floor){
+      residential235(d,wall,u,y,i,view,angle,house,render,skin,warm);
+      continue
+    }
+    Mt(wall,u,y,0,3,3,render);
+    Mt(wall,u,y,.09,1.65,1.76,slate);
+    const pane=tile236(Mt(wall,u,y,.118,1.49,1.61,skin),skin,'upper'+((warm?3:0)+variant));
+    if(!van&&!entrance)house.upper.push([u,y,(warm?3:0)+variant,i%4===1?(i+floor)%4:-1]);
+    if(menuGlass&&floor===1){
+      const col=i-Math.floor(n/2)+1;
+      if(col===0||col===1)pane.getWorldPosition(ct()).toArray(menuGlass,col*3)
+    }
+    if(floor<=2&&!van)z(wall,u,y-.83,.165,1.73,.09,.22,ice);
+    else Mt(wall,u,y-.83,.145,1.73,.09,ice);
+    if(i%4===1){
+      if(!van&&floor<=3)balcony235(wall,u,y,i,floor,ice,skin);
+      else if(van){
+        tile236(Mt(wall,u,y-.8,1,2.88,.75,skin),skin,"rail"+((i+floor)%4));
+        Mt(wall,u,y-.41,1.03,2.92,.1,ice)
+      }else{
+        const tint=(i+floor)%4;
+        z(wall,u,y-1.21,.52,2.94,.18,1.17,ice);
+        tile236(z(wall,u,y-.8,.57,2.88,.75,.98,skin),skin,"rail"+tint);
+        z(wall,u,y-.41,1,2.95,.09,.21,ice);
+        if((i+floor*3)%5<2){
+          z(wall,u,y+.51,.52,2.85,1.76,1,slate);
+          for(let k=-2;k<=2;k++)Mt(wall,u+k*.706,y+.51,1.04,.054,1.76,ice);
+          Mt(wall,u,y+1.009,1.047,2.91,.042,ice)
+        }else for(let k=-1;k<=1;k++)Mt(wall,u+k*1.4,y+.48,1,.056,1.84,slate)
       }
     }
-    if (entrance) z(wall, u, y - 0.83, 0.165, 1.73, 0.09, 0.22, ice);
-    else Mt(wall, u, y - 0.83, 0.145, 1.73, 0.09, ice);
-    if(sample235&&balcony){balcony235(wall,u,y,i,floor,ice);continue}
-    if (balcony) {
-      z(wall, u, y - 1.21, 0.52, 2.94, 0.18, 1.17, ice);
-      const metal = Cn(floor % 3 === 0 ? 4281187 : 5589333, false);
-      z(wall, u, y - 0.8, 1, 2.88, 0.75, 0.1, metal);
-      for (const s of [-1, 1]) z(wall, u + s * 1.41, y - 0.8, 0.51, 0.07, 0.75, 1, metal);
-      if (entrance) for (let k = -6; k <= 6; k++) z(wall, u + k * 0.219, y - 0.79, 1.065, 0.038, 0.74, 0.032, 4274758);
-      z(wall, u, y - 0.41, 1, 2.95, 0.09, 0.21, ice);
-      for (let j = -1; j <= 1; j++) z(wall, u + 1.4 * j, y + 0.48, 1, 0.056, 1.84, 0.06, Cn(2499376, false));
+  }
+  if(!van)z(wall,0,height,.09,n*3,.22,.52,ice);
+  const side=Cn(4275541,false);
+  if(!van){
+    // Leave space behind all tenements for the actual window recesses.
+    z(wall,0,height*.5,-6.99,n*3-.04,height,7.04,side);
+    for(const k of [-1,1])z(wall,k*(half-.07),height*.5,-1.8,.12,height,3.6,side);
+    z(wall,0,height,-5.14,n*3+.14,.26,10.72,ice);
+    for(const k of [-1,1]){
+      z(wall,k*6,height+.48,-3,1.32,1,1.72,Cn(4999251,false));
+      z(wall,k*6,height+1,-3,1.47,.15,1.93,ice)
+    }
+    for(const u of [-9,6,12])if(Math.abs(u)<half-.5){
+      z(wall,u,height+1.33,-.55,.051,2.75,.051,2368822);
+      for(let j=0;j<3;j++)z(wall,u,height+2.63-.23*j,-.55,.92-.2*j,.04,.04,2434366)
     }
   }
-  const height = floors * 3+lift235;
-  z(wall, 0, height, 0.09, n * 3, 0.22, 0.52, ice);
-  if (n === 3) return;
-  const inset = entrance ? 3.14 : 0, side = Cn(4275541, false);
-  z(wall, 0, height * 0.5, -5.42 - inset * 0.5, n * 3 - 0.04, height, 10.18 - inset, side);
-  if (entrance) for (const s of [-1, 1]) z(wall, s * (n * 1.5 - 0.07), height * 0.5, -1.8, 0.12, height, 3.6, side);
-  z(wall, 0, height, -5.14, n * 3 + 0.14, 0.26, 10.72, ice);
-  for (const s of [-1, 1]) {
-    z(wall, s * 6, height + 0.48, -3, 1.32, 1, 1.72, Cn(4999251, false));
-    z(wall, s * 6, height + 1, -3, 1.47, 0.15, 1.93, ice);
-    const pipe = Cn(5260627, false);
-    for (const x2 of [1.32, 7.44]) {
-      z(wall, s * x2, height * 0.5, 0.221, 0.106, height, 0.109, pipe);
-      for (let i = 0; i < floors; i++) z(wall, s * x2, 3 * i + 0.425, 0.223, 0.181, 0.094, 0.155, 8808796);
+  const pipe=Cn(5260627,false);
+  for(const k of [-1,1]){
+    if(!van)for(const offset of entrance?[1.32,house.drain]:[house.drain]){
+      z(wall,k*offset,height*.5,.221,.106,height,.109,pipe);
+      for(let i=0;i<floors;i++)z(wall,k*offset,3*i+.425,.223,.181,.094,.155,8808796)
     }
-    z(wall, s * (n * 0.75 + 1.05), 2.72+lift235, 0.289, n * 1.5 - 2.1, 0.063, 0.071, sample235?Cn(0xc49342,false):8937793);
+    if(entrance)z(wall,k*(n*.75+1.05),3.6,.289,half-2.1,.063,.071,Cn(0xc49342,false))
   }
-  if (!entrance) return;
-  if(sample235)base235(wall,view,render,ice);else for (let x2 = -15; x2 <= 15; x2 += 3) if (x2) {
-    z(wall, x2, 0.24, 0.051, 3, 0.48, 0.12, Cn(3616572, false));
-    if (x2 % 6 === 0) {
-      z(wall, x2, 0.261, 0.137, 1.11, 0.324, 0.09, 1381150);
-      for (let i = -3; i <= 3; i++) z(wall, x2 + i * 0.134, 0.262, 0.202, 0.03, 0.35, 0.04, 5260112);
-    }
-  }
-  for (const x2 of [-9, 6, 12]) {
-    z(wall, x2, height + 1.33, -0.55, 0.051, 2.75, 0.051, 2368822);
-    for (let j = 0; j < 3; j++) z(wall, x2, height + 2.63 - 0.23 * j, -0.55, 0.92 - 0.2 * j, 0.04, 0.04, 2434366);
+  if(!entrance)Mt(wall,0,3.6,.289,half*2-.08,.066,Cn(0xc49342,false));
+  base235(wall,view,render,ice,house);
+  if(van)return;
+  cards236(house);
+  v.structures236??=[];
+  const start=v.structures236.length;
+  divide236(v,chunk,wall,skin,house);
+  if(!entrance){
+    house.solid=v.structures236.slice(start);
+    distant236(v,house,height,skin)
   }
 }
+
 function overcast216(g) {
   const sky = ve("overcast216", 1024, 512, ({ c, r, fill, noise }) => {
     fill("#444c6b");
@@ -7303,11 +7538,11 @@ function yard216(d, g) {
   overcast216(g);
   const banks = ground217(g, r);
   const floors = Math.max(8, P.floorCount * 2);
-  building216(staticG, 0, -7.3, 0, 11, true, floors, undefined, d.menu216?.glass,d.menu216?null:d);
+  building216(d, 0, -7.3, 0, 11, true, floors, undefined, d.menu216?.glass);
   for (const s of [-1, 1]) {
-    building216(staticG, s * 27, 1, -s * H / 2, 7, false, 8);
-    building216(staticG, s * 17, 30, H, 8, false, 8);
-    building216(staticG, s * 25, -26, 0, 7, false);
+    building216(d, s * 27, 1, -s * H / 2, 7, false, 8);
+    building216(d, s * 17, 30, H, 8, false, 8);
+    building216(d, s * 25, -26, 0, 7, false);
     for (let i = 0; i < 6; i++) birch217(staticG, s * (3.74 + r() * 11), -3.92 + r() * 4, r, crown);
     for (const z2 of [9.6, 12.42, 15.77]) birch217(staticG, s * (7 + r() * 2), z2, r, crown);
     for (const x of [1.73, 2.41, 3.09, 3.77, 4.45, 5.13, 5.81, 6.49, 7.17, 7.85, 8.53, 9.21])
@@ -7371,8 +7606,8 @@ function yard216(d, g) {
     }
     noise(17);
   });
-  z(door, d.menu216?-2.36:-1.791, 1.6, 0.126, d.menu216?1.33:.492, d.menu216?1.04:.576, 0.11, 4336673);
-  Mt(door, d.menu216?-2.36:-1.791, 1.6, 0.189, d.menu216?1.28:.478, d.menu216?.96:.552, notices);
+  z(door,-1.791,1.6,.126,.492,.576, 0.11, 4336673);
+  Mt(door,-1.791,1.6,.189,.478,.552, notices);
   z(door, -2.36, 2.165, 0.176, 1.43, 0.09, 0.28, Cn(12304087, false));
   for (const s of [-1, 1]) {
     for (let i = 0; i < 6; i++) z(door, s * 1.61, 0.473, 0.06 + i * 0.274, 0.046, 0.83 - i * 0.05, 0.046, 3680053);
@@ -7406,7 +7641,7 @@ function yard216(d, g) {
     z(leaf, -s * 1.12, 1.09, 0.082, 0.062, 0.36, 0.078, 15255680);
     d.entry.push({ leaf, s });
   }
-  Mt(door, d.menu216?2.17:1.791, 2.1, 0.15, d.menu216?.78:.498, d.menu216?.49:.324, ve("address216", 192, 120, ({ c, fill }) => {
+  Mt(door,1.791,2.1,.15,.498,.324, ve("address216", 192, 120, ({ c, fill }) => {
     fill("#1f436d");
     fill("#ece7d9", 3, 3, 186, 114);
     fill("#243557", 7, 7, 178, 106);
@@ -7430,13 +7665,14 @@ function yard216(d, g) {
   finishYard216(d, g, [...staticG.children, ...parking.children], banks, r, crown);
 }
 function finishYard216(d, g, scenery, banks, r, crown) {
+  scenery.push(...d.v.structures236);
   d.v.staticMeshes = [...scenery, ...g.children].filter((m) => m.isMesh && m.material.fog && !m.material.transparent);
   md(d.v);
   for (const { leaf } of d.entry || []) d.v.staticMeshes.push(...leaf.children);
   flakes216(d, g, r);
   const branches = crown ? branches222(g, crown, Ur.matches ? { value: 0 } : d.snow.time) : null;
   d.v.yardBoxes = [...scenery, ...banks];
-  if(d.v.residential235)apartmentHits235(d.v);
+  if(!d.menu216)apartmentHits235(d.v);
   if (branches) d.v.yardBoxes.push(branches);
   for (const light of d.v.volumes) {
     const { x, y, z: z2 } = light.position;
@@ -9927,15 +10163,13 @@ function yard227(d, root) {
   }
   for (let i = 0; i < 5; i++) {
     for(const s of [-1,1]){
-      const street=pt(root);
-      building216(street,s*44,-24-i*48,-s*H/2,16,false,5,v);
-      batch(street)
+      building216(d,s*44,-24-i*48,-s*H/2,16,false,5,v);
     }
   }
   const lobby = pt(root);
-  building216(lobby, 8, 0, H, 11, true, 9, v,undefined,d);
-  building216(lobby, -24.5, 0, H, 11, false, 9, v);
-  building216(lobby, 35, 0, H, 7, false, 9, v);
+  building216(d, 8, 0, H, 11, true, 9, v);
+  building216(d, -24.5, 0, H, 11, false, 9, v);
+  building216(d, 35, 0, H, 7, false, 9, v);
   for (const s of [-1, 1]) {
     const edge = s < 0 ? -44 : 44, start = 8 + s * 1.25;
     block((edge + start) / 2, 0.12, Math.abs(edge - start), 0.26);
@@ -10187,6 +10421,7 @@ function yard227(d, root) {
   d.street233=a.lamps.filter(l=>l.street233);
   batch(poles);
   dressCourt232(d,root,batch,block,blocks,sources232,drifts);
+  cutWindows236(d);
   lightsYard231(d, root, batch);
   searchlights227(d, root);
   finishYard216(d, root, scenery, drifts, r);
