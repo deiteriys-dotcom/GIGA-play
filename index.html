@@ -2196,7 +2196,7 @@ body:has(#hud:not([hidden])) #captions:not(:empty){
 .start216 [aria-pressed]:before{display:inline-block;content:'✓';margin-right:.5em;color:transparent;border:1px solid #d5b68f7a;width:1em;line-height:1;text-align:center}
 .start216 [aria-pressed=true]:before{color:#ffbf69;border-color:#ffbf69}
 #dispatch216{position:fixed;inset:0;pointer-events:none;color:#fff4d8;font:clamp(16px,2.7vh,27px)/1.2 O,sans-serif;text-shadow:0 2px 6px #000;isolation:isolate;background:radial-gradient(ellipse at center,transparent 45%,#120c1c55)}
-body:has(#layer:not([hidden])) #dispatch216,body:has(#dispatch216) #skip96,body:has(#dispatch216:not([data-stage=hall])) :is(#snack,#captions),#pad93 .hide216{display:none!important}
+body:has(#layer:not([hidden])) #dispatch216,body:has(#dispatch216) #skip96,body:has(#dispatch216:not([data-stage=hall],[data-stage=site])) :is(#snack,#captions),#pad93 .hide216{display:none!important}
 #dispatch216 header{position:absolute;left:4%;top:6%;font:1.1em O;letter-spacing:.16em;color:#ffcb83;text-transform:uppercase}
 #dispatch216>button{position:absolute;top:5%;right:4%;background:#130e10b8;font:.8em O;letter-spacing:.035em;border:1px solid #ffc78356;padding:.6em 1em;color:inherit;pointer-events:auto}
 .mobile93 #dispatch216>button{right:12%}
@@ -2219,6 +2219,11 @@ body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
 #dispatch216 .studio216{position:absolute;inset:0;text-align:center;align-content:center;letter-spacing:.24em;font:clamp(22px,5vh,50px)/1.3 Georgia,serif;color:#f6e8d1;opacity:0;background:radial-gradient(ellipse,#0e0b0abf,#0b0a0a22);text-shadow:0 2px 8px #000}
 #dispatch216 .studio216 span{display:block;color:#deb786;letter-spacing:.46em;margin-top:1.05em;font:normal .5em O,sans-serif}
 #dispatch216[data-stage=van] .cue216{bottom:8%}
+#chapters227 .sizes198 button{display:flex;align-items:center;text-align:left;gap:1em;padding:1em}
+#chapters227 .sizes198 b{font:1.75em O;color:var(--gold)}
+#chapters227 p{margin:1.4em 0 0;color:#d3b99a;font:clamp(15px,2.4vh,20px)/1.3 O}
+#dispatch216[data-stage=site]{background:none}
+@media(max-width:560px){#chapters227 .sizes198 button{gap:.4em;padding:.6em}}
 /* /chapter216 */</style><script>try{if(localStorage.getItem('bh47.language')==='"en"')location.replace('en.html'+location.search+location.hash)}catch{}</script></head>
 <body>
 <canvas id="screen"></canvas>
@@ -2291,8 +2296,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/81c42f5ad8762e82.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/b650f23a7616af5b.json')))
+  const script='play/5b57e31d4db32154.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/20b8aa9e4f2eda80.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
