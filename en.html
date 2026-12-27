@@ -2197,9 +2197,7 @@ body:has(#hud:not([hidden])) #captions:not(:empty){
 .start216 [aria-pressed=true]:before{color:#ffbf69;border-color:#ffbf69}
 #dispatch216{position:fixed;inset:0;pointer-events:none;color:#fff4d8;font:clamp(16px,2.7vh,27px)/1.2 O,sans-serif;text-shadow:0 2px 6px #000;isolation:isolate;background:radial-gradient(ellipse at center,transparent 45%,#120c1c55)}
 body:has(#layer:not([hidden])) #dispatch216,body:has(#dispatch216) #skip96,body:has(#dispatch216:not([data-stage=hall])) :is(#snack,#captions),#pad93 .hide216{display:none!important}
-#dispatch216 header{position:absolute;left:4%;top:6%;border-left:2px solid #efae63;padding-left:.73em;display:grid;gap:.14em;text-transform:uppercase;background:linear-gradient(90deg,#120d0ca1,transparent);padding-right:2em}
-#dispatch216 header small{font-size:.72em;letter-spacing:.18em;color:#ffcb83}
-#dispatch216 header strong{font:1.55em/1.1 O;letter-spacing:.045em}
+#dispatch216 header{position:absolute;left:4%;top:6%;font:1.1em O;letter-spacing:.16em;color:#ffcb83;text-transform:uppercase}
 #dispatch216>button{position:absolute;top:5%;right:4%;background:#130e10b8;font:.8em O;letter-spacing:.035em;border:1px solid #ffc78356;padding:.6em 1em;color:inherit;pointer-events:auto}
 .mobile93 #dispatch216>button{right:12%}
 #dispatch216 .cue216{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#100c0ad4,#1e1713ed,#100c0ad4);padding:.38em .9em;text-align:center;white-space:nowrap;max-width:90%;font-variant-numeric:tabular-nums}
@@ -2293,8 +2291,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/a5adaf16c662832b.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/111d64870701d3d7.json')))
+  const script='play/41be4fc594cc671a.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/36a8d302ef19be8e.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
