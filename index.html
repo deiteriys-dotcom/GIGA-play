@@ -2308,6 +2308,21 @@ body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
 .mobile93 #tools93 #save93{background:#ffbf6a;color:#20150d}
 .mobile93 #name93{color:#ffcb86}
 .mobile93 #pad93.editing [data-pad=KeyF]{font-family:O}
+
+#interview329{position:fixed;inset:0;z-index:250;color:#fff4db;font:clamp(16px,3.2vh,32px)/1.26 O,sans-serif}
+#interview329>div:not(:empty){
+ position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:max-content;
+ max-width:76%;padding:.32em 1.15em;text-align:center;text-shadow:0 2px 3px #000;
+ background:linear-gradient(90deg,transparent,#090806cb 6%,#090806cb 94%,transparent)
+}
+#interview329 button{position:absolute;top:5%;right:4%;padding:.55em 1em;color:#ffe1b5;
+ font:.76em O;background:#0d0a09b0;border:1px solid #ffc78356;opacity:0}
+#interview329 i{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
+body:has(#dispatch216[data-phase=grenade]) :is(#fx,#red,#captions,#snack,#bleed20,#cross){visibility:hidden}
+body:has(#dispatch216[data-phase=grenade]) #screen{filter:none!important}
+#haul329{position:fixed;inset:0;pointer-events:none;z-index:250;background:white}
+#dispatch216[data-phase=grenade] .wash216{z-index:10}
+body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!important}
 </style></head>
 <body><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
@@ -2380,8 +2395,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/22ff43b93c02d1a1.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/7f3369673596494e.json')))
+  const script='play/d75cddaf6e086db5.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/b05e963df0a24cfa.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
