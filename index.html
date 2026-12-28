@@ -2228,8 +2228,88 @@ body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
 .menuYard216 #front{background:transparent}
 .menuYard216 #front:after{background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(7,8,11,.59) 21%,transparent 42%),linear-gradient(0deg,#070709ac,transparent 15%,transparent 87%,#07070973)}
 .menuYard216 #front .dust198,.menuYard216 #fx{display:none}
+</style><style>/* Title and utility controls share the dark part of the room. */
+.menuYard216 #front{
+ --edge:clamp(22px,6.6vw,150px);
+ padding:4vh var(--edge);
+}
+.menuYard216 #front:after{
+ background:linear-gradient(90deg,#050508fa 0%,#08070bee 16%,#08070bc9 29%,#08070b68 40%,transparent 55%),
+ linear-gradient(0deg,#070709a8,transparent 15%,transparent 96%,#07070952)
+}
+.menuYard216 #front .topline{justify-content:flex-start;gap:clamp(6px,1vw,18px)}
+.menuYard216 #front :is(#soundButton,#full296,#language){
+ background:transparent;border-color:transparent;padding:.34em .26em;color:#dbc9a9;
+ font-size:clamp(12px,min(1.38vw,2.38vh),21px)
+}
+.menuYard216 #front :is(#soundButton,#full296,#language):first-child{padding-left:0}
+.menuYard216 #front :is(#soundButton,#full296,#language):is(:hover,:focus-visible){
+ color:#ffcb77;border-bottom-color:#cf873d
+}
+.menuYard216 #front #start h1{font-size:min(7.5vw,12.25vh);margin-bottom:3.5vh}
+.menuYard216 #front #home{width:min(33vw,47vh,460px)}
+.menuYard216 #front footer{justify-content:flex-start;gap:1.55em;letter-spacing:.1em;color:#aa9a81}
+.menuYard216 #front[inert] footer{visibility:hidden}
+.menuYard216 #front:not([hidden])~#layer:has(>.menu247){
+ background:linear-gradient(90deg,#060509da,#08070bb0 39%,transparent 72%);
+ justify-content:flex-start;padding-inline:var(--edge247)
+}
+.menuYard216 #front:not([hidden])~#layer>.menu247:not(.wide,.evolution37):not(:has(.options198,.view135,.tune18,.fitting16,.results206)){
+ width:min(43vw,68vh,670px);min-width:min(310px,100%)
+}
+@media (max-aspect-ratio:3/2){
+ .menuYard216 #front{--edge:4vw}
+ .menuYard216 #front .topline{gap:.65vw}
+}
+@media (max-height:520px){
+ .menuYard216 #front{padding-block:3vh}
+ .menuYard216 #front #start h1{font-size:min(7vw,10.8vh);margin-bottom:2vh;display:block}
+ .menuYard216 #front #home button.action{font-size:clamp(14px,4.7vh,22px);padding-block:.22em}
+ .menuYard216 #front footer{font-size:clamp(8px,2.15vh,11px)}
+}
+@media (max-aspect-ratio:1/1){
+ .menuYard216 #front:after{background:linear-gradient(90deg,#07070af7,#08080cb5 48%,transparent 95%)}
+ .menuYard216 #front #start h1{font-size:10vw}
+ .menuYard216 #front #home{width:63vw}
+ .menuYard216 #front #home button.action{font-size:min(5.1vw,3vh)}
+}
+.menuYard216 #front:not([hidden])~#layer:has(.options198,.controlsPanel80,.view135){
+ padding-inline:4vw;
+}
+.menuYard216 #front:not([hidden])~#layer>.panel.menu247:is(.controlsPanel80,:has(.options198,.view135)){
+ width:min(53vw,940px);min-width:min(515px,100%);padding:2vh 1.65vw;
+ background:linear-gradient(100deg,#0b0a0af5,#110f0fea);
+}
+.menuYard216 #layer>.menu247 .options198{
+ display:flex;flex-direction:column;gap:1.35vh
+}
+.menuYard216 #layer>.menu247 .options198 nav{
+ grid-template-columns:1fr 1.45fr 1fr
+}
+.menuYard216 #layer>.menu247 .options198 nav button{
+ padding:.3em .55em;font-size:clamp(14px,min(2.5vh,1.8vw),24px)
+}
+.menuYard216 #layer>.menu247 .fields198{height:min(45vh,470px)}
+.menuYard216 #layer>.menu247 .options198+.primary{width:46%}
+@media (max-height:520px){
+ .menuYard216 #front:not([hidden])~#layer:has(.options198,.controlsPanel80,.view135){padding-inline:3vw}
+ .menuYard216 #layer>.menu247 .fields198{height:41vh}
+ .menuYard216 #layer>.menu247 .options198 nav button{min-height:26px}
+}
+
+/* The tool strip can flip below the controls to expose the top row. */
+.mobile93 #tools93{
+ width:min(66vw,730px);gap:.5em;padding:.45em .65em;
+ font:clamp(12px,1.8vw,18px) O;background:#17130ff7;border-color:#ab834c
+}
+.mobile93 #tools93 small{font:clamp(11px,1.47vw,15px)/1.2 O;color:#d4c2a6}
+.mobile93 #tools93 button{font:inherit;padding:.45em .6em;min-width:2.4em}
+.mobile93 #tools93 input{width:clamp(60px,10vw,145px)}
+.mobile93 #tools93 #save93{background:#ffbf6a;color:#20150d}
+.mobile93 #name93{color:#ffcb86}
+.mobile93 #pad93.editing [data-pad=KeyF]{font-family:O}
 </style></head>
-<body>
+<body><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
@@ -2255,7 +2335,7 @@ body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
 <div class="dust198" aria-hidden="true"><i></i><i></i><i></i></div><main id="start">
 <h1><span>КРЫСИНЫЙ</span><em>РЕЙД</em></h1>
 <div id="home"></div></main>
-<footer><span>ПОДЪЕЗД 03</span><span id="boot">ЗАГРУЗКА ДОМА…</span></footer></div>
+<footer><span id="boot">ЗАГРУЗКА ДОМА…</span></footer></div>
 <div id="story" hidden></div>
 <dialog id="finale36" aria-label="На крыше · Эпилог"></dialog>
 <div id="layer" hidden></div>
@@ -2300,7 +2380,7 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/e3ef9d454248d364.js'
+  const script='play/22ff43b93c02d1a1.js'
   const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/7f3369673596494e.json')))
   const entries=packs.map(()=>[])
   function index(obj){
@@ -2330,6 +2410,7 @@ var ASSETS
     if(retry.hidden)progress()
    }
   }))
+  await document.getElementById('actor326').decode()
   ASSETS=data
   status.textContent='Подготовка 3D-сцены…'
   const js=document.createElement('script')
