@@ -2323,6 +2323,49 @@ body:has(#dispatch216[data-phase=grenade]) #screen{filter:none!important}
 #haul329{position:fixed;inset:0;pointer-events:none;z-index:250;background:white}
 #dispatch216[data-phase=grenade] .wash216{z-index:10}
 body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!important}
+#note331 {
+ --paper:#ffefcf;--amber:#f6b563;--trace:#d8aa6b42;
+ position:fixed;inset:0;margin:0;background:transparent;
+ border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;
+ color:var(--paper);font:clamp(15px,min(1.49vw,2.7vh),34px)/1.26 O,sans-serif;
+ text-align:left;overflow:hidden;user-select:none
+}
+#note331::backdrop{background:linear-gradient(270deg,#09080460,transparent 58%)}
+#note331 canvas{position:absolute;inset:0 0 0 auto;width:46%;height:100%;pointer-events:none}
+#note331 section{
+ margin-left:auto;width:40%;height:100%;position:relative;display:flex;flex-direction:column;
+ padding:4vh max(3.75vw,env(safe-area-inset-right)) 4vh 4.1vw;overflow:auto;
+ box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#956039 transparent
+}
+#note331 section>*{flex:none}
+#note331 h2{color:var(--paper);font:bold 3.38em/1.12 O,sans-serif;letter-spacing:.015em;margin:auto 0 .36em}
+#note331 article{border-top:1px solid var(--trace);display:grid;grid-template-columns:3.1em 1fr;gap:1.04em;padding:1.02em 0;align-items:center}
+#note331 svg{color:var(--amber);width:100%;height:auto}
+#note331 h3{color:var(--amber);font:500 1.28em/1.15 O,sans-serif;margin:0 0 .31em}
+#note331 p{font:400 .97em/1.35 O,sans-serif;color:#f0e2cc;margin:0;text-wrap:pretty}
+#note331 button{
+ margin:1em 0 auto;width:100%;border:0;border-left:.16em solid #ffe4a8;
+ background:linear-gradient(100deg,#f7c674,#e39945 62%,#7b451973);
+ clip-path:polygon(0 0,100% 0,96% 100%,0 100%);color:#28180f;
+ display:flex;align-items:center;justify-content:space-between;
+ font:500 1.32em/1 O,sans-serif;letter-spacing:.055em;padding:.55em 1.1em .55em .85em
+}
+#note331 button span{font:1.05em/1 monospace;color:#ffe7c0}
+#note331 button:is(:hover,:focus-visible){filter:brightness(1.12)}
+#note331 button:active{filter:brightness(.93)}
+@media(max-height:560px),(max-width:900px){
+ #note331{font-size:clamp(12px,min(1.75vw,3.55vh),16px)}
+ #note331 section{padding:3vh max(2.5vw,env(safe-area-inset-right)) 3vh 2.5vw}
+ #note331 h2{font-size:2.33em;margin:auto 0 .28em}
+ #note331 article{padding:.57em 0;gap:.77em;grid-template-columns:2.7em 1fr}
+ #note331 p{line-height:1.22}
+ #note331 h3{font-size:1.15em;margin-bottom:.18em}
+ #note331 button{margin-top:.6em;min-height:40px}
+}
+@media(max-height:340px){
+ #note331 section{padding-block:1.75vh}
+ #note331 article{padding-block:.42em}
+}
 </style></head>
 <body><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
@@ -2395,8 +2438,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/e9d321ed79ebac60.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/e744d7ce76116e68.json')))
+  const script='play/518f63af3ee102e3.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/2dd7498daad3ee86.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
