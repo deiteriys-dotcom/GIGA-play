@@ -2367,7 +2367,7 @@ body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!importan
  #note331 article{padding-block:.42em}
 }
 </style></head>
-<body><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
+<body><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
@@ -2438,8 +2438,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/caaf423fa9788ee0.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/15f6e40f4a223666.json')))
+  const script='play/bac88ccf60957736.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/5024527b8a08c762.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
@@ -2468,7 +2468,7 @@ var ASSETS
     if(retry.hidden)progress()
    }
   }))
-  await document.getElementById('actor326').decode()
+  await Promise.all(['actor326','cinder345'].map(id=>document.getElementById(id).decode()))
   ASSETS=data
   status.textContent='Preparing 3D-scene…'
   const js=document.createElement('script')
