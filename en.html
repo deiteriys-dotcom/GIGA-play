@@ -2297,6 +2297,53 @@ body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!importan
  #chapters227:has(.resume371) .sizes198 button{padding:.5em;gap:.54em}
  #chapters227:has(.resume371) p{margin-top:.7em}
 }
+
+/* Keep four separate touch targets in the shadow beside the interrogator.
+   The short landscape layout uses a one-line wordmark instead of tiny rows. */
+.mobile93.menuYard216 #front{
+ padding-left:max(var(--edge),env(safe-area-inset-left));
+ padding-right:max(var(--edge),env(safe-area-inset-right))
+}
+.mobile93.menuYard216 #front #home{gap:4px}
+.mobile93.menuYard216 #front #home button.action{
+ min-height:clamp(40px,11.3vh,44px);
+ align-items:center
+}
+.mobile93.menuYard216 #front :is(#soundButton,#full296,#language){
+ min-height:40px;min-width:42px
+}
+#layer>.menu247 #prefs-display [data-a=bench206]{margin-top:0}
+.mobile93 #layer>.menu247 .options198 nav button,
+.mobile93 #layer>.menu247 .options198+.primary,
+.mobile93 #layer>.menu247 [data-a=run206],
+.mobile93 #bench206 button,
+.mobile93 #layer>.menu247 .fields198 :is(.action,.setting){min-height:40px}
+.mobile93.menuYard216 #layer>.menu247 .close82,
+.mobile93 #layer>.menu247:has([data-a=run206],.results206) .close82{
+ min-height:40px;min-width:40px
+}
+@media (max-height:520px){
+ .mobile93.menuYard216 #front{
+  padding-top:max(1.7vh,env(safe-area-inset-top));
+  padding-bottom:max(1.7vh,env(safe-area-inset-bottom))
+ }
+ .mobile93.menuYard216 #front #home{width:clamp(202px,34vw,315px);min-width:0}
+ .mobile93.menuYard216 #front #home button.action{font-size:clamp(17px,4.7vh,22px)}
+ .mobile93.menuYard216 #front #start h1{font-size:min(7vw,10.1vh);margin:0 0 1.6vh}
+ .mobile93.menuYard216 #front #full296{font-size:0}
+ .mobile93.menuYard216 #front #full296::before{font-size:18px;margin:0}
+ .mobile93.menuYard216 #front #full296[aria-pressed=true]::before{
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 5H5V0M11 0V5H16M16 11H11V16M5 16V11H0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat
+ }
+ .mobile93.menuYard216 #front:has(.slot61) #start h1{display:flex;gap:.22em}
+}
+@media (max-height:350px){
+ .mobile93.menuYard216 #front #start h1{display:flex;gap:.22em}
+ .mobile93.menuYard216 #front #home{gap:3px}
+ .mobile93.menuYard216 #front footer{flex-wrap:nowrap;gap:.9em}
+ .mobile93.menuYard216 #layer>.menu247 .fields198{height:36vh}
+}
 #note331 {
  --paper:#ffefcf;--amber:#f6b563;--trace:#d8aa6b42;
  position:fixed;inset:0;margin:0;background:transparent;
@@ -2492,6 +2539,271 @@ body:has(#note331[data-topic]) :is(#skip96,#captions,#snack,#red){visibility:hid
 </style><style>.flight359{pointer-events:none;position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px;z-index:140;display:grid;place-items:center;filter:drop-shadow(0 4px 3px #090502bc);background:radial-gradient(closest-side,#76eace51,transparent)}
 .flight359[data-flow="out"]{background:radial-gradient(closest-side,#ffa04a70,transparent)}
 .flight359 .fitting77{width:100%;height:100%;object-fit:contain;filter:brightness(1.38) drop-shadow(0 0 2px #f4d0a469)}
+</style><style>#layer>.menu247 #chapters227 .sizes198 button{
+ display:grid;grid-template-columns:auto 1fr;gap:.65em;padding:.65em .8em;min-height:60px
+}
+#chapters227 .sizes198 span{display:block;line-height:1.15}
+#chapters227 .sizes198 small{margin-top:.34em;line-height:1.2;letter-spacing:.01em}
+#chapters227 .slot61{margin-bottom:1vh}
+#layer>.menu247 #chapters227 .resume371 .action,
+#layer>.menu247 .setup375 .start216 button{min-height:42px}
+#layer>.menu247 .setup375 #impact198{
+ font-size:clamp(14px,2.25vh,20px);line-height:1.22;letter-spacing:.02em;text-transform:none
+}
+#layer>.menu247 .setup375 #entry375{
+ margin:.85em 0 0;font-size:.94em;line-height:1.28;color:#d9c5aa
+}
+@media(max-height:520px){
+ #layer>.menu247 #chapters227 .sizes198 button{padding:.44em .46em;gap:.4em}
+ #layer>.menu247 .setup375 .diff11 button{min-height:40px}
+ #layer>.menu247 .setup375 #entry375{margin-top:.43em;font-size:14px}
+ #layer>.menu247 .setup375 .start216{gap:.44em}
+ #layer>.menu247 .setup375 #impact198{padding:1.5vh 0}
+ #layer>.menu247>.stack:has([data-a=cancel375])>.action{min-height:40px}
+}
+</style><style>/* Reuse the character art selected by the current outfit. Move only this
+   layer, keeping sockets, labels and the treatment silhouette stationary. */
+.kit .mannequin{background-size:0 0}
+.kit .suit87{
+ background-image:inherit;background-size:100% 100%;background-repeat:no-repeat;
+ transform-origin:50% 97%
+}
+@media (prefers-reduced-motion:no-preference){
+ .kit .suit87.breathe376{animation:breathe376 ease-in-out infinite}
+ .kit .suit87.hurt376{animation:hurt376 ease-in-out infinite}
+}
+@keyframes breathe376{
+ 0%,100%{transform:translateX(-50%) scaleY(.998)}
+ 42%{transform:translateX(-50%) scale(1.002,1.003) rotate(.085deg)}
+}
+@keyframes hurt376{
+ 0%,100%{transform:translateX(-50%) scaleY(.994) rotate(.21deg)}
+ 28%{transform:translateX(-50%) scale(1.003,1.001) rotate(.04deg)}
+ 39%{transform:translateX(-50%) scaleY(.998) rotate(.15deg)}
+ 51%{transform:translateX(-50%) scaleY(1.001) rotate(.09deg)}
+}
+/* A dark soaked edge and a smaller fresh patch under the equipped plates. */
+.stain376{
+ position:absolute;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' shape-rendering='crispEdges'%3E%3Cpath fill='%2327080b' fill-opacity='.78' d='M1 7h3V5h3V3h3v2h3V3h3v4h4v3h2v3h-4v3h-3v6h-2v-3h-2v9H9V18H6v3H5v-6H3v-4H1zM1 16h2v2H1zm16 4h1v3h-1zm-8 9h2v2H9z'/%3E%3Cpath fill='%23890d10' d='M3 9h4V6h3v1h6v2h3v4h-4v3h-2v-3h-2v6H9v-3H7v-2H5v-3H3zM6 3H4V1h2zm14 3h2v2h-2zM9 21h1v5H9zm-6-8h1v1H3z'/%3E%3Cpath fill='%23ad2115' d='M6 8h4V7h2v2H9v2H6zm9 3h2v2h-2zm-6 2h1v2H9zm4 4h1v3h-1zM2 5h1v1H2z'/%3E%3Cpath fill='%2333080d' d='M9 10h5v2h-2v2h-2v-2H8z'/%3E%3C/svg%3E")
+}
+.injury376-0{width:4.7%;height:6%;left:44%;top:8%;transform:rotate(-12deg)}
+.injury376-1{width:16%;height:17%;left:50%;top:29%;transform:rotate(-8deg)}
+.injury376-2{width:9%;height:11%;left:26.3%;top:32.5%;transform:rotate(11deg)}
+.injury376-3{width:10%;height:9%;left:65%;top:38%;transform:scaleX(-1) rotate(9deg)}
+.injury376-4{width:10%;height:11%;left:34%;top:63%;transform:scaleX(-1) rotate(-8deg)}
+.injury376-5{width:11%;height:10%;left:54%;top:67%}
+/* Keep damage marks inside the centre of each plate, clear of the straps,
+   rarity and percentage. A breach is dark in the middle with a chipped rim. */
+.ic.plate87{position:relative}
+.plate87 .dent376{
+ --score376:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24' shape-rendering='crispEdges'%3E%3Cpath d='M1 21 17 10 5 20zm3-6 9-5-8 6zm14-3 9-6-7 6zM9 23l7-5-5 5z' fill='%231f1712'/%3E%3Cpath d='M0 20 17 10 4 20zm4-6 9-4-8 5zm14-3 9-6-7 6zM9 22l7-4-5 4z' fill='%23b79674'/%3E%3C/svg%3E");
+ --hole376:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23332a24' d='M3 2h4V1h3v2h3v2h2v5h-3v4H6v-2H2V9H1V5h2z'/%3E%3Cpath fill='%2397856b' d='M2 7h3v3h6V8h2v4h-3v2H6v-2H3v-2H2zM9 2h3v2H9z'/%3E%3Cpath fill='%230e0a09' d='M5 4h5v2h2v3h-2v2H5v-1H4V6h1z'/%3E%3C/svg%3E");
+ position:absolute;inset:26% 24%;pointer-events:none;
+ background:var(--score376) center/100% 100% no-repeat
+}
+.suit87 .plate87 .dent376{inset:19% 15%}
+.dent376:not(.scuff376):before,.dent376:is(.pierced376,.broken376):after{
+ content:"";position:absolute;background:var(--hole376) center/contain no-repeat;
+ top:10%;left:20%;width:34%;height:40%
+}
+.dent376:is(.pierced376,.broken376):after{left:58%;top:46%;transform:rotate(46deg)}
+.scar376-0{transform:scaleX(-1) rotate(16deg)}
+.scar376-2{transform:rotate(136deg)}
+.scar376-3{transform:scaleX(-1) rotate(-14deg)}
+.scar376-4{transform:rotate(190deg)}
+.scar376-5{transform:rotate(70deg)}
+.plate87:has(.broken376){filter:brightness(.62) grayscale(.75)}
+/* The loose AP stack gets an explicit label. The smaller magazine preview
+   marks only its known top round, never the two empty calibre placeholders. */
+.kit .tile>.round07[data-ap376]{position:relative}
+.kit .tile>.round07[data-ap376]:after{
+ content:attr(data-ap376);position:absolute;left:0;bottom:0;
+ font:600 max(.74em,9px)/1.17 O;color:#9ce7ff;background:#0b2433;
+ padding:0 .22em;border-bottom:1px solid #65bfdf;pointer-events:none
+}
+.kit .next07>.round07[data-ap376]:only-child{
+ filter:drop-shadow(0 0 2px #3bc7ff);
+ background-color:#294e6f99;border-radius:50%
+}
+
+#weaponCard .compare376,#itemMenu05 .compare376{display:block;color:#9be2cc;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:0}
+#itemMenu05 details{border-top:1px solid #b3986c46}
+#itemMenu05 summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;padding:9px 12px;color:#ffca81;font:400 17px/1.2 O;text-transform:uppercase}
+#itemMenu05 summary:after{content:"＋";font:18px/1 sans-serif}
+#itemMenu05 details[open] summary:after{content:"−"}
+#itemMenu05 summary::-webkit-details-marker{display:none}
+#itemMenu05 summary:hover,#itemMenu05 summary:focus-visible,#itemMenu05 details[open]{background:#e2af6c13}
+#itemMenu05 .risk376{border-top:1px solid #b881544d;margin-top:3px;padding-top:3px}
+#itemMenu05 .risk376 button{border-top:0;color:#eb9773}
+#itemMenu05 .single376{display:flex;align-items:center;justify-content:space-between;padding:1px 10px 3px}
+#itemMenu05 .single376>small{font:400 15px/1.2 O;text-transform:uppercase;color:#d4be9e}
+#itemMenu05 .single376>div{padding:0;display:flex;margin:0}
+#itemMenu05 .single376>div>div{display:flex;align-items:center;gap:3px;border:0;padding:0;background:transparent}
+#itemMenu05 .single376 svg{width:24px;height:26px}
+#itemMenu05 summary:focus-visible{outline:2px solid #f6bd6d;outline-offset:-2px}
+/* Keep dialogue above the controls, including when the combat HUD is
+   still present behind the backpack. The raid's other captions stay put. */
+body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
+ top:max(1px,env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;
+ transform:translateX(-50%)!important;width:max-content;max-width:92vw!important;
+ padding:0 5px!important;font:clamp(12px,1.8vh,16px)/1.11 'Segoe UI',sans-serif!important
+}
+.mobile93 #layer:not([hidden]):has(>.kit):has(~ #captions:not(:empty)){
+ padding-top:calc(max(29px,4.4vh) + env(safe-area-inset-top))
+}
+@media(max-height:350px){
+ .mobile93 #layer:not([hidden]):has(>.kit):has(~ #captions:not(:empty)){
+  padding-bottom:max(1px,env(safe-area-inset-bottom))
+ }
+ .mobile93 #layer:has(~ #captions:not(:empty))>.kit{--gap376:1px;--top376:42px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .kit .tile.received376{animation:received376 .55s ease-out}
+ @keyframes received376{0%,20%{border-color:#ffdc91;box-shadow:inset 0 0 16px #f4ba596b,0 0 6px #ffc96755}100%{border-color:#b49766a1}}
+}
+
+/* One screen, two work areas. All six rows on the right can receive
+   drops in either view. Keep the close button in its own header column. */
+.mobile93 #layer:has(>.kit){
+ padding: max(3px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+ justify-content:center;align-items:center;background:linear-gradient(90deg,#120e0bef,#0e0a07db)
+}
+.mobile93 #layer>.kit{
+ --top376:clamp(44px,12vh,56px);
+ --gap376:clamp(3px,.94vh,7px);
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(10px,2.1vw,22px);
+ width:min(100%,221vh,1090px);height:min(100%,680px);max-height:none;overflow:visible;
+ padding:0;border:0;margin:0;font:clamp(12px,3.35vh,18px)/1.14 O;
+ box-shadow:none;background:none
+}
+.mobile93 #layer>.kit .closer{inset:0 0 auto auto;width:42px;height:42px}
+.mobile93 .kit :is(.gear376,.pack376,.search376,.lootbox){
+ display:grid;min-width:0;min-height:0;gap:var(--gap376)
+}
+.mobile93 #layer>.kit header{
+ font:600 clamp(15px,4.2vh,22px)/1.15 O;gap:.32em;letter-spacing:.015em;
+ height:auto;min-width:0;margin:0;padding:0;border:none
+}
+.mobile93 #layer>.kit header>span{margin-left:auto;font-size:.84em;display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;letter-spacing:.01em}
+.mobile93 #layer>.kit .lootMode13,.mobile93 .kit .cancel376{
+ padding:0 .6em;min-height:42px;font:15px O;white-space:nowrap
+}
+.mobile93 .kit .cells,.mobile93 .kit .handset{gap:var(--gap376)}
+.mobile93 #layer>.kit .cells .tile,.mobile93 .kit .handset .tile{height:100%;min-height:0;padding:0}
+.mobile93 #layer>.kit .cells .tile>.ic{--size:min(3.55em,6.6vw,12vh)!important}
+.mobile93 #layer>.kit .cells .tile.mag>.ic{--size:min(3em,6vw,11vh)!important}
+.mobile93 .kit .tile.quick>em{display:none}
+.mobile93 .kit .tile :is(.plate07,.wear06,.qty78){font-size:max(11px,.88em)}
+.mobile93 .kit .tile .insert09{width:1.55em;height:1.55em}
+.mobile93 .kit .tile.arms .insert09{width:1.8em;height:1.8em}
+.mobile93 .kit #hint13:not([hidden]){
+ position:absolute;z-index:5;pointer-events:none;top:2px;left:50%;transform:translateX(-50%);
+ padding:8px 14px;max-width:80%;background:#181009fa;border-left:3px solid var(--amber293);font:16px O
+}
+
+/* The icons label the two narrow rows on smaller phones. */
+.mobile93 .pack376{
+ grid-template-columns:auto minmax(0,1fr);
+ grid-template-rows:var(--top376) repeat(6,minmax(0,1fr))
+}
+.mobile93 #layer>.kit .pack376>header:last-of-type{grid-area:1/1/2/-1;padding-right:48px}
+.mobile93 #layer>.kit .pack376>header:not(:last-of-type){font-size:0;justify-content:center}
+.mobile93 #layer>.kit .pack376>header:not(:last-of-type)>.ic{--size:20px!important}
+.mobile93 .pack376>header:first-child::after{display:none}
+.mobile93 .pack376>header:last-of-type{border-bottom:1px solid var(--line293)!important}
+.mobile93 .pack376>.packgrid{grid-area:4/1/8/-1;grid-template-rows:repeat(4,minmax(0,1fr))}
+.mobile93 .pack376 #bleed142{font:400 clamp(11px,3.3vh,17px) O}
+.mobile93 .pack376 header:has(.cancel376)>span{display:none!important}
+.mobile93 .pack376 .cancel376{margin-left:auto}
+@media(min-width:730px){
+ .mobile93 #layer>.kit .pack376>header:not(:last-of-type){font:12px O;justify-content:start}
+}
+
+/* Health and equipment occupy the same space as the container. */
+.mobile93 .gear376{grid-template-rows:var(--top376) minmax(0,1fr) auto clamp(42px,14vh,94px)}
+.mobile93 .gear376 .mannequin{
+ padding:0 2%;margin:0;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))
+}
+.mobile93 .gear376 .mannequin .tile{
+ width:19%;min-width:clamp(44px,8.5vw,95px);height:calc(100% - 1.18em);min-height:0;
+ margin-bottom:1.18em;padding:0
+}
+.mobile93 .gear376 .mannequin .tile .ic{--size:min(3.6em,11vh)!important}
+.mobile93 .gear376 .slotlabel{font-size:.85em;letter-spacing:.02em}
+.mobile93 .gear376 .handset{grid-row:4}
+.mobile93 .gear376 .handset .ic.seriesIcon{--size:7em!important;height:100%;margin-left:.5em}
+.mobile93 .gear376 .map06{width:min(22.3em,86%)}
+.mobile93 .gear376 .map06>div{width:3.1em}
+.mobile93 .gear376 #vitals142{font-size:max(11px,.94em);gap:.1em 1em;margin:0;max-height:14vh;overflow:auto}
+.mobile93 .gear376 #vitals142 span:empty{display:none}
+.mobile93 .gear376 #vitals142 span{min-height:0}
+.mobile93 .gear376 #vitals142 .meter{margin:.12em 0}
+
+/* Search and single-item transfer. Page controls stay out of the grid. */
+.mobile93 .kit .search376{grid-template-rows:minmax(0,1fr) auto}
+.mobile93 .kit .lootbox{grid-template-rows:var(--top376) minmax(0,1fr)}
+.mobile93 .kit .lootbox .cells{max-height:none;overflow:visible;grid-template-rows:repeat(4,minmax(0,1fr))}
+.mobile93 .kit .lootbox .cells>[hidden]{display:none!important}
+.mobile93 .kit.compact .search376 .detail13:has(#take24){
+ display:flex;flex-direction:column;align-items:stretch;gap:3px;
+ margin:0;padding:4px 0 0;min-height:0;line-height:1.15;font-size:clamp(13px,3.5vh,18px)
+}
+.mobile93 .kit.compact .search376 .detail13:has(#take24) span{
+ padding:0;white-space:nowrap;line-height:1.2
+}
+.mobile93 .kit .name376{color:var(--amber293)}
+.mobile93 .actions376,.mobile93 .pages376{display:flex;align-items:center;gap:4px}
+.mobile93 .actions376 button,.mobile93 .actions376 #take24{
+ min-width:40px;height:42px;flex:1;padding:0 .25em;margin:0;font:16px O
+}
+.mobile93 .actions376 .pages376:empty{display:none}
+.mobile93 .actions376 .pages376 button{font:26px O}
+
+/* Long cards and action lists scroll independently under a pinned header. */
+.mobile93 :is(#weaponCard,#itemMenu05){
+ position:fixed;inset: max(5px,env(safe-area-inset-top)) auto auto max(6px,env(safe-area-inset-left))!important;
+ max-height:calc(100vh - max(5px,env(safe-area-inset-top)) - max(5px,env(safe-area-inset-bottom)));
+ width:min(48vw,365px)!important;
+ overflow:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;
+ padding:0 10px 10px;transform:none!important;font:15px/1.26 O!important;
+ background:linear-gradient(125deg,#2b2118,#130f0a 85%);box-shadow:inset 3px 0 #edaa55,0 8px 26px #05030288
+}
+.mobile93 :is(#weaponCard,#itemMenu05).right376{left:auto!important;right:max(6px,env(safe-area-inset-right))!important}
+.mobile93 :is(#weaponCard,#itemMenu05) :is(header,.tipHead76){
+ z-index:2;position:sticky;top:0;display:flex;align-items:center;gap:6px;min-height:48px;
+ margin:0 0 6px;padding:3px 0;background:#211910;border-bottom:1px solid #c9975655;font:17px/1.15 O
+}
+.mobile93 :is(#weaponCard,#itemMenu05) :is(header,.tipHead76)>div{min-width:0;overflow-wrap:anywhere}
+.mobile93 #weaponCard .tipHead76 b{font-size:1.05em}
+.mobile93 #weaponCard .tipHead76 small{font-size:.71em}
+.mobile93 #itemMenu05 :is(button,summary){min-height:42px}
+.mobile93 :is(#weaponCard,#itemMenu05) button.close376{
+ display:grid;place-items:center;flex:none;width:42px;min-height:42px;margin:0 0 0 auto;padding:0;
+ background:#251b11;border:1px solid #dcb06a66;color:#ffe4bc;font:26px/1 sans-serif
+}
+.mobile93 #layer>.kit .pack376>header:last-of-type>span{
+ margin-left:auto;color:var(--amber293);font-weight:400;white-space:nowrap;letter-spacing:0
+}
+@media(max-width:620px){
+ .mobile93 #layer>.kit .gear376>header>.ic,
+ .mobile93 #layer>.kit .pack376>header:last-of-type>.ic{display:none}
+}
+@media(max-height:360px){
+ .mobile93 #weaponCard.tip76 .tipHead76{margin-bottom:0}
+ .mobile93 #weaponCard.tip76 .tipHead76>div:first-child{width:44px;height:44px}
+ .mobile93 #weaponCard.tip76 .tipHead76 .ic{--size:40px!important}
+ .mobile93 #weaponCard.tip76 .tipStat76{padding:.32em 0;margin:.22em 0 .36em}
+ .mobile93 #weaponCard.tip76 footer{margin-top:.35em}
+}
+</style><style>#load94{background:radial-gradient(ellipse at 68% 5%,#1d2831,#0d0e11 62%)!important}
+#loading375{width:min(86vw,440px);padding:clamp(16px,4vh,32px);border:1px solid #79502d;border-left:3px solid #fcb85a;background:#120f0cf7;color:#fff0d4;font:18px O,sans-serif}
+#loading375::backdrop{background:#08090bc7}
+#loading375 h2{margin:0;text-transform:uppercase;font-size:clamp(23px,4.6vh,36px)}
+#loading375 progress{width:100%;margin:1em 0;accent-color:#f5b566}
+#loading375>div{display:flex;justify-content:end;gap:14px}
+#loading375 button{min-height:44px;background:#28201a;border:1px solid #976d45;font:inherit;min-width:100px}
+#loading375 button:focus-visible,#loading375 button:hover{background:#f6b967;color:#21150c}
+#reply375{position:fixed;z-index:60;pointer-events:none;left:48%;right:3%;bottom:max(7%,env(safe-area-inset-bottom));text-align:center;text-wrap:balance;color:#ffeed3;font:clamp(16px,2.7vh,30px)/1.3 O,sans-serif;padding:.5em 1em;text-shadow:0 2px 3px #000;background:linear-gradient(90deg,transparent,#080708d6 18%,#080708d6 82%,transparent)}
 </style></head>
 <body><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
@@ -2564,8 +2876,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/6d4c78ebeebcb36b.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/d28dab960c640fe6.json')))
+  const script='play/e918939e4342d4d2.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/e26a9d4629f4c959.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
@@ -2575,30 +2887,66 @@ var ASSETS
    }
   }
   index(data)
-  let next=0,loaded=0
-  bar.max=packs.reduce((n,p)=>n+p.size,0)
-  function progress(){
-   bar.value=loaded
-   status.textContent='Loading building · '+Math.floor(loaded/1e6)+' of '+Math.ceil(bar.max/1e6)+' MB'
+// The manifest is complete from the outset. Fill the existing nested objects
+// in place so that the engine may retain references between loading phases.
+const groups=packs.map(()=>new Set())
+for(const [name,value] of Object.entries(data)){
+ const stage=['theme13','fx13','menu375'].includes(name)?'menu':
+  name==='garages231'?'yard':name==='prologue'?'story':'world'
+ function mark(x){
+  if(!x||typeof x!=='object')return
+  if('pack94' in x)groups[x.pack94].add(stage)
+  else Object.values(x).forEach(mark)
+ }
+ mark(value)
+}
+const tasks=new Map(),ready=new Set()
+function unpack(i){
+ if(tasks.has(i))return tasks.get(i)
+ const pack=packs[i]
+ const task=request(pack.url).then(buffer=>{
+  if(buffer.byteLength!==pack.size)throw Error('Incomplete pack '+i)
+  for(const {obj,key,v} of entries[i]){
+   const bytes=new Uint8Array(buffer,v.offset,v.length)
+   obj[key]=v.mime?URL.createObjectURL(new Blob([bytes],{type:v.mime})):bytes
   }
-  progress()
-  await Promise.all([0,1,2].map(async()=>{
-   while(next<packs.length&&retry.hidden){
-    const i=next++,pack=packs[i],buffer=await request(pack.url)
-    if(buffer.byteLength!==pack.size)throw Error('Incomplete pack')
-    for(const {obj,key,v} of entries[i]){
-     const bytes=new Uint8Array(buffer,v.offset,v.length)
-     obj[key]=v.mime?URL.createObjectURL(new Blob([bytes],{type:v.mime})):bytes
-    }
-    loaded+=buffer.byteLength
-    if(retry.hidden)progress()
-   }
-  }))
+  entries[i].length=0
+  ready.add(i)
+ }).catch(error=>{tasks.delete(i);throw error})
+ tasks.set(i,task)
+ return task
+}
+async function stage375(stage,update,active=()=>true){
+ const ids=[]
+ for(let i=0;i<groups.length;i++){
+  const g=groups[i]
+  if(stage==='all'||g.has(stage)||stage!=='menu'&&g.has('world'))ids.push(i)
+ }
+ const total=ids.reduce((n,i)=>n+packs[i].size,0)
+ let bytes=ids.reduce((n,i)=>n+(ready.has(i)?packs[i].size:0),0)
+ const queue=ids.filter(i=>!ready.has(i))
+ update(bytes,total)
+ let stop=false
+ async function worker(){
+  while(!stop&&queue.length&&active()){
+   const i=queue.shift()
+   try{await unpack(i)}catch(e){stop=true;throw e}
+   bytes+=packs[i].size
+   if(!stop&&active())update(bytes,total)
+  }
+ }
+ await Promise.all([worker(),worker(),worker()])
+}
+await stage375('menu',(n,total)=>{
+ bar.max=total;bar.value=n
+ status.textContent=(document.documentElement.lang==='ru'?'Загрузка меню':'Loading menu')+' · '+Math.round(n*100/total)+'%'
+})
+window.loadStage375=stage375
   await Promise.all(['actor326','cinder345'].map(id=>document.getElementById(id).decode()))
   ASSETS=data
   status.textContent='Preparing 3D-scene…'
   const js=document.createElement('script')
-  js.src=script
+  bar.removeAttribute('value');js.src=script
   js.onerror=()=>fail('Engine failed to load. Check your connection and try again.')
   window.addEventListener('error',()=>fail('Launch error. Update your browser or try a different one.'),{once:true})
   js.onload=()=>{
