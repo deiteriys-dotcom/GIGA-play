@@ -2318,6 +2318,96 @@ body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!importan
  #note331 section{padding-block:1.75vh}
  #note331 article{padding-block:.42em}
 }
+
+/* Training uses the prologue paper, while the rest of the room stays lit. */
+#note331[data-topic]::backdrop{background:transparent}
+#note331[data-topic] section{padding-block:max(3vh,env(safe-area-inset-top)) max(2vh,env(safe-area-inset-bottom))}
+#note331 .label369{
+ display:flex;align-items:center;gap:.72em;color:var(--amber);text-transform:uppercase;
+ font:500 .84em/1 O,sans-serif;letter-spacing:.16em;margin:auto 0 .76em
+}
+#note331 .label369:before{
+ content:"";width:1.55em;height:.72em;transform:skewX(-22deg);
+ background:repeating-linear-gradient(90deg,currentColor 0 23%,transparent 23% 38%)
+}
+#note331 .label369:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#f6b56399,transparent)}
+#note331[data-topic] h2{margin-top:0;font-size:2.73em;text-transform:uppercase;line-height:1.08}
+#note331[data-topic] article{grid-template-columns:3.72em 1fr;padding-block:.88em}
+#note331 .icon369{display:grid;place-items:center;aspect-ratio:1;filter:drop-shadow(0 .2em .26em #0007)}
+#note331 .icon369>*{--size:3.68em!important;width:3.68em;height:3.68em;image-rendering:pixelated}
+#note331 .icon369 svg{width:3.18em;height:3.18em}
+#note331 .icon369 .ic{filter:brightness(1.25)}
+#note331[data-topic] .continue369{margin-bottom:0}
+#note331 .skip369{
+ background:none;clip-path:none;justify-content:center;text-transform:none;
+ font:400 .91em/1.2 O,sans-serif;color:#d4be9e;letter-spacing:.03em;
+ border:none;margin:.25em 0 auto;min-height:40px;padding:.65em 0
+}
+#note331 .skip369:hover{color:#fff3dc}
+#note331 .skip369:focus-visible{outline:2px solid #e8ad60;outline-offset:-2px}
+#spot80,#bagSpot80{--dim80:transparent;box-shadow:none}
+#spot80.soft80::before{content:none}
+#hud:has(#spot80.object83:not([hidden])) :is(#life,#ready15,#location){opacity:1}
+#spot80:not(.soft80,.object83),#bagSpot80:not(.pair86){outline:2px solid #ffc575;box-shadow:0 0 7px #c4741745}
+#hud #guide:has(.lesson76){
+ left:max(2.2vw,env(safe-area-inset-left))!important;top:4.2vh!important;
+ bottom:auto;right:auto;transform:none!important;padding:0;max-width:none
+}
+#hud #guide .lesson76,#layer #bagGuide80 .lesson76{
+ --hint369:#ffc677;--paper369:#ffefcf;
+ border-left:3px solid var(--hint369);padding:.68em 1.15em .76em .95em;
+ width:clamp(270px,22vw,390px);max-width:36vw;box-sizing:border-box;
+ font:400 clamp(15px,2.1vh,23px)/1.22 O,sans-serif;
+ background:linear-gradient(97deg,#100d0bf5,#181210e6 70%,#1b140db5);
+ box-shadow:0 4px 14px #0002
+}
+#layer #bagGuide80 .lesson76{--hint369:#91e7cf}
+#hud #guide .lesson76 small,#layer #bagGuide80 .lesson76 small{
+ font:500 .81em/1.15 O,sans-serif;color:var(--hint369);letter-spacing:.1em
+}
+#hud #guide .lesson76 b,#layer #bagGuide80 .lesson76 b{
+ margin:.24em 0 .16em;color:var(--paper369);font-size:1.34em;line-height:1.21
+}
+#hud #guide .lesson76 p,#layer #bagGuide80 .lesson76 p{
+ font-size:1em;line-height:1.28;color:#e4d8c6
+}
+#hud #guide .lesson76 em{display:block;color:#a6f1d8;line-height:1.25}
+#hud #guide .lesson76:has(em) p{display:none}
+body:has(#hud:not([hidden]) #guide [data-step="1"]) #pulse20{opacity:.18!important}
+body:has(#note331[data-topic]) :is(#skip96,#captions,#snack,#red){visibility:hidden}
+@media (max-height:560px),(max-width:900px){
+ #note331[data-topic]{font-size:clamp(12px,min(1.66vw,3.43vh),16px)}
+ #note331[data-topic] section{padding:1.9vh max(2.4vw,env(safe-area-inset-right)) 1.9vh 2.45vw}
+ #note331[data-topic] h2{font-size:2.12em;margin-bottom:.28em}
+ #note331[data-topic] article{grid-template-columns:3em 1fr;padding-block:.49em;gap:.7em}
+ #note331[data-topic] .icon369>*{--size:3em!important;width:3em;height:3em}
+ #note331[data-topic] .label369{margin-bottom:.49em}
+ #note331[data-topic] .skip369{min-height:34px;padding:.3em 0;font-size:1em;margin-top:.14em}
+ #hud #guide .lesson76,#layer #bagGuide80 .lesson76{padding:.49em .76em .55em;font-size:14px;width:min(34vw,255px)}
+}
+.mobile93 #hud #guide:has(.lesson76){
+ top:max(2.3vh,env(safe-area-inset-top))!important;left:50%!important;transform:translateX(-50%)!important
+}
+.mobile93 #hud #guide .lesson76{width:auto;min-width:24vw;max-width:35vw}
+.mobile93 #hud #guide .lesson76 p{display:none}
+.mobile93 #hud #guide .lesson76 b{font-size:1.17em;margin:.12em 0 0}
+@media (max-height:340px){
+ #note331[data-topic] article{padding-block:.32em}
+ #note331[data-topic] .label369{display:none}
+ #note331[data-topic] h2{margin-top:auto}
+}
+/* The search panel occupies the right side. Keep the lesson off its
+   item grid and controls, including when a search has just finished. */
+@media(min-width:541px){
+ #layer:has(>.kit.compact) #bagGuide80{
+  left:max(3.2vw,env(safe-area-inset-left))!important;top:8vh!important
+ }
+}
+@media(max-height:340px) and (max-width:640px){
+ #note331[data-topic] section{width:44%;padding-inline:1.75vw max(1.75vw,env(safe-area-inset-right))}
+ #note331[data-topic] canvas{width:50%}
+ #note331[data-topic] article{gap:.44em}
+}
 </style><style>/* Only the short sweep moves. Slot positions, rarity marks and item art
    stay still, including during touch drags and the compact loot view. */
 .kit .tile:is(.match359,.related359,.equip359) {
@@ -2442,8 +2532,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/381b15118cfe1caf.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/cd521efdb5f47d83.json')))
+  const script='play/c08b10c9d11d572a.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/84153c07e6aaa002.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
