@@ -2275,6 +2275,28 @@ body:has(#dispatch216[data-phase=grenade]) #screen{filter:none!important}
 #haul329{position:fixed;inset:0;pointer-events:none;z-index:250;background:white}
 #dispatch216[data-phase=grenade] .wash216{z-index:10}
 body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!important}
+
+.menuYard216 #front #runs371{
+ display:flex;align-items:baseline;gap:.62em;white-space:nowrap;
+ font:500 clamp(13px,2.4vh,24px)/1.1 O,sans-serif;
+ color:#dcc9ab;letter-spacing:.065em;text-transform:uppercase
+}
+.menuYard216 #runs371 b{font-size:1.24em;color:#ffbc69;font-variant-numeric:tabular-nums}
+.menuYard216 #front footer{align-items:center}
+.menuYard216 #front #boot{border-left:1px solid #aa9a8160;padding-left:1.55em}
+@media (max-width:560px){
+ .menuYard216 #front footer{flex-wrap:wrap;gap:.5em 1em}
+ .menuYard216 #front #boot{border:none;padding-left:0}
+}
+#chapters227 .resume371{margin:0 0 1.8vh;gap:.45vh}
+#layer>.menu247 #chapters227 .resume371 .action{
+ display:flex;align-items:center;gap:.55em;font-size:clamp(16px,min(3.55vh,2.4vw),30px)
+}
+#layer>.menu247 #chapters227 .resume371 small{font-size:.72em;letter-spacing:.025em}
+@media (max-height:520px){
+ #chapters227:has(.resume371) .sizes198 button{padding:.5em;gap:.54em}
+ #chapters227:has(.resume371) p{margin-top:.7em}
+}
 #note331 {
  --paper:#ffefcf;--amber:#f6b563;--trace:#d8aa6b42;
  position:fixed;inset:0;margin:0;background:transparent;
@@ -2497,7 +2519,7 @@ body:has(#note331[data-topic]) :is(#skip96,#captions,#snack,#red){visibility:hid
 <div class="dust198" aria-hidden="true"><i></i><i></i><i></i></div><main id="start">
 <h1><span>RAT</span><em>RAID</em></h1>
 <div id="home"></div></main>
-<footer><span id="boot">LOADING BUILDING…</span></footer></div>
+<footer><span id="runs371">Raids completed <b id="total371">0</b></span><span id="boot">LOADING BUILDING…</span></footer></div>
 <div id="story" hidden></div>
 <dialog id="finale36" aria-label="On the roof · Epilogue"></dialog>
 <div id="layer" hidden></div>
@@ -2542,8 +2564,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/ad8d4c80a44a5b42.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/20c93e9821dc28f0.json')))
+  const script='play/6d4c78ebeebcb36b.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/d28dab960c640fe6.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
