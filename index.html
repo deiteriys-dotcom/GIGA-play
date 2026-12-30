@@ -2408,6 +2408,16 @@ body:has(#note331[data-topic]) :is(#skip96,#captions,#snack,#red){visibility:hid
  #note331[data-topic] canvas{width:50%}
  #note331[data-topic] article{gap:.44em}
 }
+/* Keep both actions in view on short landscape screens. Preserve the
+   type size and touch targets even when a description wraps. */
+@media(max-height:370px) and (max-width:700px){
+ #note331[data-topic] section{padding-block:max(.85vh,env(safe-area-inset-top)) max(.85vh,env(safe-area-inset-bottom))}
+ #note331[data-topic] .label369{display:none}
+ #note331[data-topic] .continue369{margin-top:.4em}
+ #note331[data-topic] article{padding-block:.24em}
+ #note331[data-topic] h3{margin-bottom:.14em}
+ #note331[data-topic] p{line-height:1.16}
+}
 </style><style>/* Only the short sweep moves. Slot positions, rarity marks and item art
    stay still, including during touch drags and the compact loot view. */
 .kit .tile:is(.match359,.related359,.equip359) {
@@ -2532,8 +2542,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/c08b10c9d11d572a.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/84153c07e6aaa002.json')))
+  const script='play/e76c0d942cb15bf7.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/ae59ea897ceb65bc.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
