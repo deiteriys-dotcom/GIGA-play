@@ -357,55 +357,7 @@ body:has(:where(#layer:not([hidden])) .kit) #snack{bottom:.35vh;transform:transl
 .tile.arms .insert09{width:2.02em;height:2.02em}
 /* A selected series stays lit until another item is inspected. Shared
    cartridges do not make magazines interchangeable across series. */
-.kit:not(:has(:is([data-pair],[data-gun],[data-mod]):is(:hover,:focus-visible,.pickedUp))) .linked10,
-.kit:has([data-mod="0"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="0"],
-.kit:has([data-mod="1"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="1"],
-.kit:has([data-mod="2"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="2"],
-.kit:has([data-mod="3"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="3"],
-.kit:has([data-mod="4"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="4"],
-.kit:has([data-mod="5"]:is(:hover,:focus-visible,.pickedUp)) [data-gun="5"],
-.kit:has([data-host="0-base0"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="0-base0"],
-.kit:has([data-feed="0-base0"]:is(:hover,:focus-visible,.pickedUp)) [data-host="0-base0"],
-.kit:has([data-host="0-custom3"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="0-custom3"],
-.kit:has([data-feed="0-custom3"]:is(:hover,:focus-visible,.pickedUp)) [data-host="0-custom3"],
-.kit:has([data-host="1-base1"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="1-base1"],
-.kit:has([data-feed="1-base1"]:is(:hover,:focus-visible,.pickedUp)) [data-host="1-base1"],
-.kit:has([data-host="2-base2"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="2-base2"],
-.kit:has([data-feed="2-base2"]:is(:hover,:focus-visible,.pickedUp)) [data-host="2-base2"],
-.kit:has([data-host="2-custom1"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="2-custom1"],
-.kit:has([data-feed="2-custom1"]:is(:hover,:focus-visible,.pickedUp)) [data-host="2-custom1"],
-.kit:has([data-host="2-custom2"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="2-custom2"],
-.kit:has([data-feed="2-custom2"]:is(:hover,:focus-visible,.pickedUp)) [data-host="2-custom2"],
-.kit:has([data-host="3-base3"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-base3"],
-.kit:has([data-feed="3-base3"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-base3"],
-.kit:has([data-host="3-custom4"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom4"],
-.kit:has([data-feed="3-custom4"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom4"],
-.kit:has([data-host="3-custom5"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom5"],
-.kit:has([data-feed="3-custom5"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom5"],
-.kit:has([data-host="3-custom6"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom6"],
-.kit:has([data-feed="3-custom6"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom6"],
-.kit:has([data-host="3-custom7"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom7"],
-.kit:has([data-feed="3-custom7"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom7"],
-.kit:has([data-host="3-custom8"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="3-custom8"],
-.kit:has([data-feed="3-custom8"]:is(:hover,:focus-visible,.pickedUp)) [data-host="3-custom8"],
-.kit:has([data-host="4-custom9"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="4-custom9"],
-.kit:has([data-feed="4-custom9"]:is(:hover,:focus-visible,.pickedUp)) [data-host="4-custom9"],
-.kit:has([data-host="5-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="5-base5"],
-.kit:has([data-feed="5-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-host="5-base5"],
-.kit:has([data-host="8-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="8-base5"],
-.kit:has([data-feed="8-base5"]:is(:hover,:focus-visible,.pickedUp)) [data-host="8-base5"],
-.kit:has([data-host="9-custom0"]:is(:hover,:focus-visible,.pickedUp)) [data-feed="9-custom0"],
-.kit:has([data-feed="9-custom0"]:is(:hover,:focus-visible,.pickedUp)) [data-host="9-custom0"],
-.kit:has([data-pair="mag0"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack0"],
-.kit:has([data-pair="mag1"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack1"],
-.kit:has([data-pair="mag2"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack2"],
-.kit:has([data-pair="mag3"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack3"],
-.kit:has([data-pair="mag4"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="pack4"],
-.kit:has([data-pair="pack0"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="mag0"],
-.kit:has([data-pair="pack1"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="mag1"],
-.kit:has([data-pair="pack2"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="mag2"],
-.kit:has([data-pair="pack3"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="mag3"],
-.kit:has([data-pair="pack4"]:is(:hover,:focus-visible,.pickedUp)) [data-pair="mag4"]{outline:2px solid #9eddd1;outline-offset:-2px;box-shadow:inset 0 0 16px #59c4b655,0 0 7px #65aea452;background-color:#203731}
+
 #front{overflow-y:auto}
 .diff11{padding:7px;background:#1a110de3;border:1px solid #d6bb8157}
 .diff11>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
@@ -2366,6 +2318,58 @@ body:has(#dispatch216[data-phase=grenade],#haul329) #pad93{display:none!importan
  #note331 section{padding-block:1.75vh}
  #note331 article{padding-block:.42em}
 }
+</style><style>/* Only the short sweep moves. Slot positions, rarity marks and item art
+   stay still, including during touch drags and the compact loot view. */
+.kit .tile:is(.match359,.related359,.equip359) {
+ --shine359:100 243 208;
+ border-color:rgb(var(--shine359) / .86);
+ box-shadow:inset 0 0 15px rgb(var(--shine359) / .24),0 0 6px rgb(var(--shine359) / .23);
+ background-color:rgb(var(--shine359) / .085)
+}
+.kit .tile.related359{--shine359:138 212 235}
+.kit .tile.equip359{--shine359:255 192 101}
+.kit .tile .glint359 {
+ pointer-events:none;position:absolute;inset:0;z-index:6;overflow:hidden;
+ color:rgb(var(--shine359));border-radius:inherit;
+ background:linear-gradient(currentColor,currentColor) 0 0/24% 2px,
+ linear-gradient(currentColor,currentColor) 0 0/2px 24%,
+ linear-gradient(currentColor,currentColor) 100% 100%/24% 2px,
+ linear-gradient(currentColor,currentColor) 100% 100%/2px 24%;
+ background-repeat:no-repeat
+}
+.glint359:before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 23%,rgb(var(--shine359)/.06) 36%,rgb(var(--shine359)/.36) 50%,transparent 66%);transform:translateX(-104%);animation:sweep359 2.45s ease-out infinite}
+@keyframes sweep359{0%{transform:translateX(-104%)}36%,100%{transform:translateX(104%)}}
+.kit .tile.space359.canDrop:not(.link76){border-color:#b89c6896;box-shadow:inset 0 0 9px #dfab5221}
+.kit .tile.canDrop.overSlot{outline:2px solid rgb(var(--shine359,255 218 159));outline-offset:-2px;box-shadow:inset 0 0 22px rgb(var(--shine359,255 218 159)/.43),0 0 8px rgb(var(--shine359,255 218 159)/.4)}
+.kit .mannequin .aid76 path.lit76{stroke:#94ffe1;stroke-width:1.35;fill:#52ecc659}
+.kit .mannequin .aid76.drop76 path.lit76:hover{fill:#94ffe1b8}
+@media(prefers-reduced-motion:reduce){.glint359:before{animation:none}}
+.glint359.still359:before{animation:none}
+</style><style>#repair359{position:absolute;inset:0;display:grid;place-items:center;z-index:200;background:#0a080658;pointer-events:auto}
+#repair359 section{font-family:O,sans-serif;line-height:1.1;position:relative;display:flex;align-items:center;gap:14px;padding:15px 48px 19px 15px;border:1px solid #977546;border-left:3px solid #ffbd63;color:#fbeac9;box-shadow:0 12px 50px #070403c9;background:linear-gradient(112deg,#302218,#150f0b 74%)}
+.bench359{width:128px;height:128px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#ad8a4c44,transparent 70%),repeating-linear-gradient(130deg,#d6ae5e0b 0 2px,transparent 2px 6px);border:1px solid #ffcf8326}
+.driver359{position:absolute;left:22%;bottom:8%;width:61%;transform:rotate(var(--turn,0deg));transform-origin:76% 21%;filter:drop-shadow(0 3px 3px #100905)}
+.driver359 svg{display:block;width:100%}
+.driver359 i{position:absolute;inset:0 0 auto auto;width:42%;aspect-ratio:1;opacity:var(--spark,0);background:#fffadc;clip-path:polygon(50% 0,58% 40%,91% 13%,62% 48%,100% 52%,60% 59%,73% 80%,54% 66%,50% 99%,43% 59%,0 46%,42% 42%);filter:drop-shadow(0 0 5px #ffae31)}
+.status359{display:grid;gap:9px;min-width:145px}
+#repairName359{font-size:20px;max-width:225px;letter-spacing:.5px}
+.values359{font-size:29px;font-variant-numeric:tabular-nums}
+.values359 span{color:#bc9c72}.values359 b{color:#85e7c2;font-weight:inherit}
+.parts359{display:flex;align-items:center;gap:6px}
+#cancelRepair359{position:absolute;right:2px;top:2px;width:42px;height:42px;padding:0;background:none;color:#dfc5a1;cursor:pointer;font:26px/1 sans-serif;border:0}
+#cancelRepair359:hover,#cancelRepair359:focus-visible{color:#ffb653;background:#f6bf671c}
+.meter359{position:absolute;inset:auto 0 0;height:5px;background:#59412b}
+.meter359 i{display:block;height:100%;background:linear-gradient(90deg,#c37634,#ffd389);transform-origin:left;transform:scaleX(var(--progress));box-shadow:0 0 10px #edaa4d75}
+@media(max-width:455px),(max-height:350px){
+ #repair359 section{padding:10px 38px 13px 10px;gap:8px;max-width:96vw}
+ .bench359{width:93px;height:93px}.bench359 .ic{--size:88px!important}
+ .status359{min-width:110px;gap:5px}
+ #repairName359{font-size:16px;max-width:140px}
+ .values359{font-size:22px}
+}
+</style><style>.flight359{pointer-events:none;position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px;z-index:140;display:grid;place-items:center;filter:drop-shadow(0 4px 3px #090502bc);background:radial-gradient(closest-side,#76eace51,transparent)}
+.flight359[data-flow="out"]{background:radial-gradient(closest-side,#ffa04a70,transparent)}
+.flight359 .fitting77{width:100%;height:100%;object-fit:contain;filter:brightness(1.38) drop-shadow(0 0 2px #f4d0a469)}
 </style></head>
 <body><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
@@ -2438,8 +2442,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/bbf83ff4286ccd45.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/02721b4067cee7a3.json')))
+  const script='play/bd4cea093eedf2eb.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/abcaebb53bfcd516.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
