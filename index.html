@@ -2180,6 +2180,130 @@ body:has(#dispatch216) #hud:not(.activeTask78) #prompt:not(:empty){top:14%}
 .menuYard216 #front{background:transparent}
 .menuYard216 #front:after{background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(7,8,11,.59) 21%,transparent 42%),linear-gradient(0deg,#070709ac,transparent 15%,transparent 87%,#07070973)}
 .menuYard216 #front .dust198,.menuYard216 #fx{display:none}
+</style><style>#hud .yardGoal381{
+ --gold381:#ffbf65;
+ --paper381:#fff0d2;
+ position:absolute;
+ left:max(2vw,env(safe-area-inset-left));
+ top:42%;
+ width:min(16em,32vw);
+ box-sizing:border-box;
+ display:flex;
+ align-items:center;
+ gap:.72em;
+ padding:.63em 1.35em .69em .72em;
+ border-left:2px solid var(--gold381);
+ background:
+   linear-gradient(95deg,#100d0ae8 0%,#1a120ce6 51%,#170f0ad9 78%,transparent),
+   linear-gradient(105deg,#ffc17530,transparent 58%);
+ color:var(--paper381);
+ font:400 clamp(17px,2.4vh,24px)/1.26 O,sans-serif;
+ text-align:left;
+ text-shadow:0 1px 3px #000;
+ pointer-events:none;
+ opacity:0;
+ visibility:hidden;
+ transform:translate(-.6em,-50%);
+ transition:opacity .4s ease,transform .48s ease,visibility 0s .48s;
+}
+#hud .yardGoal381.shown381{
+ opacity:1;
+ visibility:visible;
+ transform:translate(0,-50%);
+ transition:opacity .46s ease,transform .72s cubic-bezier(.22,.68,.26,1),visibility 0s;
+}
+.yardGoal381 .mark381{
+ flex:0 0 1.45em;
+ width:1.45em;
+ height:1.45em;
+ color:var(--gold381);
+}
+.yardGoal381 .detail381{flex:1;min-width:0}
+.yardGoal381 .label381{
+ display:flex;
+ align-items:center;
+ gap:.78em;
+ font:600 .61em/1.26 O,sans-serif;
+ letter-spacing:.18em;
+ text-transform:uppercase;
+ color:var(--gold381);
+ margin-bottom:.32em;
+}
+.yardGoal381 .label381::after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:linear-gradient(to right,#ffc37185,transparent);
+}
+.yardGoal381 .lines381{position:relative;overflow:hidden;padding:.05em 0;letter-spacing:.015em}
+.yardGoal381 .lines381 span{display:block}
+.yardGoal381 .lines381 .old381{position:absolute;inset:.05em 0 auto}
+.mobile93 #hud .yardGoal381{
+ font-size:clamp(13px,3.55vh,17px);
+ width:min(15.7em,28vw);
+ padding:.46em .92em .52em .58em;
+ gap:.52em;
+ transform:translateX(-.45em);
+}
+.mobile93 #hud .yardGoal381.shown381{transform:none}
+.mobile93 .yardGoal381 .label381{font-size:.68em;margin-bottom:.16em}
+.mobile93 .yardGoal381 .mark381{flex-basis:1.22em;width:1.22em;height:1.22em}
+#hud:has(#floorPlan:not([hidden]),#spot80:not([hidden])) .yardGoal381,
+body:has(#layer:not([hidden]),#front:not([hidden])) #hud .yardGoal381{display:none}
+@starting-style{
+ #hud .yardGoal381.shown381{opacity:0;transform:translate(-.6em,-50%)}
+ .mobile93 #hud .yardGoal381.shown381{opacity:0;transform:translateX(-.45em)}
+}
+@media(prefers-reduced-motion:reduce){
+ #hud .yardGoal381,#hud .yardGoal381.shown381{transition:none}
+}
+</style><style>#hud .chapter382{
+ position:absolute;inset:0;pointer-events:none;
+ display:grid;place-items:center;isolation:isolate;
+ color:#fff1cf;text-shadow:0 .04em .14em #000,0 0 .45em #130b04;
+ font:600 clamp(34px,7.9vh,100px)/1.2 O,sans-serif;
+ text-transform:uppercase;letter-spacing:.115em;
+ animation:chapterVeil382 3.35s both;
+}
+.chapter382::before{
+ content:"";position:absolute;inset:32% 5%;z-index:-1;
+ background:radial-gradient(ellipse,#0c0806a8 0%,#100c0875 30%,transparent 70%);
+}
+.chapter382>div{
+ display:flex;align-items:center;white-space:pre;
+ animation:chapterSet382 3.35s cubic-bezier(.17,.72,.24,1) both;
+}
+.chapter382 span{color:#ffbd63;margin-left:.23em}
+.chapter382>div::before,.chapter382>div::after{
+ content:"";height:2px;width:min(12vw,2.1em);
+ background:linear-gradient(90deg,transparent,#f8bb65ab 85%,transparent 85% 92%,#ffce87 92%);
+ margin:0 .46em 0 .35em;
+ animation:chapterLine382 3.35s both;
+}
+.chapter382>div::after{rotate:180deg;margin:0 .35em 0 .36em}
+.mobile93 #hud .chapter382{font-size:clamp(20px,min(7.4vh,3.15vw),48px)}
+.mobile93 .chapter382>div::before,.mobile93 .chapter382>div::after{
+ width:.74em;margin:0 .22em;
+}
+@keyframes chapterVeil382{
+ 0%{opacity:0}
+ 11%{opacity:.55}
+ 24%,68%{opacity:1}
+ 100%{opacity:0}
+}
+@keyframes chapterSet382{
+ 0%{transform:translateY(.16em) scale(.91)}
+ 30%{transform:none}
+ 100%{transform:scale(1.04)}
+}
+@keyframes chapterLine382{
+ 0%,8%{transform:scaleX(0);opacity:0}
+ 31%,72%{transform:scaleX(1);opacity:1}
+ 100%{transform:scaleX(.46);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .chapter382>div,.chapter382>div::before,.chapter382>div::after{animation:none}
+}
 </style><style>/* Title and utility controls share the dark part of the room. */
 .menuYard216 #front{
  --edge:clamp(22px,6.6vw,150px);
@@ -2885,8 +3009,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/fa61e104a7ec26e8.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/a796c1d2c37efff3.json')))
+  const script='play/14cf72a92dbdf515.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/7146834e61faa8ee.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
