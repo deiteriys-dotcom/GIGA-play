@@ -2487,6 +2487,16 @@ body:has(#note331[data-topic]) :is(#skip96,#captions,#snack,#red){visibility:hid
  #note331[data-topic] h3{margin-bottom:.14em}
  #note331[data-topic] p{line-height:1.16}
 }
+
+/* One short note on the main menu, without the tutorial's second action. */
+#note331[data-topic=restart] .continue369{margin-bottom:auto}
+#note331[data-topic=restart] h2{text-wrap:balance}
+#note331[data-topic=restart] article{border-bottom:1px solid var(--trace)}
+#note331[data-topic=restart] h3{line-height:1.28}
+@media(max-aspect-ratio:1/1){
+ #note331[data-topic=restart] section{width:72%;padding-left:6vw}
+ #note331[data-topic=restart] canvas{width:80%}
+}
 </style><style>/* Only the short sweep moves. Slot positions, rarity marks and item art
    stay still, including during touch drags and the compact loot view. */
 .kit .tile:is(.match359,.related359,.equip359) {
@@ -2803,7 +2813,6 @@ body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
 #loading375>div{display:flex;justify-content:end;gap:14px}
 #loading375 button{min-height:44px;background:#28201a;border:1px solid #976d45;font:inherit;min-width:100px}
 #loading375 button:focus-visible,#loading375 button:hover{background:#f6b967;color:#21150c}
-#reply375{position:fixed;z-index:60;pointer-events:none;left:48%;right:3%;bottom:max(7%,env(safe-area-inset-bottom));text-align:center;text-wrap:balance;color:#ffeed3;font:clamp(16px,2.7vh,30px)/1.3 O,sans-serif;padding:.5em 1em;text-shadow:0 2px 3px #000;background:linear-gradient(90deg,transparent,#080708d6 18%,#080708d6 82%,transparent)}
 </style></head>
 <body><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
@@ -2876,8 +2885,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/e918939e4342d4d2.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/e26a9d4629f4c959.json')))
+  const script='play/0e5280f33f3ed3d9.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/c5fe04c0fa0d74ec.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
