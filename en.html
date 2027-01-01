@@ -3094,8 +3094,39 @@ body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
   #layer .fitting16 [data-look400] {font-size:14px}
   #layer .fitting16 [data-look400] small {font-size:12px}
 }
+
+#front .topline #models408{
+  display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;
+  font:inherit;letter-spacing:inherit;min-height:32px;
+  padding:.25em .5em;background:#110d0b9c;border:1px solid #d5af774a;
+  color:#eddfc5;cursor:pointer
+}
+#models408 b{font-weight:500;color:#fff4d8}
+#models408 b:before{content:"";display:inline-block;width:5px;height:5px;margin:0 .45em .16em 0;border-radius:50%;background:#a49c93}
+#models408[aria-checked=true] b{color:#ffcb78}
+#models408[aria-checked=true] b:before{background:#ffbf62;box-shadow:0 0 .45em #ffbf6270}
+#front .topline #models408:is(:hover,:focus-visible){border-color:#ffcc7c}
+@media(max-width:740px),(max-height:430px){
+  #front .topline #models408{font-size:clamp(12px,2.1vw,16px);min-height:28px;padding:.18em .38em}
+}
+
+#layer .setup375 .tierGuns408{
+ display:flex;align-items:center;justify-content:center;gap:.6em;
+ width:100%;margin:0 0 .58em;min-height:36px;padding:.3em .55em;
+ font:inherit;letter-spacing:.03em;color:#e8d5b8;background:#120d0b66;
+ border:1px solid #d5af774a;cursor:pointer
+}
+#layer .setup375 .tierGuns408:before{
+ content:"";width:.85em;height:.85em;box-sizing:border-box;
+ border:1px solid currentColor;box-shadow:inset 0 0 0 3px #20160d
+}
+#layer .setup375 .tierGuns408[aria-pressed=true]{color:#ffce85;border-color:#ffc474b3;background:#7c4c192e}
+#layer .setup375 .tierGuns408[aria-pressed=true]:before{background:#ffbf62}
+@media(max-height:430px){
+ #layer .setup375 .tierGuns408{min-height:30px;margin:0 0 5px;padding:2px 6px;font-size:15px}
+}
 </style></head>
-<body data-range-art400="play/f287d5b610e2d720.bin"><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
+<body data-range-art400="play/72e44e41dfbd09fd.bin" data-motion408="play/ce09bea3684da0a8.bin"><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
@@ -3117,7 +3148,7 @@ body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
 <div id="message"></div>
 <div id="life"></div><div id="ready15"><div id="grenades15" hidden></div><div id="ammo"></div></div><div id="timer"><span></span></div>
 </div>
-<div id="front" class="opening"><div class="topline"><button id="language" data-a="language" lang="ru">Русский</button><button data-a="audio" id="soundButton">Sound on</button></div>
+<div id="front" class="opening"><div class="topline"><button id="language" data-a="language" lang="ru">Русский</button><button data-a="audio" id="soundButton">Sound on</button><button type="button" id="models408" role="switch" aria-checked="false"><span></span><b></b></button></div>
 <div class="dust198" aria-hidden="true"><i></i><i></i><i></i></div><main id="start">
 <h1><span>RAT</span><em>RAID</em></h1>
 <div id="home"></div></main>
@@ -3166,8 +3197,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/4245200252cf3459.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/48d37ce4ac83ac76.json')))
+  const script='play/9401dc41c5c61817.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/a870cfcd15be672b.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
