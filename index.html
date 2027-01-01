@@ -3045,8 +3045,57 @@ body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
 #loading375>div{display:flex;justify-content:end;gap:14px}
 #loading375 button{min-height:44px;background:#28201a;border:1px solid #976d45;font:inherit;min-width:100px}
 #loading375 button:focus-visible,#loading375 button:hover{background:#f6b967;color:#21150c}
+</style><style>#layer .fitting16 [data-look400] {
+  display:flex;align-items:center;width:100%;gap:.6em;
+  padding:.48em .75em;margin:0 0 .58em;
+  border:1px solid #d8a65b66;color:#ffe9c2;
+  background:linear-gradient(100deg,#a86a241f,#15110ec9);
+  font:500 clamp(15px,2.1vh,20px)/1.15 O,sans-serif;
+}
+#layer .fitting16 [data-look400] span {text-align:left}
+#layer .fitting16 [data-look400] small {
+  margin:0 0 0 auto;color:#d9bd94;line-height:1.1;
+  font:400 .84em/1.1 O,sans-serif;text-align:right;text-transform:none;
+}
+[data-look400] i {
+  position:relative;display:block;flex:none;border-radius:1em;
+  width:2.08em;height:1.1em;background:#42362c;box-shadow:inset 0 0 0 1px #b19d7f73;
+}
+[data-look400] i:before {
+  content:"";position:absolute;inset:.17em auto auto .17em;
+  background:#e1caaa;border-radius:50%;width:.76em;height:.76em;
+}
+[data-look400][aria-checked=true] i {background:#ffc472}
+[data-look400][aria-checked=true] i:before {left:1.15em;background:#2c1e12}
+#layer .fitting16 [data-look400]:is(:focus-visible,:hover) {border-color:#ffc472}
+#layer .fitting16 [data-fit16=variant]:disabled {opacity:1;color:#ffcf91}
+@media (max-height:540px){
+  #layer .fitting16 [data-look400] {margin-bottom:4px;padding-block:4px}
+}
+
+/* Reserve the normal lane view on shorter screens. Compact only this
+   editor, leaving the weapon inventory and attachment panels untouched. */
+@media(max-height:500px),(max-width:740px){
+  #layer>.panel.menu247:has([data-look400]) {padding:6px 10px}
+  #layer>.panel.menu247:has([data-look400])>hr {margin:4px 0}
+  #layer .fitting16:has([data-look400]) {gap:3px}
+  #layer .fitting16 [data-look400] {margin-bottom:0;padding:4px 8px}
+  #layer .fitting16:has([data-look400]) .launch25 {grid-template-columns:1fr 1fr}
+  #layer .fitting16:has([data-look400]) .launch25 button {padding:5px 4px;font-size:1.04em}
+  #layer .fitting16:has([data-look400]) .launch25 kbd {display:none}
+}
+@media(max-height:500px) and (min-width:741px){
+  #layer>.panel.menu247:has([data-look400]) {max-height:96dvh}
+  #layer .fitting16:has([data-look400]) {font-size:13px;gap:2px}
+  #layer .fitting16:has([data-look400]) :is(button:not(.primary),select) {padding-block:2px}
+  #layer .fitting16:has([data-look400]) .selects16 {line-height:1.08;gap:3px 8px}
+}
+@media(max-width:400px) {
+  #layer .fitting16 [data-look400] {font-size:14px}
+  #layer .fitting16 [data-look400] small {font-size:12px}
+}
 </style></head>
-<body><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
+<body data-range-art400="play/f287d5b610e2d720.bin"><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
@@ -3117,8 +3166,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/4aa345fcb4253ace.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/b77c8aa723108947.json')))
+  const script='play/8d70e233997a401b.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/8a387a7b1eb5de5c.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
