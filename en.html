@@ -3001,28 +3001,42 @@ body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
 .mobile93 .actions376 .pages376:empty{display:none}
 .mobile93 .actions376 .pages376 button{font:26px O}
 
+/* Use the inventory's warm paper, brass edge and dark panel on both
+   platforms. The lit edge of a touch panel faces its source tile. */
+:is(#weaponCard,#itemMenu05){
+ --edge410:inset 3px 0 #e9af65;
+ --panel410:linear-gradient(112deg,#251d15 0%,#15110d 78%);
+ border:1px solid #c5995a75;
+ color:var(--paper293);background:var(--panel410);
+ box-shadow:var(--edge410),0 8px 23px #050302a6;
+ scrollbar-width:thin;scrollbar-color:#916b3d #15110d
+}
+#weaponCard.tip76{border-top:1px solid #c5995a75;background:var(--panel410)}
+#weaponCard.tip76 footer{color:#d8b27f}
+#weaponCard .tipHead76 small{color:#cfb691}
+#weaponCard .tipHead76 b{letter-spacing:.015em}
+:is(#weaponCard,#itemMenu05)[data-side410=left]{--edge410:inset -3px 0 #e9af65}
 /* Long cards and action lists scroll independently under a pinned header. */
 .mobile93 :is(#weaponCard,#itemMenu05){
- position:fixed;inset: max(5px,env(safe-area-inset-top)) auto auto max(6px,env(safe-area-inset-left))!important;
- max-height:calc(100vh - max(5px,env(safe-area-inset-top)) - max(5px,env(safe-area-inset-bottom)));
- width:min(48vw,365px)!important;
+ position:fixed;box-sizing:border-box;width:clamp(258px,38vw,348px)!important;
  overflow:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;
- padding:0 10px 10px;transform:none!important;font:15px/1.26 O!important;
- background:linear-gradient(125deg,#2b2118,#130f0a 85%);box-shadow:inset 3px 0 #edaa55,0 8px 26px #05030288
+ padding:0 13px 10px;transform:none!important;font:clamp(14px,3.8vh,17px)/1.32 O!important;
+ overflow-wrap:anywhere;letter-spacing:.018em;outline:none
 }
-.mobile93 :is(#weaponCard,#itemMenu05).right376{left:auto!important;right:max(6px,env(safe-area-inset-right))!important}
 .mobile93 :is(#weaponCard,#itemMenu05) :is(header,.tipHead76){
- z-index:2;position:sticky;top:0;display:flex;align-items:center;gap:6px;min-height:48px;
- margin:0 0 6px;padding:3px 0;background:#211910;border-bottom:1px solid #c9975655;font:17px/1.15 O
+ z-index:2;position:sticky;top:0;display:flex;align-items:center;gap:8px;min-height:51px;
+ margin:0 0 8px;padding:5px 0;background:#211a13;border-bottom:1px solid var(--line293);font:17px/1.16 O
 }
 .mobile93 :is(#weaponCard,#itemMenu05) :is(header,.tipHead76)>div{min-width:0;overflow-wrap:anywhere}
-.mobile93 #weaponCard .tipHead76 b{font-size:1.05em}
-.mobile93 #weaponCard .tipHead76 small{font-size:.71em}
-.mobile93 #itemMenu05 :is(button,summary){min-height:42px}
+.mobile93 #weaponCard .tipHead76 b{font-size:1.07em;margin-top:.1em}
+.mobile93 #weaponCard .tipHead76 small{font-size:.7em}
+.mobile93 #itemMenu05 :is(button,summary){min-height:42px;font-size:16px;letter-spacing:.025em}
+.mobile93 #itemMenu05 header small{font:14px/1.2 O;letter-spacing:.02em}
 .mobile93 :is(#weaponCard,#itemMenu05) button.close376{
  display:grid;place-items:center;flex:none;width:42px;min-height:42px;margin:0 0 0 auto;padding:0;
- background:#251b11;border:1px solid #dcb06a66;color:#ffe4bc;font:26px/1 sans-serif
+ background:transparent;border:0;color:#f5ddb4;font:25px/1 sans-serif
 }
+.mobile93 :is(#weaponCard,#itemMenu05) button.close376:active{color:#fff;background:#edb27222}
 .mobile93 #layer>.kit .pack376>header:last-of-type>span{
  margin-left:auto;color:var(--amber293);font-weight:400;white-space:nowrap;letter-spacing:0
 }
@@ -3109,24 +3123,8 @@ body #layer:not([hidden]):has(>.kit) ~ #captions:not(:empty){
 @media(max-width:740px),(max-height:430px){
   #front .topline #models408{font-size:clamp(12px,2.1vw,16px);min-height:28px;padding:.18em .38em}
 }
-
-#layer .setup375 .tierGuns408{
- display:flex;align-items:center;justify-content:center;gap:.6em;
- width:100%;margin:0 0 .58em;min-height:36px;padding:.3em .55em;
- font:inherit;letter-spacing:.03em;color:#e8d5b8;background:#120d0b66;
- border:1px solid #d5af774a;cursor:pointer
-}
-#layer .setup375 .tierGuns408:before{
- content:"";width:.85em;height:.85em;box-sizing:border-box;
- border:1px solid currentColor;box-shadow:inset 0 0 0 3px #20160d
-}
-#layer .setup375 .tierGuns408[aria-pressed=true]{color:#ffce85;border-color:#ffc474b3;background:#7c4c192e}
-#layer .setup375 .tierGuns408[aria-pressed=true]:before{background:#ffbf62}
-@media(max-height:430px){
- #layer .setup375 .tierGuns408{min-height:30px;margin:0 0 5px;padding:2px 6px;font-size:15px}
-}
 </style></head>
-<body data-range-art400="play/72e44e41dfbd09fd.bin" data-motion408="play/ce09bea3684da0a8.bin"><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
+<body data-range-art400="play/3351d3355bd8990a.bin" data-motion408="play/330d0e97066f7375.bin" data-gait409="play/6c27b8658608653c.bin,play/c9e19d2a90717b80.bin,play/c5405aa5a266d45f.bin,play/9302d49976d0ef80.bin,play/e31d0996591c7881.bin" data-van410="play/a4a42332ed73dec9.webp"><img hidden id="cinder345" alt="" src="play/42b12ad71921350f.png"><img hidden id="actor326" alt="" src="play/1fdccb300a74eac9.png">
 <canvas id="screen"></canvas>
 <div id="fx"></div>
 <div id="hud" hidden><div id="lock93" hidden></div>
@@ -3197,8 +3195,8 @@ var ASSETS
  }
  try{
   status.textContent='Loading asset list…'
-  const script='play/9401dc41c5c61817.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/a870cfcd15be672b.json')))
+  const script='play/a2da7957f8f9011a.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/08ae3087f12f4dc0.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
