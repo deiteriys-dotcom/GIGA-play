@@ -2832,6 +2832,75 @@ body:has(#note331[data-topic]) :is(#skip96,#captions,#snack,#red){visibility:hid
  #layer>.menu247 .setup375 #impact198{padding:1.5vh 0}
  #layer>.menu247>.stack:has([data-a=cancel375])>.action{min-height:40px}
 }
+</style><style>/* Keep the existing folding paper and hands. All dimensions scale with the sheet. */
+body:has(#floorPlan:not([hidden])) #hud #floorPlan.yard420{
+  --u420:min(1vh,.69vw);
+  width:calc(92 * var(--u420));
+  font:calc(3.12 * var(--u420))/1.18 O;
+  letter-spacing:.012em;
+  text-align:left;
+  color:#342114;
+  text-shadow:none;
+}
+.mobile93 #hud #floorPlan.yard420{pointer-events:auto;touch-action:manipulation}
+#hud:has(#floorPlan.yard420:not([hidden])) .chapter382{visibility:hidden}
+#floorPlan .paper420{display:grid;grid-template-columns:48fr 40fr;gap:4.34%;align-items:stretch}
+body:has(#floorPlan:not([hidden])) #hud #floorPlan.yard420 .plan420{
+  margin:0;width:100%;height:calc(60 * var(--u420));display:block;
+}
+#floorPlan .notes420{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(2.4 * var(--u420)) 0;
+}
+#floorPlan .title420{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:1.55em;text-transform:uppercase;letter-spacing:.045em;font-weight:700;
+  border-bottom:.095em solid #49311d;padding-bottom:.18em;
+}
+#floorPlan .title420 span{font-size:.64em;display:flex;align-items:center;gap:.22em}
+#floorPlan .title420 span:before{
+  content:"";width:.64em;height:1.22em;background:#352317;
+  clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%);
+}
+#floorPlan :is(.objective420,.key420>div,.count420,.hint420){display:flex;gap:.64em;align-items:center}
+#floorPlan .objective420{font-weight:600;color:#802212;font-size:1.1em;line-height:1.24;align-items:flex-start}
+#floorPlan .notes420 i{display:block;flex:none;width:1em;height:1em;background:currentColor}
+#floorPlan .flag420{margin-top:.14em;clip-path:polygon(0 0,100% 0,79% 28%,100% 58%,15% 58%,15% 100%,0 100%)}
+#floorPlan .key420{display:grid;gap:.32em}
+#floorPlan .key420 .arrow420{background:#972415;clip-path:polygon(50% 0,98% 100%,50% 77%,2% 100%)}
+#floorPlan .key420 .wash420{background:#33756b;height:.72em;transform:rotate(-4deg);opacity:.88}
+#floorPlan .room422{fill:#bed1a0;stroke:#412b1e;stroke-width:4}
+#floorPlan .here422{fill:#ffdf8a;stroke:#8b230f;stroke-width:6}
+#floorPlan .gates421{
+  --leaf:13;--outline:21;fill:none;stroke:currentColor;stroke-width:var(--leaf);
+}
+#floorPlan .zoom420 .gates421{--leaf:7;--outline:12}
+#floorPlan .gates421 .rim421{stroke:#ffedc5;stroke-width:var(--outline)}
+#floorPlan .shut421{color:#73410e}
+#floorPlan .open421{color:#005449}
+#floorPlan .bolted421{color:#a62315}
+#floorPlan .key420 :is(.shut421,.bolted421){
+  background:linear-gradient(to right,currentColor 45%,transparent 45% 55%,currentColor 55%);
+  height:.28em;
+}
+#floorPlan .key420 .open421{
+  height:.82em;box-sizing:border-box;border-inline:.23em solid currentColor;background:none
+}
+#floorPlan .count420{font-size:.93em;border-top:1px solid #61482aa1;padding-top:.57em;justify-content:space-between}
+#floorPlan .count420 b{white-space:nowrap;letter-spacing:.02em}
+#floorPlan .hint420{color:#422b1b}
+#floorPlan .hint420 i{
+  box-sizing:border-box;position:relative;width:.89em;height:.89em;
+  margin-right:.15em;border:.121em solid currentColor;border-radius:50%;
+  background:linear-gradient(currentColor 0 0) 50% 50%/67% .1em no-repeat;
+}
+#floorPlan .paper420:not(.zoom420) .hint420 i:before{
+  content:"";position:absolute;inset:15% 42%;background:currentColor;
+}
+#floorPlan .hint420 i:after{
+  content:"";position:absolute;top:82%;left:85%;height:.5em;width:.14em;
+  background:currentColor;transform:rotate(-45deg);transform-origin:top;
+}
 </style><style>/* Reuse the character art selected by the current outfit. Move only this
    layer, keeping sockets, labels and the treatment silhouette stationary. */
 .kit .mannequin{background-size:0 0}
@@ -3177,8 +3246,8 @@ var ASSETS
  }
  try{
   status.textContent='Загрузка списка ресурсов…'
-  const script='play/3cc853ac505230b7.js'
-  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/50dbc4b61bdfa4ef.json')))
+  const script='play/59f61d76680b739d.js'
+  const {data,packs}=JSON.parse(new TextDecoder().decode(await request('play/b5f1a71875292ca9.json')))
   const entries=packs.map(()=>[])
   function index(obj){
    for(const [key,v] of Object.entries(obj)){
